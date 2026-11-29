@@ -1,9 +1,10 @@
 /* Unbothered Warlords. Art direction: cozy war camp at dusk. Firelight on dark wood, iron and ember accents,
-   Cinzel for carved headings, Alegreya Sans for warm reading text. Fonts are self-hosted (SIL OFL, see fonts/). */
+   Cinzel for carved headings, Barlow Semi Condensed for reading text and buttons: the open-licence
+   look-alike of Expressway, the font of the guild UI in game (docs/styles/camp.json type). Fonts are self-hosted (SIL OFL, see fonts/). */
 @font-face { font-family: "Cinzel"; src: url("fonts/cinzel-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Cinzel"; src: url("fonts/cinzel-900.woff2") format("woff2"); font-weight: 900; font-display: swap; }
-@font-face { font-family: "Alegreya Sans"; src: url("fonts/alegreya-sans-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Alegreya Sans"; src: url("fonts/alegreya-sans-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url("fonts/barlow-semi-condensed-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url("fonts/barlow-semi-condensed-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
   --bar-h: 3.9rem;   /* the banner's height: the hero leaves room for it so both fit the first screen */
@@ -50,7 +51,7 @@
   --measure: 39rem;   /* reading line length: about 66 characters of body text (45-75: Bringhurst; Dyson 2004). In rem,
      not ch, so small notes under a paragraph share its edges instead of centring narrower */
   --display: "Cinzel", "Trajan Pro", "Iowan Old Style", Georgia, serif;
-  --sans: "Alegreya Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --sans: "Barlow Semi Condensed", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
   /* Shades the pieces use, so no colour is written outside this block (scripts/check_site.py). */
   --black: #000; --white: #fff; --bg-deep: #0a0706;
