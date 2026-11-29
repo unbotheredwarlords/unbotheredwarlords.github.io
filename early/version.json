@@ -1,12 +1,12 @@
 {
-  "version": "2026.11.29.0542-0723c7f",
-  "released": "2026-11-29T05:42Z",
-  "addon_commit": "0723c7f",
-  "site_commit": "0723c7f",
+  "version": "2026.11.29.0602-facbc33",
+  "released": "2026-11-29T06:02Z",
+  "addon_commit": "facbc33",
+  "site_commit": "facbc33",
   "zip": "UW_Guild.zip",
-  "zip_bytes": 1073859,
-  "zip_sha256": "3e05334d4305d05d632696fbb7b22e5f246a571ef4aa436208a9942064fb6f10",
-  "files": "4d534fc4c630809b",
+  "zip_bytes": 1074275,
+  "zip_sha256": "98654412b89f6d347480fbe54f37f65fa9a86223b7f9256949337d6ad800d0f3",
+  "files": "72ab41e1e94563d8",
   "interface": [
     16001
   ]
