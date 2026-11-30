@@ -1164,15 +1164,16 @@ footer a { padding-block: .35rem; }
 .sim-h405 { left: 27.13%; top: 55.8%; width: 69.21%; height: 5.74%; }
 .sim-h406 { left: 86.48%; top: 62.95%; width: 9.25%; height: 3.03%; }
 .sim-h407 { left: 27.13%; top: 67.39%; width: 69.21%; height: 5.74%; }
-.sim-h408 { left: 27.13%; top: 52.11%; width: 69.21%; height: 5.74%; }
-.sim-h409 { left: 87.6%; top: 59.26%; width: 8.13%; height: 3.03%; }
-.sim-h410 { left: 27.13%; top: 57.96%; width: 69.21%; height: 5.74%; }
-.sim-h411 { left: 86.48%; top: 65.11%; width: 9.25%; height: 3.03%; }
-.sim-h412 { left: 27.13%; top: 63.71%; width: 69.21%; height: 5.74%; }
-.sim-h413 { left: 27.13%; top: 69.56%; width: 69.21%; height: 5.74%; }
-.sim-h414 { left: 27.13%; top: 71.61%; width: 69.21%; height: 5.2%; }
-.sim-h415 { left: 82.22%; top: 55.04%; width: 13.62%; height: 3.03%; }
-.sim-h416 { left: 92.38%; top: 60.56%; width: 3.46%; height: 3.68%; }
+.sim-h408 { left: 77.64%; top: 44.1%; width: 18.19%; height: 3.03%; }
+.sim-h409 { left: 27.13%; top: 52.11%; width: 69.21%; height: 5.74%; }
+.sim-h410 { left: 87.6%; top: 59.26%; width: 8.13%; height: 3.03%; }
+.sim-h411 { left: 27.13%; top: 57.96%; width: 69.21%; height: 5.74%; }
+.sim-h412 { left: 86.48%; top: 65.11%; width: 9.25%; height: 3.03%; }
+.sim-h413 { left: 27.13%; top: 63.71%; width: 69.21%; height: 5.74%; }
+.sim-h414 { left: 27.13%; top: 69.56%; width: 69.21%; height: 5.74%; }
+.sim-h415 { left: 27.13%; top: 71.61%; width: 69.21%; height: 5.2%; }
+.sim-h416 { left: 82.22%; top: 55.04%; width: 13.62%; height: 3.03%; }
+.sim-h417 { left: 92.38%; top: 60.56%; width: 3.46%; height: 3.68%; }
 /* sim:end */
 
 /* Another computer? Mac, Linux and Windows by hand as tabs, with no script: a tab is a link to its panel, and the
