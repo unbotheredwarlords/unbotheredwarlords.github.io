@@ -56,14 +56,15 @@ $MAX_UNPACKED = 60MB
 # the zip's SHA-256, so a push to the site repo without that key can't reach any install (red team, 8 Nov 2026).
 # Made 8 Nov 2026 on the officer PC (scripts/New-SiteKey.ps1, 3072-bit). Empty would mean hash checks only, and no task.
 $PUBKEY = "<RSAKeyValue><Modulus>vKrTz422+MtsdZWaacw7a9rs22gmMvEOKfyaUnFdWLeoJJL2RaKEiOAvAIfu5l08HZADSBEd3m/tdIPqOYalv9NVo6ThuqOSVJgbHvK5PHCTmIbCIxt6q3miXHsL0OL8wAL8rEOwXUaux5tnyiehij7ZZXhycVh0AkBNGRVaUnc+C5eS15Ku7kbDrX9a9RTvWUeoUF4kxboAVQQ7hnRx+ArqZNMnFDnKbwJrTYwoa1se42hr+4mbZoONzoYauHPleqAI102ysNb/TllJwO7G0hlHCU6j0PoW5Vt1yHjK2u5h01xf+O/tJ7y4gbdSX7pyo1muRUwEKf1+i04TfocVMVYWCM2fiaRj5CZezNl88QxceyCyvXCDClavTWYHmjWx6Ces/V/B1ejfRBJL4xQaeKVCablvnT7JaQCtRnJDuRWmZbrHodSnXO7EVj/SRtOa2fNko6xCjuR7Fz6IRZAThGE91vLRmGp9ybwfUzBvTiuPpm8RhG1dlU+vTrOJSEPx</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>"
-# The kit's two Everyone addons and its highly recommended extra (ns.KIT, UW_Guild/Core.lua; bot/uwbot/layout.py), by
-# AddOns folder: what each is for, and its CurseForge page. The only addresses this setup ever opens, and only on a key
-# press (coordinator, 16 Nov 2026: a narrow exception to "no Start-Process", hardening's to sign off). The rest of the
-# kit is /uw kit's in game, so a newcomer isn't swamped.
+# The kit's Everyone addons (ns.KIT, UW_Guild/Core.lua; bot/uwbot/layout.py), by AddOns folder: what each is for, and
+# its CurseForge page. The only addresses this setup ever opens, and only on a key press (coordinator, 16 Nov 2026: a
+# narrow exception to "no Start-Process", hardening's to sign off). The rest of the kit is /uw kit's in game, so a
+# newcomer isn't swamped.
 $KIT_PAGES = [ordered]@{
-  "EllesmereUI" = @("the whole interface", "https://www.curseforge.com/wow/addons/ellesmereui")
-  "Questie"     = @("quests on the map", "https://www.curseforge.com/wow/addons/questie")
-  "DialogueUI"  = @("quest text", "https://www.curseforge.com/wow/addons/dialogueui")
+  "EllesmereUI"           = @("the whole interface", "https://www.curseforge.com/wow/addons/ellesmereui")
+  "OpenMap"               = @("world map", "https://www.curseforge.com/wow/addons/openmap")
+  "ForeverDungeonJournal" = @("dungeon and raid journal", "https://www.curseforge.com/wow/addons/dungeonjournal")
+  "DialogueUI"            = @("quest text", "https://www.curseforge.com/wow/addons/dialogueui")
 }
 $script:KitMissing = @()
 $VERSION_RX = '^(\d{4})\.(\d{2})\.(\d{2})(?:\.(\d{4}))?-([0-9a-f]{7})$'
@@ -118,7 +119,7 @@ function OfferKitPages {
     try { if ([Console]::KeyAvailable) { $key = [Console]::ReadKey($true) } } catch { Start-Sleep -Seconds 20; return }
     if ($key -and $key.Key -eq [ConsoleKey]::O) {
       $opened = @{}
-      foreach ($name in @($script:KitMissing | Select-Object -First 3)) {
+      foreach ($name in @($script:KitMissing | Select-Object -First 4)) {
         if ($opened.ContainsKey($name) -or -not $KIT_PAGES.Contains($name)) { continue }
         $opened[$name] = $true
         $page = $KIT_PAGES[$name][1]
@@ -137,7 +138,11 @@ function OfferKitPages {
 function MissingKit([string]$addonsDir) {
   $out = @()
   foreach ($name in $KIT_PAGES.Keys) {
-    if (-not (Test-Path -LiteralPath (Join-Path $addonsDir $name) -PathType Container)) { $out += $name }
+    $has = Test-Path -LiteralPath (Join-Path $addonsDir $name) -PathType Container
+    if (-not $has -and $name -eq "OpenMap") {
+      $has = Test-Path -LiteralPath (Join-Path $addonsDir "Leatrix_Maps") -PathType Container
+    }
+    if (-not $has) { $out += $name }
   }
   return ,$out
 }

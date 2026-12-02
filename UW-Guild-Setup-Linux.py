@@ -91,17 +91,25 @@ def log(text: str) -> None:
         pass
 
 
-# The kit's two Everyone addons and its highly recommended extra (ns.KIT; the Windows setup's $KIT_PAGES), by AddOns
-# folder. Here they are only listed: most terminals open an address on a click, and the setup starts no browser.
+# The kit's Everyone addons (ns.KIT; the Windows setup's $KIT_PAGES), by AddOns folder. Here they are only listed:
+# most terminals open an address on a click, and the setup starts no browser.
 KIT_PAGES = {
     "EllesmereUI": ("the whole interface", "https://www.curseforge.com/wow/addons/ellesmereui"),
-    "Questie": ("quests on the map", "https://www.curseforge.com/wow/addons/questie"),
+    "OpenMap": ("world map", "https://www.curseforge.com/wow/addons/openmap"),
+    "ForeverDungeonJournal": ("dungeon and raid journal", "https://www.curseforge.com/wow/addons/dungeonjournal"),
     "DialogueUI": ("quest text", "https://www.curseforge.com/wow/addons/dialogueui"),
 }
 
 
 def missing_kit(addons: Path) -> list[str]:
-    return [name for name in KIT_PAGES if not (addons / name).is_dir()]
+    out = []
+    for name in KIT_PAGES:
+        if (addons / name).is_dir():
+            continue
+        if name == "OpenMap" and (addons / "Leatrix_Maps").is_dir():
+            continue
+        out.append(name)
+    return out
 
 
 def done(code: int) -> None:
