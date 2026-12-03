@@ -147,8 +147,8 @@
             <span class="path-icon game" aria-hidden="true"><img src="img/icons/bars.webp" width="60" height="60" alt=""></span>
             <div>
               <h3><a href="#bars">New spells onto my bars</a></h3>
-              <p>A new rank replaces the old one on your bars; a new spell takes the first empty slot. Never macros or items. Off: new spells and ranks wait in your spellbook.</p>
-              <dl class="how"><div><dt>When</dt><dd>Every time you train.</dd></div><div><dt>You'll see</dt><dd><q>Frost Armor (Rank 2) replaces the old rank on your bars.</q> A brand-new spell lands in the first empty slot: <q>… is on your bars.</q></dd></div><div><dt>Tip</dt><dd>No empty slot? It tells you, and the spell waits in your spellbook (P) for you to drag.</dd></div></dl>
+              <p>Keeps your highest spell ranks active on your bars automatically, and puts newly learned spells in the first empty slot. Never overwrites macros or items. Off: new spells and ranks wait in your spellbook.</p>
+              <dl class="how"><div><dt>When</dt><dd>Every time you train, learn a spell, or log in.</dd></div><div><dt>You'll see</dt><dd><q>Frost Armor (Rank 2) replaces the old rank on your bars.</q> A brand-new spell lands in the first empty slot. If a slot couldn't update or a macro still hardcodes an older rank, chat lets you know.</dd></div><div><dt>Tip</dt><dd>No empty slot? It tells you, and the spell waits in your spellbook (P) to drag. A tick box in Settings lets healers keep intentional downranks.</dd></div></dl>
             </div>
           </li>
           <li class="feature" id="space">
@@ -171,9 +171,9 @@
             <span class="path-icon game" aria-hidden="true"><img src="img/icons/guide.webp" width="60" height="60" alt=""></span>
             <div>
               <h3><a href="#guide">Quest guide marker</a></h3>
-              <p>The map pin and on-screen marker point at your tracked quest's next step. Wandering NPCs: along their route, and a line once in sight. Your own pin always wins. Off: no map pin or marker for your next step.</p>
+              <p>The map pin and on-screen marker walk the shortest route across your tracked quests. Wandering NPCs: along their path, and a line once in sight. Your own pin always wins. Off: no map pin or marker for your next step.</p>
               <p class="tags"><span class="tag">Needs Questie</span></p>
-              <dl class="how"><div><dt>When</dt><dd>Questing, when you'd rather not open the map every minute.</dd></div><div><dt>You'll see</dt><dd>Track a quest and an on-screen marker points at its next step, with a pin on the map.</dd></div><div><dt>Tip</dt><dd>Your own map pin always wins: the marker steps aside until you turn it back on.</dd></div></dl>
+              <dl class="how"><div><dt>When</dt><dd>Questing, when you'd rather follow one clear arrow than open the map every minute.</dd></div><div><dt>You'll see</dt><dd>Track quests and an on-screen marker points at the nearest logical stop, previews the next stop underneath, and drops a pin on the map.</dd></div><div><dt>Tip</dt><dd>Place your own map pin any time and the guide steps aside until you clear it or re-enable routing in Settings.</dd></div></dl>
             </div>
           </li>
           <li class="feature" id="chain">
@@ -318,8 +318,8 @@
             <span class="path-icon game" aria-hidden="true"><img src="img/icons/macros.webp" width="60" height="60" alt=""></span>
             <div>
               <h3><a href="#macros">Class macros</a></h3>
-              <p>The guild's tested macros for your class and professions. Your own macro slots are left free.</p>
-              <dl class="how"><div><dt>When</dt><dd>You want macros other players of your class trust, without writing your own.</dd></div><div><dt>Try it</dt><dd>Press <b>Show mine</b>. Chat lists your class's guild macros, best first, each with when it helps. Adding one puts it on your cursor; click an action bar slot to place it.</dd></div></dl>
+              <p>The guild's tested macros for your class and professions, including a 5-button Easy Play set built for comfortable hand reach and zero wasted bar slots. Your own macro slots stay free.</p>
+              <dl class="how"><div><dt>When</dt><dd>You want clean, combat-ready class macros and ergonomic key placements without writing or debugging your own.</dd></div><div><dt>Try it</dt><dd>Press <b>Set up my macros</b> to place your class's tested Easy Play set onto your bars in one click, or <b>Show mine</b> to browse every macro with its recommended key and mouse-hand option.</dd></div><div><dt>Tip</dt><dd>Interrupts and emergency saves stop your current cast first, and combat skills are never trapped behind out-of-combat guards.</dd></div></dl>
             </div>
           </li>
           <li class="feature" id="report">
@@ -350,7 +350,7 @@
             <span class="path-icon game" aria-hidden="true"><img src="img/icons/view.webp" width="60" height="60" alt=""></span>
             <div>
               <h3><a href="#view">Outline and compass</a></h3>
-              <p>An outline of the ground you can walk on, drawn around you in the middle of the screen, and a compass across the top with your quest steps, quest givers and services. Turn each on with its button or a key in Key Bindings. Settings sets their size, color, place and what the compass shows. Inside a dungeon, with ForeverDungeonJournal, the compass names the bosses that drop an upgrade for you or that a quest of yours needs.</p>
+              <p>An outline of the ground you can walk on, drawn around you in the middle of the screen, and a compass across the top with your quest steps, map points of interest, quest givers and services. Cooperates quietly with OpenMap and RareScanner so map pins never double up. Inside a dungeon, with ForeverDungeonJournal, the compass names the bosses that drop an upgrade for you or that a quest of yours needs.</p>
               <dl class="how"><div><dt>When</dt><dd>Out in the world, when you'd rather watch the ground than the minimap.</dd></div><div><dt>Try it</dt><dd>Press <b>Walkable outline</b> or <b>Compass</b>; press it again to turn it off. <b>Settings</b> changes how each looks.</dd></div><div><dt>Tip</dt><dd>The outline needs Shortest Path Forever. Inside dungeons the game hides your position, so neither can point the way.</dd></div></dl>
             </div>
           </li>
@@ -358,8 +358,8 @@
             <span class="path-icon game" aria-hidden="true"><img src="img/icons/settings.webp" width="60" height="60" alt=""></span>
             <div>
               <h3><a href="#settings">All switches</a></h3>
-              <p>Every automatic helper with its on and off, in the game's own Settings window. Turning one off never changes your rank or progress.</p>
-              <dl class="how"><div><dt>When</dt><dd>You'd like one helper on and another off.</dd></div><div><dt>Try it</dt><dd>Press <b>Open settings</b>, or go to Esc, Options, AddOns, UW Guild. Each helper has a tick box and a line on what you lose without it.</dd></div></dl>
+              <p>Every automatic helper and addon integration with its own tick box, in the game's own Settings window and Control center. Turning one off never changes your rank or progress.</p>
+              <dl class="how"><div><dt>When</dt><dd>You'd like to tune individual helpers, addon integrations, display options, or Questie behavior in game.</dd></div><div><dt>Try it</dt><dd>Press <b>Open settings</b>, or go to Esc, Options, AddOns, UW Guild (including the <b>Integrations</b> sub-page). Each helper and integration has a tick box, quick action buttons, and a plain line on what you gain or lose.</dd></div><div><dt>Tip</dt><dd>Nothing stays hidden behind slash commands: every bar helper, routing rule, and companion-addon bridge can be toggled directly from the menus.</dd></div></dl>
             </div>
           </li>
         </ul>
