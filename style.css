@@ -158,21 +158,21 @@ h1 span { display: block; color: var(--gold); }
   width: max(100cqw, 100cqh * var(--ratio)); height: max(100cqh, 100cqw / var(--ratio)); container-type: size; }
 .embers span { position: absolute; left: var(--x); top: var(--y); width: 3px; height: 3px; margin: -1.5px; border-radius: 50%;
   background: var(--spark); box-shadow: 0 0 6px 2px color-mix(in srgb, var(--spark-glow) 65%, transparent); opacity: 0; will-change: transform, opacity; }
-/* The campfire (38.1% x 78.8%): most of the sparks, rising high. Braziers & torches: a couple each, a short lift. */
-.embers .fire { --y: 77%; --rise: 22cqh; --o: .92; }
+/* The campfire (38.1% x 77.9%): most of the sparks, rising high. Braziers & torches: a couple each, a short lift. */
+.embers .fire { --y: 77.9%; --rise: 22cqh; --o: .92; }
 .embers .fire:nth-child(1) { --x: 37.8%; --sway: 1.2cqh; animation-duration: 4.2s; animation-delay: 0s; }
-.embers .fire:nth-child(2) { --x: 38.9%; --sway: -1.6cqh; animation-duration: 5.1s; animation-delay: 1.1s; width: 2px; height: 2px; }
-.embers .fire:nth-child(3) { --x: 37.1%; --sway: 2cqh; animation-duration: 3.6s; animation-delay: 2.3s; }
-.embers .fire:nth-child(4) { --x: 39.4%; --sway: -.8cqh; animation-duration: 4.8s; animation-delay: .6s; width: 4px; height: 4px; }
+.embers .fire:nth-child(2) { --x: 38.8%; --sway: -1.6cqh; animation-duration: 5.1s; animation-delay: 1.1s; width: 2px; height: 2px; }
+.embers .fire:nth-child(3) { --x: 37.2%; --sway: 2cqh; animation-duration: 3.6s; animation-delay: 2.3s; }
+.embers .fire:nth-child(4) { --x: 39.2%; --sway: -.8cqh; animation-duration: 4.8s; animation-delay: .6s; width: 4px; height: 4px; }
 .embers .fire:nth-child(5) { --x: 38.3%; --sway: 1.8cqh; animation-duration: 5.6s; animation-delay: 3.2s; width: 2px; height: 2px; }
-.embers .fire:nth-child(6) { --x: 36.8%; --sway: -1.2cqh; animation-duration: 4.4s; animation-delay: 1.8s; }
-.embers .fire:nth-child(7) { --x: 39.0%; --sway: .9cqh; animation-duration: 3.9s; animation-delay: 4.1s; }
+.embers .fire:nth-child(6) { --x: 36.9%; --sway: -1.2cqh; animation-duration: 4.4s; animation-delay: 1.8s; }
+.embers .fire:nth-child(7) { --x: 38.9%; --sway: .9cqh; animation-duration: 3.9s; animation-delay: 4.1s; }
 .embers .fire:nth-child(8) { --x: 38.1%; --sway: -2cqh; animation-duration: 6s; animation-delay: 2.7s; width: 2px; height: 2px; }
 .embers .brazier { --rise: 9cqh; --o: .85; width: 2px; height: 2px; margin: -1px; }
-.embers .b1 { --x: 4.5%; --y: 49%; --o: .45; }     /* left brazier; sits behind the hero text on wide screens */
-.embers .b2 { --x: 30.1%; --y: 53.7%; }            /* guild hall left entrance torch */
-.embers .b3 { --x: 59.6%; --y: 28.1%; }            /* right watchtower lantern */
-.embers .b4 { --x: 39.8%; --y: 54.1%; }            /* guild hall right entrance torch */
+.embers .b1 { --x: 88.8%; --y: 41.0%; --o: .9; }    /* right foreground tripod brazier (replaces old painted sign) */
+.embers .b2 { --x: 30.1%; --y: 54.7%; }             /* guild hall left entrance torch */
+.embers .b3 { --x: 59.7%; --y: 28.1%; }             /* right watchtower lantern */
+.embers .b4 { --x: 39.8%; --y: 54.5%; }             /* guild hall right entrance torch */
 .embers .brazier:nth-child(odd)  { --sway: .8cqh; animation-duration: 3.4s; }
 .embers .brazier:nth-child(even) { --sway: -.6cqh; animation-duration: 4.1s; animation-delay: 1.7s; }
 .embers .b2:nth-child(odd), .embers .b4:nth-child(even) { animation-delay: .9s; }
