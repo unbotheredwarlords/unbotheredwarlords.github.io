@@ -230,7 +230,7 @@ h1 span { display: block; color: var(--gold); }
   .embers, .hero::after { display: none; }
   .btn, .path, .path::after, .path-icon, .steps li, .steps li::before, .way, .way li::before,
   .rank, .join-card, .kit-extras li, .faq details, .faq summary::before, .site-nav li a, .foot-nav li a,
-  .bar-brand img, .guide-rail a, .feature, .shot-link, .shot-link .guide-shot, .zoom-badge,
+  .bar-brand img, .guide-rail a, .gfilter-pill, .feature, .shot-link, .shot-link .guide-shot, .zoom-badge,
   .sim-hot, .sim-chip, .os-tabs a { transition: none !important; animation: none !important; }
   .btn:hover, .btn:active, .path:hover, .path:hover .path-icon, .steps li:hover, .steps li:hover::before,
   .way:hover, .way li:hover::before, .rank:hover, .rank:hover .path-icon, .join-card:hover,
@@ -528,18 +528,24 @@ footer a { padding-block: .35rem; }
   .ladder-fork .rank::after { display: none; }
 }
 
-/* guide.html: the addon guide, the in-game window's twin. Its pages in its order: a rail on the left that stays in
-   view on wide screens (chips above the pages on a phone), each page's real picture, then a row a feature under the
-   name the window gives it. A row's id is its key in the addon, so one feature can be linked (guide#call), and the
-   row a link lands on is marked. */
-.guide { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); margin-top: var(--s-7); }
+/* guide.html: the addon guide, the in-game window's twin, generated from UW_Guild/Handbook.lua + Options.lua +
+   Identity.lua + Core.lua by scripts/site_guide.py. Zero JS (strict CSP): a single sticky filter rail on the left
+   (one row on phones) backed by pure-CSS radio rules generated between guide-filter:start and guide-filter:end. */
+.guide { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); margin-top: var(--s-7); }
+.gfilter-radio { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%);
+  opacity: 0; pointer-events: none; }
 .guide-rail, .guide-pages { min-width: 0; }
 .guide-rail ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); }
-.guide-rail a { display: flex; align-items: center; gap: var(--s-2); min-height: 2.75rem; padding: .3rem .9rem .3rem .4rem;
-  border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--card);
-  color: var(--text); font: 700 var(--fs-small)/1.2 var(--sans); text-decoration: none;
-  transition: border-color .18s ease, background-color .18s ease, color .18s ease, transform .18s ease; }
-.guide-rail a:hover { border-color: var(--line-hi); color: var(--ember-200); }
+.gfilter-pill { display: flex; align-items: center; gap: var(--s-2); min-height: 2.75rem; padding: .3rem .75rem .3rem .4rem;
+  border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--card); cursor: pointer;
+  color: var(--text); font: 700 var(--fs-small)/1.2 var(--sans); user-select: none;
+  transition: border-color .18s ease, background-color .18s ease, color .18s ease; }
+.gfilter-pill:hover { border-color: var(--line-hi); color: var(--ember-200); }
+.gfilter-all { padding-left: .85rem; }
+.guide-rail .rail-title { flex: 1 1 auto; }
+.gcount { display: inline-grid; place-items: center; min-width: 1.4rem; padding: .05rem .38rem;
+  border-radius: 999px; background: var(--bg); border: 1px solid var(--line);
+  font-size: var(--fs-label); font-weight: 700; color: var(--muted); }
 .guide-rail .path-icon { width: 2rem; height: 2rem; margin: 0; float: none; font-size: 1rem; }
 .guide-rail .icon { width: 1.125rem; height: 1.125rem; }
 @media (max-width: 63.99rem) {   /* phones and tablets: the page list is one row that stays at the top while you read */
@@ -552,38 +558,64 @@ footer a { padding-block: .35rem; }
   .guide-page, .feature { scroll-margin-top: 4.5rem; }
 }
 @media (min-width: 64rem) {
-  .guide { grid-template-columns: 14.5rem minmax(0, 1fr); gap: var(--s-7); align-items: start; }
+  .guide { grid-template-columns: 15rem minmax(0, 1fr); gap: var(--s-7); align-items: start; }
   .guide-rail { position: sticky; top: var(--s-5); }
   .guide-rail ul { flex-direction: column; flex-wrap: nowrap; gap: var(--s-1); padding: var(--s-2);
     border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); }
-  .guide-rail a { border-color: transparent; background: none; }
-  .guide-rail a:hover { border-color: transparent; background: var(--card-2); }
+  .guide-rail .gfilter-pill { border-color: transparent; background: none; }
+  .guide-rail .gfilter-pill:hover { border-color: transparent; background: var(--card-2); }
 }
+/* guide-filter:start */
+#gf-all:checked ~ .guide-rail label[for="gf-all"],
+#gf-play:checked ~ .guide-rail label[for="gf-play"],
+#gf-level:checked ~ .guide-rail label[for="gf-level"],
+#gf-addons:checked ~ .guide-rail label[for="gf-addons"],
+#gf-guild:checked ~ .guide-rail label[for="gf-guild"] { background: var(--ember); color: var(--ember-ink); border-color: var(--ember); }
+#gf-all:checked ~ .guide-rail label[for="gf-all"] .gcount,
+#gf-play:checked ~ .guide-rail label[for="gf-play"] .gcount,
+#gf-level:checked ~ .guide-rail label[for="gf-level"] .gcount,
+#gf-addons:checked ~ .guide-rail label[for="gf-addons"] .gcount,
+#gf-guild:checked ~ .guide-rail label[for="gf-guild"] .gcount { background: color-mix(in srgb, var(--ember-ink) 18%, transparent); border-color: transparent; color: var(--ember-ink); }
+#gf-all:focus-visible ~ .guide-rail label[for="gf-all"],
+#gf-play:focus-visible ~ .guide-rail label[for="gf-play"],
+#gf-level:focus-visible ~ .guide-rail label[for="gf-level"],
+#gf-addons:focus-visible ~ .guide-rail label[for="gf-addons"],
+#gf-guild:focus-visible ~ .guide-rail label[for="gf-guild"] { outline: 2px solid var(--ember); outline-offset: 2px; }
+#gf-play:checked ~ .guide-pages .guide-page:not(#play):not(:target):not(:has(:target)),
+#gf-level:checked ~ .guide-pages .guide-page:not(#level):not(:target):not(:has(:target)),
+#gf-addons:checked ~ .guide-pages .guide-page:not(#addons):not(:target):not(:has(:target)),
+#gf-guild:checked ~ .guide-pages .guide-page:not(#guild):not(:target):not(:has(:target)) { display: none; }
+#gf-play:checked ~ .guide-pages #play,
+#gf-level:checked ~ .guide-pages #level,
+#gf-addons:checked ~ .guide-pages #addons,
+#gf-guild:checked ~ .guide-pages #guild { margin-top: 0; }
+/* guide-filter:end */
 .guide-page { scroll-margin-top: var(--s-5); }
-.guide-page + .guide-page { margin-top: var(--s-7); }
+.guide-page + .guide-page { margin-top: var(--s-6); }
 .page-guide .guide-page h2 { margin: 0 0 var(--s-4); font-size: var(--fs-h2-sm); }
-.guide-intro { color: var(--muted); margin: calc(var(--s-2) * -1) 0 var(--s-4); }
+.guide-intro { color: var(--muted); max-width: 48rem; margin: calc(var(--s-2) * -1) 0 var(--s-4); }
 .guide-shot { display: block; width: 100%; max-width: 48rem; height: auto; margin-bottom: var(--s-3); }
 .features { list-style: none; margin: 0; padding: 0; max-width: 48rem; border-top: 1px solid var(--line); }
-.feature { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem var(--s-3); border-bottom: 1px solid var(--line);
+.feature { display: flex; gap: 1rem; align-items: flex-start; padding: .8rem var(--s-3); border-bottom: 1px solid var(--line);
   scroll-margin-top: var(--s-5); min-width: 0; overflow-wrap: anywhere; border-radius: var(--radius-sm);
   transition: background-color .18s ease; }
 .feature:hover { background: color-mix(in srgb, var(--card) 55%, transparent); }
+.feature-body { flex: 1 1 auto; min-width: 0; }
 .feature .path-icon { margin: 0; float: none; }
 .path-icon.game { overflow: hidden; background: var(--bg-deep); border-color: var(--line-hi); border-radius: var(--radius-sm); }
 .path-icon.game img { display: block; width: 100%; height: 100%; }
-.feature h3 { margin: .15rem 0 .3rem; color: var(--text); }
+.feature h3 { margin: .1rem 0 .25rem; color: var(--text); }
 .feature h3 a { color: inherit; text-decoration: none; }
 .feature h3 a:hover { text-decoration: underline; }
 .feature p { color: var(--muted); }
 .feature:target { background: var(--card); box-shadow: inset 3px 0 0 var(--ember); }
-.how { display: grid; gap: .45rem; margin: .7rem 0 0; font-size: var(--fs-small); }
-.how > div { display: grid; grid-template-columns: 6.75rem minmax(0, 1fr); gap: .75rem; }
+.how { display: grid; gap: .35rem; margin: .55rem 0 0; font-size: var(--fs-small); }
+.how > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .75rem; }
 .how dt { color: var(--ember-200); font-weight: 700; }
 .how dd { margin: 0; color: var(--text); }
 .how q { color: var(--gold); quotes: "\201C" "\201D"; }
 @media (max-width: 30rem) { .how > div { grid-template-columns: 1fr; gap: .1rem; } }
-.tags { margin-top: var(--s-2); }
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: var(--s-2); }
 .tag { display: inline-block; padding: .1rem .65rem; border: 1px solid var(--glow-3); border-radius: 999px; background: var(--glow-1);
   color: var(--ember-100); font-size: var(--fs-label); font-weight: 700; }
 .guide-end { max-width: 48rem; margin-top: var(--s-6); }
