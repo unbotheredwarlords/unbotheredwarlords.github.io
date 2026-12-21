@@ -2,7 +2,7 @@
   "version": "2026.12.20.0355-2685be3",
   "released": "2026-12-20T03:55Z",
   "addon_commit": "2685be3",
-  "site_commit": "5fbcff2",
+  "site_commit": "2536a3e",
   "zip": "UW_Guild.zip",
   "zip_bytes": 1421430,
   "zip_sha256": "a935ba5f4fbabce874f123fcb9b681819c16965daa5f66c314235ebb51012ccf",
@@ -10,5 +10,5 @@
   "interface": [
     16001
   ],
-  "site": "1b13cd6ab70eddbd"
+  "site": "1277927d0175472e"
 }
