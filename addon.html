@@ -25,6 +25,7 @@
 <link rel="preload" href="fonts/barlow-semi-condensed-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-semi-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sim.css">
 </head>
 <body class="page-addon">
 <a class="skip" href="#main">Skip to content</a>
@@ -144,7 +145,6 @@
   <input class="sim-radio" type="radio" name="sim" id="sim-b_start_call" aria-label="Call a group, clicked, on Start here">
   <input class="sim-radio" type="radio" name="sim" id="sim-b_start_gear" aria-label="Undo last swap, clicked, on Start here">
   <input class="sim-radio" type="radio" name="sim" id="sim-b_start_prep" aria-label="Blackfathom Deeps, clicked, on Start here">
-  <input class="sim-radio" type="radio" name="sim" id="sim-m_settings_2" aria-label="Settings, page 2">
   <input class="sim-radio" type="radio" name="sim" id="sim-o_addons_alts" aria-label="Count my alts as me, opened, on Set up my game">
   <input class="sim-radio" type="radio" name="sim" id="sim-o_addons_keys" aria-label="Key layout, opened, on Set up my game">
   <input class="sim-radio" type="radio" name="sim" id="sim-o_addons_kit" aria-label="Addon kit, opened, on Set up my game">
@@ -242,7 +242,7 @@
   <input class="sim-radio" type="radio" name="sim" id="sim-u_start_prep_Razorfen_Kraul" aria-label="Razorfen Kraul, clicked, on Start here">
   <input class="sim-radio" type="radio" name="sim" id="sim-u_start_prep_Shadowfang_Keep" aria-label="Shadowfang Keep, clicked, on Start here">
   <div class="sim-view">
-    <div class="sim-st sim-st-b_addons_alts">
+    <div class="sim-st sim-st-b_addons_alts sim-g sim-g-addons">
       <img src="img/sim/b_addons_alts.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_addons_kit" aria-hidden="true"></label>
       <label class="sim-hot sim-h16" for="sim-o_addons_layout" aria-hidden="true"></label>
@@ -285,7 +285,7 @@
         UW Guild · Set up my game · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Play together · Addon kit · Ready · The few addons the guild plays with. · Check kit · Leveling · Fix my kit · Optional extras · Show kit · Gear and bags · Guild layout · The officers&#x27; raid frames, bars and meter. · Guild · Addon looks · Guild macros · Open · Tested macros for your class. Drag one onto a button. · Settings · Update macros · Key layout · Question 3 of 4 · No hold keys · Binds 1-6, Q, E, R, F, C, V to the main bar. · Shift: one more bar · Shift and Ctrl: two more · Count my alts as me · Save BattleTag · Your characters count as one person. · The game gave no BattleTag here, so nothing was saved. · Something broken? · Report · Report a problem, or test UW_Guild. · Self-test · Version · Share addon counts · Feature use, errors and setup, as totals with no names. · Chat buttons and quiet · Detailed tips · Buttons above chat, Next up and automatic lines. · Next up · 9 guildmates online · Turn off buttons · Turn off Next up · Turn on Quiet · UW The game gave no BattleTag here, so nothing was saved.
       </p>
     </div>
-    <div class="sim-st sim-st-b_addons_keys">
+    <div class="sim-st sim-st-b_addons_keys sim-g sim-g-addons">
       <img src="img/sim/b_addons_keys.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h43" for="sim-o_addons_kit" aria-hidden="true"></label>
       <label class="sim-hot sim-h46" for="sim-o_addons_layout" aria-hidden="true"></label>
@@ -328,7 +328,7 @@
         UW Guild · Set up my game · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Play together · Addon kit · Ready · The few addons the guild plays with. · Check kit · Leveling · Fix my kit · Optional extras · Show kit · Guild layout · Gear and bags · The officers&#x27; raid frames, bars and meter. · Guild · Addon looks · Guild macros · Tested macros for your class. Drag one onto a button. · Open · Update macros · Settings · Key layout · Question 2 of 4 · Binds 1-6, Q, E, R, F, C, V to the main bar. · I reach 1-3 · I reach 1-4 · I reach 1-5 · I reach 1-6 · Which number keys do you reach while moving, without looking? Answer with the buttons in the handbook (/uw), Your keys. · Count my alts as me · Save BattleTag · Your characters count as one person. · Something broken? · Report a problem, or test UW_Guild. · Report · Self-test · Version · Share addon counts · Feature use, errors and setup, as totals with no names. · Chat buttons and quiet · Detailed tips · Buttons above chat, Next up and automatic lines. · Next up · Turn off buttons · Turn off Next up · Turn on Quiet · 9 guildmates online · UW Which number keys do you reach while moving, without looking? Answer with the buttons in the handbook (/uw), Your keys.
       </p>
     </div>
-    <div class="sim-st sim-st-b_addons_kit">
+    <div class="sim-st sim-st-b_addons_kit sim-g sim-g-addons">
       <img src="img/sim/b_addons_kit.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h43" for="sim-o_addons_kit" aria-hidden="true"></label>
       <label class="sim-hot sim-h69" for="sim-o_addons_layout" aria-hidden="true"></label>
@@ -368,10 +368,10 @@
       <label class="sim-hot sim-h54" for="sim-t_addons_alts" aria-hidden="true"></label>
       <label class="sim-hot sim-h60" for="sim-t_addons_share" aria-hidden="true"></label>
       <p class="sr">
-        UW Guild · Set up my game · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Play together · Addon kit · Ready · The few addons the guild plays with. · Check kit · Leveling · Fix my kit · Optional extras · Show kit · Kit OK (v2026.12.21.2352-f966946). 2 more in chat · Gear and bags · Guild · Guild layout · The officers&#x27; raid frames, bars and meter. · Addon looks · Settings · Guild macros · Tested macros for your class. Drag one onto a button. · Open · Update macros · Key layout · Question 1 of 4 · Binds 1-6, Q, E, R, F, C, V to the main bar. · Mouse in right hand · Mouse in left hand · Count my alts as me · Save BattleTag · Your characters count as one person. · Something broken? · Report a problem, or test UW_Guild. · Report · Self-test · Version · Share addon counts · Feature use, errors and setup, as totals with no names. · Chat buttons and quiet · Detailed tips · Buttons above chat, Next up and automatic lines. · Next up · Turn off buttons · Turn off Next up · Turn on Quiet · 9 guildmates online · UW Kit OK (v2026.12.21.2352-f966946). · No error catcher: install BugSack (it brings BugGrabber) so /uw kit can count errors. · Whole kit: /uw kit list. Optional extras by goal: /uw kit extras. Something broken? /uw kit report
+        UW Guild · Set up my game · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Play together · Addon kit · Ready · The few addons the guild plays with. · Check kit · Leveling · Fix my kit · Optional extras · Show kit · Kit OK (v2026.12.22.1850-f265dd1). 2 more in chat · Gear and bags · Guild · Guild layout · The officers&#x27; raid frames, bars and meter. · Addon looks · Settings · Guild macros · Tested macros for your class. Drag one onto a button. · Open · Update macros · Key layout · Question 1 of 4 · Binds 1-6, Q, E, R, F, C, V to the main bar. · Mouse in right hand · Mouse in left hand · Count my alts as me · Save BattleTag · Your characters count as one person. · Something broken? · Report a problem, or test UW_Guild. · Report · Self-test · Version · Share addon counts · Feature use, errors and setup, as totals with no names. · Chat buttons and quiet · Detailed tips · Buttons above chat, Next up and automatic lines. · Next up · Turn off buttons · Turn off Next up · Turn on Quiet · 9 guildmates online · UW Kit OK (v2026.12.22.1850-f265dd1). · No error catcher: install BugSack (it brings BugGrabber) so /uw kit can count errors. · Whole kit: /uw kit list. Optional extras by goal: /uw kit extras. Something broken? /uw kit report
       </p>
     </div>
-    <div class="sim-st sim-st-b_addons_layout">
+    <div class="sim-st sim-st-b_addons_layout sim-g sim-g-addons">
       <img src="img/sim/b_addons_layout.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_addons_kit" aria-hidden="true"></label>
       <label class="sim-hot sim-h16" for="sim-o_addons_layout" aria-hidden="true"></label>
@@ -414,14 +414,14 @@
         UW Guild · Set up my game · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Play together · Addon kit · Ready · The few addons the guild plays with. · Check kit · Leveling · Fix my kit · Optional extras · Show kit · Gear and bags · Guild layout · The officers&#x27; raid frames, bars and meter. · Guild · Addon looks · No guild layout has been shared yet. · Guild macros · Settings · Tested macros for your class. Drag one onto a button. · Open · Update macros · Key layout · Question 1 of 4 · Binds 1-6, Q, E, R, F, C, V to the main bar. · Mouse in right hand · Mouse in left hand · Count my alts as me · Save BattleTag · Your characters count as one person. · Something broken? · Report · Report a problem, or test UW_Guild. · Self-test · Version · Share addon counts · Feature use, errors and setup, as totals with no names. · Chat buttons and quiet · Detailed tips · Buttons above chat, Next up and automatic lines. · Next up · 9 guildmates online · Turn off buttons · Turn off Next up · Turn on Quiet · UW No guild layout has been shared yet.
       </p>
     </div>
-    <div class="sim-st sim-st-b_addons_macros">
+    <div class="sim-st sim-st-b_addons_macros sim-g sim-g-addons">
       <img src="img/sim/b_addons_macros.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h85" for="sim-p_addons" aria-hidden="true"></label>
       <p class="sr">
         Guild macros · 5-Button Easy Play · Five macros made for the keys 1, 2, 3, Q and E. · Warrior macros · Click to pick up, then click a button on your bar. · Every class · Easy Attack · button: Dmg · not learned yet · Your best strike: Mortal Strike, Bloodthirst, Shield Slam or Sunder Armor. Alt: Charge or Intercept. · Easy Combo · button: Combo · Execute, Overpower, Revenge or Sunder Armor, whichever your stance allows. Alt: Hamstring. · Easy AoE · button: AoE · Thunder Clap; Whirlwind in Berserker; Taunt in Defensive, mouseover first. Alt: Cleave. · Interrupt · button: Int · Shield Bash in Battle or Defensive Stance, Pummel in Berserker, at your mouseover or target. · Easy Survive · button: Save · Defensive Stance, then Last Stand and Shield Wall. Alt: Berserker Stance, then Berserker Rage.
       </p>
     </div>
-    <div class="sim-st sim-st-b_addons_quiet">
+    <div class="sim-st sim-st-b_addons_quiet sim-g sim-g-addons">
       <img src="img/sim/b_addons_quiet.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h43" for="sim-o_addons_kit" aria-hidden="true"></label>
       <label class="sim-hot sim-h46" for="sim-o_addons_layout" aria-hidden="true"></label>
@@ -464,20 +464,20 @@
         UW Guild · Set up my game · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Play together · Addon kit · Ready · The few addons the guild plays with. · Check kit · Leveling · Fix my kit · Optional extras · Show kit · Guild layout · Gear and bags · The officers&#x27; raid frames, bars and meter. · Guild · Addon looks · Guild macros · Tested macros for your class. Drag one onto a button. · Open · Update macros · Settings · Key layout · Question 3 of 4 · Binds 1-6, Q, E, R, F, C, V to the main bar. · No hold keys · Shift: one more bar · Shift and Ctrl: two more · Count my alts as me · Save BattleTag · Your characters count as one person. · Something broken? · Report a problem, or test UW_Guild. · Report · Self-test · Version · Share addon counts · Feature use, errors and setup, as totals with no names. · Chat buttons and quiet · Buttons above chat, Next up and automatic lines. · Next up · Turn off buttons · Turn off Next up · Turn on Quiet · Detailed tips · Next up: nothing to suggest right now. It looks again at your next break (a level, a town, after a dungeon). · 9 guildmates online · UW Next up: nothing to suggest right now. It looks again at your next break (a level, a town, after a dungeon).
       </p>
     </div>
-    <div class="sim-st sim-st-b_addons_report">
+    <div class="sim-st sim-st-b_addons_report sim-g sim-g-addons">
       <img src="img/sim/b_addons_report.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h102" for="sim-p_addons" aria-hidden="true"></label>
       <p class="sr">
-        UW addon kit report · Press Ctrl+C, then paste it into /ask-officers in Discord. · UW kit report v2026.12.21.2352-f966946, client ? | missing: none | raid: DBM-Core or BigWigs | duplicates: none | kept as theirs: none | errors: no BugGrabber | blocked: none | no Forever file: none | needs another addon: none | UW_Guild errors: none | client lacks: nothing · UW Report ready: press Ctrl+C, then paste it into /ask-officers in Discord. Not on Discord? Whisper an officer: /uw audit shows them your kit.
+        UW addon kit report · Press Ctrl+C, then paste it into /ask-officers in Discord. · UW kit report v2026.12.22.1850-f265dd1, client ? | missing: none | raid: DBM-Core or BigWigs | duplicates: none | kept as theirs: none | errors: no BugGrabber | blocked: none | no Forever file: none | needs another addon: none | UW_Guild errors: none | client lacks: nothing · UW Report ready: press Ctrl+C, then paste it into /ask-officers in Discord. Not on Discord? Whisper an officer: /uw audit shows them your kit.
       </p>
     </div>
-    <div class="sim-st sim-st-b_addons_setup">
+    <div class="sim-st sim-st-b_addons_setup sim-g sim-g-addons">
       <img src="img/sim/b_addons_setup.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <p class="sr">
         Apply the Guild setup? It sets 3 settings. Undo UW changes reverts it. · Yes · No
       </p>
     </div>
-    <div class="sim-st sim-st-b_guild_contact">
+    <div class="sim-st sim-st-b_guild_contact sim-g sim-g-guild">
       <img src="img/sim/b_guild_contact.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_guild_craft" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_guild_welcome" aria-hidden="true"></label>
@@ -512,7 +512,7 @@
         UW Guild · Guild · Search · Welcome window · Start here · Open it · Our norms and how to get started. · Play together · Crafting · Share your recipes and see guildmates&#x27; too. · Who crafts what · Leveling · Cooldowns · Gear and bags · Rallies and group nights · What&#x27;s on · A heads-up before each Rally and group night. · Loot rules · How rolls work · Main spec before off spec, rolls only. · Set up my game · Guild jobs · Settings · Show jobs · Who holds each guild job; how to take one. · What you like · Pick · Pick what you enjoy, to find your people. · Rate a leader · Rate · Rate a guild group&#x27;s leader, in private. · Contact the Guild Master · Show · The Guild Master&#x27;s BattleTag. · Guild Master: add BattleTag Storm#110232 as a Battle.net friend. · Discord · Copy invite · Groups, events, raid nights. The invite, ready to copy. · Detailed tips · 9 guildmates online · UW Guild Master: add BattleTag Storm#110232 as a Battle.net friend.
       </p>
     </div>
-    <div class="sim-st sim-st-b_guild_craft">
+    <div class="sim-st sim-st-b_guild_craft sim-g sim-g-guild">
       <img src="img/sim/b_guild_craft.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_guild_craft" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_guild_welcome" aria-hidden="true"></label>
@@ -547,14 +547,14 @@
         UW Guild · Guild · Search · Welcome window · Start here · Open it · Our norms and how to get started. · Play together · Crafting · Share your recipes and see guildmates&#x27; too. · Who crafts what · Leveling · Cooldowns · Gear and bags · No professions recorded for you yet. Train one, then open its window once. Directory: 0 guildmate(s). /uw craft &lt;item&gt; finds a crafter, /uw craft &lt;profession&gt; lists them, /uw craft off stops sharing. · Set up my game · Rallies and group nights · What&#x27;s on · A heads-up before each Rally and group night. · Settings · Loot rules · How rolls work · Main spec before off spec, rolls only. · Guild jobs · Show jobs · Who holds each guild job; how to take one. · What you like · Pick · Pick what you enjoy, to find your people. · Rate a leader · Rate · Rate a guild group&#x27;s leader, in private. · Contact the Guild Master · Show · The Guild Master&#x27;s BattleTag. · Discord · Copy invite · Groups, events, raid nights. The invite, ready to copy. · Detailed tips · 9 guildmates online · UW No professions recorded for you yet. Train one, then open its window once. · Directory: 0 guildmate(s). /uw craft &lt;item&gt; finds a crafter, /uw craft &lt;profession&gt; lists them, /uw craft off stops sharing.
       </p>
     </div>
-    <div class="sim-st sim-st-b_guild_discord">
+    <div class="sim-st sim-st-b_guild_discord sim-g sim-g-guild">
       <img src="img/sim/b_guild_discord.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h102" for="sim-p_guild" aria-hidden="true"></label>
       <p class="sr">
         UW Discord invite · Press Ctrl+C, then paste it into your browser. · https://discord.gg/D5EZm3gAcZ
       </p>
     </div>
-    <div class="sim-st sim-st-b_guild_events">
+    <div class="sim-st sim-st-b_guild_events sim-g sim-g-guild">
       <img src="img/sim/b_guild_events.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_guild_craft" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_guild_welcome" aria-hidden="true"></label>
@@ -589,7 +589,7 @@
         UW Guild · Guild · Search · Welcome window · Start here · Open it · Our norms and how to get started. · Play together · Crafting · Share your recipes and see guildmates&#x27; too. · Who crafts what · Leveling · Cooldowns · Gear and bags · Rallies and group nights · What&#x27;s on · A heads-up before each Rally and group night. · Nothing on the guild calendar yet. New events show up here when an officer logs in. · Set up my game · Loot rules · Settings · How rolls work · Main spec before off spec, rolls only. · Guild jobs · Show jobs · Who holds each guild job; how to take one. · What you like · Pick · Pick what you enjoy, to find your people. · Rate a leader · Rate · Rate a guild group&#x27;s leader, in private. · Contact the Guild Master · Show · The Guild Master&#x27;s BattleTag. · Discord · Copy invite · Groups, events, raid nights. The invite, ready to copy. · Detailed tips · 9 guildmates online · UW Nothing on the guild calendar yet. New events show up here when an officer logs in.
       </p>
     </div>
-    <div class="sim-st sim-st-b_guild_jobs">
+    <div class="sim-st sim-st-b_guild_jobs sim-g sim-g-guild">
       <img src="img/sim/b_guild_jobs.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_guild_craft" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_guild_welcome" aria-hidden="true"></label>
@@ -624,14 +624,14 @@
         UW Guild · Guild · Search · Welcome window · Start here · Open it · Our norms and how to get started. · Play together · Crafting · Share your recipes and see guildmates&#x27; too. · Who crafts what · Leveling · Cooldowns · Gear and bags · Rallies and group nights · What&#x27;s on · A heads-up before each Rally and group night. · Loot rules · How rolls work · Main spec before off spec, rolls only. · Set up my game · Guild jobs · Settings · Show jobs · Who holds each guild job; how to take one. · Guild jobs, from guild notes (open the guild roster to see them): Welcome buddy: nobody yet · 2 more wanted Recruiter: nobody yet · 2 more wanted Event host: nobody yet · 2 more wanted Want one? Whisper an officer and they&#x27;ll add it to your guild note. · What you like · Pick · Pick what you enjoy, to find your people. · Rate a leader · Rate · Rate a guild group&#x27;s leader, in private. · Contact the Guild Master · Show · The Guild Master&#x27;s BattleTag. · Discord · Detailed tips · Copy invite · Groups, events, raid nights. The invite, ready to copy. · 9 guildmates online · UW Guild jobs, from guild notes (open the guild roster to see them): · Welcome buddy: nobody yet · 2 more wanted · Recruiter: nobody yet · 2 more wanted · Event host: nobody yet · 2 more wanted · Want one? Whisper an officer and they&#x27;ll add it to your guild note.
       </p>
     </div>
-    <div class="sim-st sim-st-b_guild_likes">
+    <div class="sim-st sim-st-b_guild_likes sim-g sim-g-guild">
       <img src="img/sim/b_guild_likes.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h158" for="sim-p_guild" aria-hidden="true"></label>
       <p class="sr">
         What do you like? · Leveling · Dungeons · Raids · PvP · Professions · Hanging out in voice · Exploring · Roleplay · Save
       </p>
     </div>
-    <div class="sim-st sim-st-b_guild_loot">
+    <div class="sim-st sim-st-b_guild_loot sim-g sim-g-guild">
       <img src="img/sim/b_guild_loot.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_guild_craft" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_guild_welcome" aria-hidden="true"></label>
@@ -666,7 +666,7 @@
         UW Guild · Guild · Search · Welcome window · Start here · Open it · Our norms and how to get started. · Play together · Crafting · Share your recipes and see guildmates&#x27; too. · Who crafts what · Leveling · Cooldowns · Gear and bags · Rallies and group nights · What&#x27;s on · A heads-up before each Rally and group night. · Loot rules · How rolls work · Main spec before off spec, rolls only. · Set up my game · Everyone: /roll for main spec, /roll 99 for off spec. /uw loot &lt;shift-click item&gt; starts a roll (Raiders or officers who lead or assist). Then: give &lt;name&gt; [reason] · end · cancel · undo · plus 1 more in chat · Settings · Guild jobs · Show jobs · Who holds each guild job; how to take one. · What you like · Pick · Pick what you enjoy, to find your people. · Rate a leader · Rate · Rate a guild group&#x27;s leader, in private. · Contact the Guild Master · Show · The Guild Master&#x27;s BattleTag. · Discord · Copy invite · Groups, events, raid nights. The invite, ready to copy. · Detailed tips · 9 guildmates online · UW Everyone: /roll for main spec, /roll 99 for off spec. · /uw loot &lt;shift-click item&gt; starts a roll (Raiders or officers who lead or assist). Then: give &lt;name&gt; [reason] · end · cancel · undo · plus · Order: main spec, regular raiders, fewer main-spec wins this week, then the highest roll. A leader may give a much bigger upgrade, and says why.
       </p>
     </div>
-    <div class="sim-st sim-st-b_guild_rate">
+    <div class="sim-st sim-st-b_guild_rate sim-g sim-g-guild">
       <img src="img/sim/b_guild_rate.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_guild_craft" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_guild_welcome" aria-hidden="true"></label>
@@ -701,14 +701,14 @@
         UW Guild · Guild · Search · Welcome window · Start here · Open it · Our norms and how to get started. · Play together · Crafting · Share your recipes and see guildmates&#x27; too. · Who crafts what · Leveling · Cooldowns · Gear and bags · Rallies and group nights · What&#x27;s on · A heads-up before each Rally and group night. · Loot rules · How rolls work · Main spec before off spec, rolls only. · Set up my game · Guild jobs · Settings · Show jobs · Who holds each guild job; how to take one. · What you like · Pick · Pick what you enjoy, to find your people. · Rate a leader · Rate · Rate a guild group&#x27;s leader, in private. · Lead or follow a guild raid or dungeon to a boss kill, then /uw rate 1-5 for its leader. · Contact the Guild Master · Show · The Guild Master&#x27;s BattleTag. · Discord · Copy invite · Groups, events, raid nights. The invite, ready to copy. · Detailed tips · 9 guildmates online · UW Lead or follow a guild raid or dungeon to a boss kill, then /uw rate 1-5 for its leader.
       </p>
     </div>
-    <div class="sim-st sim-st-b_guild_welcome">
+    <div class="sim-st sim-st-b_guild_welcome sim-g sim-g-guild">
       <img src="img/sim/b_guild_welcome.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h159" for="sim-p_guild" aria-hidden="true"></label>
       <p class="sr">
         Welcome to Unbothered Warlords · No sweat. No corpse camps. Just zug. · Leveling, dungeons and chill. All ages and levels welcome. · TURNED ON FOR YOU · Clear gear upgrades go on · New spells land on your bars · Delete drops your cheapest bag junk · Space uses quest items · Untick to turn off. Later: UW Guild &gt; Leveling or Gear and bags. · OUR NORMS Unbothered · Reliable · Fair · Be unbothered: talk about anything, with respect. No slurs, nothing demeaning. Take issues to an officer: whisper one, or /ask-officers in Discord. · · · Loot Main before Off: /roll for main, /roll 99 for off spec. · Nothing against ToS. · Helping a guildmate for free is welcome and never expected. · Works with your addons: EllesmereUI, OpenMap, Questie · Mentor a newcomer? Answer their asks in guild chat. · All features · Got it · Find guildmates
       </p>
     </div>
-    <div class="sim-st sim-st-b_items_gear">
+    <div class="sim-st sim-st-b_items_gear sim-g sim-g-items">
       <img src="img/sim/b_items_gear.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h173" for="sim-o_items_set_market" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_items_gear" aria-hidden="true"></label>
@@ -736,7 +736,7 @@
         UW Guild · Gear and bags · Upgrades, spec, bags and auction prices. · Search · Wear clear gear upgrades · Start here · Undo last swap · Puts on clear upgrades; asks on close calls. · Play together · Nothing to undo in the last 10 minutes. · Leveling · Delete and Make room in bags · Delete drops your cheapest junk; Make room swaps it for loot. · Send mats to my alts · What would go · Guild · One click mails crafting mats to your alts. · GearQuest follows my spec · Needs GearQuestForever · Set up my game · GearQuest ranks gear for the spec you play. · Settings · Cheap Upgrades follows my spec · Needs CheapUpgrades · Cheap Upgrades rates gear for the talents you&#x27;ve spent. · Market trends · Auction prices over time, and when to sell. · Open · Sync UW Buy Plan · Clear watchlist · Farm advice · Detailed tips · 9 guildmates online · UW Nothing to undo in the last 10 minutes.
       </p>
     </div>
-    <div class="sim-st sim-st-b_items_mail">
+    <div class="sim-st sim-st-b_items_mail sim-g sim-g-items">
       <img src="img/sim/b_items_mail.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h173" for="sim-o_items_set_market" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_items_gear" aria-hidden="true"></label>
@@ -764,14 +764,14 @@
         UW Guild · Gear and bags · Upgrades, spec, bags and auction prices. · Search · Wear clear gear upgrades · Start here · Undo last swap · Puts on clear upgrades; asks on close calls. · Play together · Delete and Make room in bags · Delete drops your cheapest junk; Make room swaps it for loot. · Leveling · Send mats to my alts · What would go · One click mails crafting mats to your alts. · No alts known yet. Log in to each alt once with UW_Guild on. · Guild · GearQuest follows my spec · Needs GearQuestForever · Set up my game · GearQuest ranks gear for the spec you play. · Settings · Cheap Upgrades follows my spec · Needs CheapUpgrades · Cheap Upgrades rates gear for the talents you&#x27;ve spent. · Market trends · Auction prices over time, and when to sell. · Open · Sync UW Buy Plan · Clear watchlist · Farm advice · Detailed tips · 9 guildmates online · UW No alts known yet. Log in to each alt once with UW_Guild on.
       </p>
     </div>
-    <div class="sim-st sim-st-b_items_set_market">
+    <div class="sim-st sim-st-b_items_set_market sim-g sim-g-items">
       <img src="img/sim/b_items_set_market.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h179" for="sim-p_items" aria-hidden="true"></label>
       <p class="sr">
         Market trends · Scan the Auction House on 4 or more days to see trends. Advice only. · Sync buy list · All · My bags · Buy · Sell · Watchlist · No matching items yet · Open the Auction House and run a scan, or switch tabs. · No items with prices yet. Scan the Auction House.
       </p>
     </div>
-    <div class="sim-st sim-st-b_level_chain">
+    <div class="sim-st sim-st-b_level_chain sim-g sim-g-level">
       <img src="img/sim/b_level_chain.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h184" for="sim-o_level_guide" aria-hidden="true"></label>
       <label class="sim-hot sim-h190" for="sim-o_level_view" aria-hidden="true"></label>
@@ -807,7 +807,7 @@
         UW Guild · Leveling · Turning one off never changes your rank or your progress. · Search · New spells onto my bars · Start here · New spells and ranks go onto your bars. · Play together · Space uses quest items · Space uses the quest item your target needs. · Quest guide marker · Gear and bags · A pin and marker at your quest&#x27;s next step. · My leveling route · XP spot for my level · Gathering run · Guild · Quest chain tags · List my chains · Shows each quest&#x27;s step in its chain (3/7). · Set up my game · Quest chains need Questie (with QuestieDB): /uw kit shows where to get it. · Settings · Keep the quest window open · Waits a moment for the next quest after a turn-in. · Dungeon lines in chat · Dungeons as they open, and their quests in your group. · Outline and compass · Walkable ground and a quest compass. · Outline · Compass · Power ring · A ring around you for nearby quest and elite enemies. · World map strip · Adds a bar under your World Map. · Detailed tips · 9 guildmates online · UW Quest chains need Questie (with QuestieDB): /uw kit shows where to get it.
       </p>
     </div>
-    <div class="sim-st sim-st-b_level_guide">
+    <div class="sim-st sim-st-b_level_guide sim-g sim-g-level">
       <img src="img/sim/b_level_guide.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h184" for="sim-o_level_guide" aria-hidden="true"></label>
       <label class="sim-hot sim-h190" for="sim-o_level_view" aria-hidden="true"></label>
@@ -843,14 +843,14 @@
         UW Guild · Leveling · Turning one off never changes your rank or your progress. · Search · New spells onto my bars · Start here · New spells and ranks go onto your bars. · Play together · Space uses quest items · Space uses the quest item your target needs. · Quest guide marker · Gear and bags · A pin and marker at your quest&#x27;s next step. · My leveling route · XP spot for my level · Gathering run · Guild · Free step-by-step leveling routes for every race: Polestar, free on CurseForge. · Set up my game · Quest chain tags · Settings · List my chains · Shows each quest&#x27;s step in its chain (3/7). · Keep the quest window open · Waits a moment for the next quest after a turn-in. · Dungeon lines in chat · Dungeons as they open, and their quests in your group. · Outline and compass · Walkable ground and a quest compass. · Outline · Compass · Power ring · A ring around you for nearby quest and elite enemies. · World map strip · Adds a bar under your World Map. · Detailed tips · 9 guildmates online · UW Free step-by-step leveling routes for every race: Polestar, free on CurseForge.
       </p>
     </div>
-    <div class="sim-st sim-st-b_play_call">
+    <div class="sim-st sim-st-b_play_call sim-g sim-g-play">
       <img src="img/sim/b_play_call.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h85" for="sim-p_play" aria-hidden="true"></label>
       <p class="sr">
         Lead a group · Dungeons · Good group for Shadowfang Keep (20-30): 2 guildmates and you (tank). Still needs a healer. · Who&#x27;s on · Call a group · [Guild] [Bo Quill]: Getting a group going for Shadowfang Keep (20-30), need a healer. Type inv here when you&#x27;re free. · Call this group · Raid · Leads · NAME · LVL · ZONE · Say · Nell Brook · 22 · The Barrens · Tass Vale · 30 · Orgrimmar · Shadowfang Keep · Blackfathom Deeps · Wailing Caverns · Rehearse · Ruins of Lordaeron · Excavation Site
       </p>
     </div>
-    <div class="sim-st sim-st-b_play_enchant">
+    <div class="sim-st sim-st-b_play_enchant sim-g sim-g-play">
       <img src="img/sim/b_play_enchant.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_play_call" aria-hidden="true"></label>
       <label class="sim-hot sim-h16" for="sim-o_play_prep" aria-hidden="true"></label>
@@ -880,7 +880,7 @@
         UW Guild · Play together · Search · Guildmates near my level · Start here · Find guildmates · Who&#x27;s on near your level, free ones first. · Call a group · Calls a group for your level in guild chat. · Leveling · Turn off asks · Gear and bags · Dungeon quests · Leads you to a dungeon&#x27;s quests and its door. · Blackfathom Deeps · Guild · Shadowfang Keep · Razorfen Kraul · Meet point · Needs a group · Set up my game · Your group&#x27;s markers point at you to meet up. · Settings · Thank a guildmate · Target them first · Thank someone you just grouped with. · Ask a guild enchanter · Ask an online enchanter from your character panel. · Best per slot · Hide the button · No guild enchanter knows an enchant for your gear yet. · Raid plan · Raid role. To join raids, tell an officer. · Show my plan · Open Calendar · Detailed tips · 9 guildmates online · UW No guild enchanter knows an enchant for your gear yet.
       </p>
     </div>
-    <div class="sim-st sim-st-b_play_near">
+    <div class="sim-st sim-st-b_play_near sim-g sim-g-play">
       <img src="img/sim/b_play_near.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h212" for="sim-o_play_call" aria-hidden="true"></label>
       <label class="sim-hot sim-h216" for="sim-o_play_prep" aria-hidden="true"></label>
@@ -909,7 +909,7 @@
         UW Guild · Play together · Search · Guildmates near my level · Start here · Who&#x27;s on near your level, free ones first. · Nell Brook · 22 · The Barrens · Leveling · Lio Pell · 23 · Wailing Caverns · busy · Gear and bags · Call a group · Calls a group for your level in guild chat. · Guild · Turn on asks · Set up my game · Dungeon quests · Leads you to a dungeon&#x27;s quests and its door. · Blackfathom Deeps · Settings · Shadowfang Keep · Razorfen Kraul · Meet point · Needs a group · Your group&#x27;s markers point at you to meet up. · Thank a guildmate · Target them first · Thank someone you just grouped with. · Ask a guild enchanter · Ask an online enchanter from your character panel. · Best per slot · Hide the button · Raid plan · Raid role. To join raids, tell an officer. · Show my plan · Open Calendar · Detailed tips · 9 guildmates online · UW 2 guildmates near level 24. Click a name in chat to whisper or invite: · 22 [Nell Brook] The Barrens · 23 [Lio Pell] Wailing Caverns (busy)
       </p>
     </div>
-    <div class="sim-st sim-st-b_play_plan">
+    <div class="sim-st sim-st-b_play_plan sim-g sim-g-play">
       <img src="img/sim/b_play_plan.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_play_call" aria-hidden="true"></label>
       <label class="sim-hot sim-h16" for="sim-o_play_prep" aria-hidden="true"></label>
@@ -939,7 +939,7 @@
         UW Guild · Play together · Search · Guildmates near my level · Start here · Find guildmates · Who&#x27;s on near your level, free ones first. · Call a group · Calls a group for your level in guild chat. · Leveling · Turn off asks · Gear and bags · Dungeon quests · Leads you to a dungeon&#x27;s quests and its door. · Blackfathom Deeps · Guild · Shadowfang Keep · Razorfen Kraul · Meet point · Needs a group · Set up my game · Your group&#x27;s markers point at you to meet up. · Settings · Thank a guildmate · Target them first · Thank someone you just grouped with. · Ask a guild enchanter · Ask an online enchanter from your character panel. · Best per slot · Show the button · Raid plan · Raid role. To join raids, tell an officer. · Show my plan · Open Calendar · No plan yet. Your raid leader sends one before the pull, from the boss&#x27;s guide in Discord (/uw plan ready checks your gear and bags). · Detailed tips · 9 guildmates online · UW No plan yet. Your raid leader sends one before the pull, from the boss&#x27;s guide in Discord (/uw plan ready checks your gear and bags).
       </p>
     </div>
-    <div class="sim-st sim-st-b_play_prep">
+    <div class="sim-st sim-st-b_play_prep sim-g sim-g-play">
       <img src="img/sim/b_play_prep.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_play_call" aria-hidden="true"></label>
       <label class="sim-hot sim-h16" for="sim-o_play_prep" aria-hidden="true"></label>
@@ -969,14 +969,14 @@
         UW Guild · Play together · Search · Guildmates near my level · Start here · Find guildmates · Who&#x27;s on near your level, free ones first. · Call a group · Calls a group for your level in guild chat. · Leveling · Turn off asks · Gear and bags · Dungeon quests · Leads you to a dungeon&#x27;s quests and its door. · Blackfathom Deeps · Guild · Shadowfang Keep · Razorfen Kraul · Dungeon prep needs Questie (with QuestieDB): /uw kit shows where to get it. · Set up my game · Settings · Meet point · Needs a group · Your group&#x27;s markers point at you to meet up. · Thank a guildmate · Target them first · Thank someone you just grouped with. · Ask a guild enchanter · Ask an online enchanter from your character panel. · Best per slot · Hide the button · Raid plan · Raid role. To join raids, tell an officer. · Show my plan · Open Calendar · Detailed tips · 9 guildmates online · UW Dungeon prep needs Questie (with QuestieDB): /uw kit shows where to get it.
       </p>
     </div>
-    <div class="sim-st sim-st-b_start_call">
+    <div class="sim-st sim-st-b_start_call sim-g sim-g-start">
       <img src="img/sim/b_start_call.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h85" for="sim-p_start" aria-hidden="true"></label>
       <p class="sr">
         Lead a group · Dungeons · Good group for Shadowfang Keep (20-30): 2 guildmates and you (tank). Still needs a healer. · Who&#x27;s on · Call a group · [Guild] [Bo Quill]: Getting a group going for Shadowfang Keep (20-30), need a healer. Type inv here when you&#x27;re free. · Call this group · Raid · Leads · NAME · LVL · ZONE · Say · Nell Brook · 22 · The Barrens · Tass Vale · 30 · Orgrimmar · Shadowfang Keep · Blackfathom Deeps · Wailing Caverns · Rehearse · Ruins of Lordaeron · Excavation Site
       </p>
     </div>
-    <div class="sim-st sim-st-b_start_gear">
+    <div class="sim-st sim-st-b_start_gear sim-g sim-g-start">
       <img src="img/sim/b_start_gear.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h240" for="sim-o_start_prep" aria-hidden="true"></label>
       <label class="sim-hot sim-h243" for="sim-o_start_call" aria-hidden="true"></label>
@@ -1000,7 +1000,7 @@
         UW Guild · Start here · Picked for you now. Level 24, member. · Search · Guildmates near my level · Who&#x27;s on near your level, free ones first. · Play together · Nell Brook · 22 · The Barrens · Leveling · Lio Pell · 23 · Wailing Caverns · busy · Gear and bags · Find guildmates · Guild · Dungeon quests · Blackfathom Deeps · Leads you to a dungeon&#x27;s quests and its door. · Set up my game · Shadowfang Keep · Razorfen Kraul · Call a group · Settings · Calls a group for your level in guild chat. · Turn on asks · Wear clear gear upgrades · Undo last swap · Puts on clear upgrades; asks on close calls. · Nothing to undo in the last 10 minutes. · Detailed tips · 9 guildmates online · UW Nothing to undo in the last 10 minutes.
       </p>
     </div>
-    <div class="sim-st sim-st-b_start_prep">
+    <div class="sim-st sim-st-b_start_prep sim-g sim-g-start">
       <img src="img/sim/b_start_prep.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h240" for="sim-o_start_prep" aria-hidden="true"></label>
       <label class="sim-hot sim-h249" for="sim-o_start_call" aria-hidden="true"></label>
@@ -1024,20 +1024,7 @@
         UW Guild · Start here · Picked for you now. Level 24, member. · Search · Guildmates near my level · Who&#x27;s on near your level, free ones first. · Play together · Nell Brook · 22 · The Barrens · Leveling · Lio Pell · 23 · Wailing Caverns · busy · Gear and bags · Find guildmates · Guild · Dungeon quests · Blackfathom Deeps · Leads you to a dungeon&#x27;s quests and its door. · Set up my game · Shadowfang Keep · Razorfen Kraul · Dungeon prep needs Questie (with QuestieDB): /uw kit shows where to get it. · Settings · Call a group · Calls a group for your level in guild chat. · Turn off asks · Wear clear gear upgrades · Undo last swap · Puts on clear upgrades; asks on close calls. · Detailed tips · 9 guildmates online · UW Dungeon prep needs Questie (with QuestieDB): /uw kit shows where to get it.
       </p>
     </div>
-    <div class="sim-st sim-st-m_settings_2">
-      <img src="img/sim/m_settings_2.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
-      <label class="sim-hot sim-h0" for="sim-p_start" aria-hidden="true"></label>
-      <label class="sim-hot sim-h1" for="sim-p_play" aria-hidden="true"></label>
-      <label class="sim-hot sim-h2" for="sim-p_level" aria-hidden="true"></label>
-      <label class="sim-hot sim-h3" for="sim-p_items" aria-hidden="true"></label>
-      <label class="sim-hot sim-h4" for="sim-p_guild" aria-hidden="true"></label>
-      <label class="sim-hot sim-h5" for="sim-p_addons" aria-hidden="true"></label>
-      <label class="sim-hot sim-h6" for="sim-p_settings" aria-hidden="true"></label>
-      <p class="sr">
-        UW Guild · Settings · Search · Every game and addon setting, in one place. · GAME · Start here · Camera and looting · Names over heads · Play together · Chat and text · Sound · Leveling · Comfort · Display and FPS · Gear and bags · Window look · Quest invites · Guild · Set up my game · ADDONS · Addon looks · Questie · Other addons · Integrations · UW GUILD · Outline and compass · Power ring · World map strip · Ask a guild enchanter · Market trends · Detailed tips · 9 guildmates online
-      </p>
-    </div>
-    <div class="sim-st sim-st-o_addons_alts">
+    <div class="sim-st sim-st-o_addons_alts sim-g sim-g-addons">
       <img src="img/sim/o_addons_alts.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h256" for="sim-o_addons_report" aria-hidden="true"></label>
       <label class="sim-hot sim-h263" for="sim-o_addons_quiet" aria-hidden="true"></label>
@@ -1064,7 +1051,7 @@
         UW Guild · Set up my game · Page 2 of 2 · Search · Count my alts as me · Start here · Save BattleTag · Your characters count as one person. · Play together · UW_Guild tells the guild bot which characters on this account are yours, so alts count as you. The list is never shown to anyone. · Leveling · Off: your characters count as separate people. · Gear and bags · Related: · Guildmates near my level · Thank a guildmate · Guild · UW_Guild tells the guild bot which characters on this account are yours, so alts count as you. Never shown. /uw alts off stops it. · Something broken? · Report · Report a problem, or test UW_Guild. · Settings · Self-test · Version · Share addon counts · Feature use, errors and setup, as totals with no names. · Chat buttons and quiet · Buttons above chat, Next up and automatic lines. · Next up · Turn off buttons · Turn off Next up · Turn on Quiet · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_addons_keys">
+    <div class="sim-st sim-st-o_addons_keys sim-g sim-g-addons">
       <img src="img/sim/o_addons_keys.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_addons_kit" aria-hidden="true"></label>
       <label class="sim-hot sim-h16" for="sim-o_addons_layout" aria-hidden="true"></label>
@@ -1093,7 +1080,7 @@
         UW Guild · Set up my game · Page 1 of 2 · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Play together · Addon kit · Ready · The few addons the guild plays with. · Check kit · Leveling · Fix my kit · Optional extras · Show kit · Gear and bags · Guild layout · The officers&#x27; raid frames, bars and meter. · Guild · Addon looks · Guild macros · Open · Tested macros for your class. Drag one onto a button. · Settings · Update macros · Key layout · Question 2 of 4 · I reach 1-3 · Binds 1-6, Q, E, R, F, C, V to the main bar. · I reach 1-4 · I reach 1-5 · I reach 1-6 · Four questions, then one click binds the guild&#x27;s key map to your main bar, and Shift or Ctrl bars if you want them. Keys you use for something else are never taken. Your old keys are saved; one click puts them back. Which number keys do you reach while moving, without looking? · Related: · Which number keys do you reach while moving, without looking? Answer with the buttons in the handbook (/uw), Your keys. · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_addons_kit">
+    <div class="sim-st sim-st-o_addons_kit sim-g sim-g-addons">
       <img src="img/sim/o_addons_kit.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-p_addons" aria-hidden="true"></label>
       <label class="sim-hot sim-h268" for="sim-o_addons_layout" aria-hidden="true"></label>
@@ -1119,10 +1106,10 @@
       <label class="sim-hot sim-h10" for="sim-u_addons_kit_Fix_my_kit" aria-hidden="true"></label>
       <label class="sim-hot sim-h12" for="sim-u_addons_kit_Show_kit" aria-hidden="true"></label>
       <p class="sr">
-        UW Guild · Set up my game · Page 1 of 2 · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Play together · Addon kit · Ready · The few addons the guild plays with. · Check kit · Leveling · Fix my kit · Optional extras · Show kit · Gear and bags · The few addons the guild plays with. Shows what&#x27;s missing or doubled up; Fix turns duplicates off and kit addons on. · Guild · Related: · Guild layout · Something broken? · Kit OK (v2026.12.21.2352-f966946). No error catcher: install BugSack (it brings BugGrabber) so /uw kit can count errors. Whole kit: /uw kit list. Optional extras by goal: /uw kit extras. Something broken? /uw kit report · Settings · The officers&#x27; raid frames, bars and meter. · Addon looks · Guild macros · Open · Tested macros for your class. Drag one onto a button. · Update macros · Key layout · Question 1 of 4 · Binds 1-6, Q, E, R, F, C, V to the main bar. · Mouse in right hand · Mouse in left hand · Detailed tips · 9 guildmates online
+        UW Guild · Set up my game · Page 1 of 2 · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Play together · Addon kit · Ready · The few addons the guild plays with. · Check kit · Leveling · Fix my kit · Optional extras · Show kit · Gear and bags · The few addons the guild plays with. Shows what&#x27;s missing or doubled up; Fix turns duplicates off and kit addons on. · Guild · Related: · Guild layout · Something broken? · Kit OK (v2026.12.22.1850-f265dd1). No error catcher: install BugSack (it brings BugGrabber) so /uw kit can count errors. Whole kit: /uw kit list. Optional extras by goal: /uw kit extras. Something broken? /uw kit report · Settings · The officers&#x27; raid frames, bars and meter. · Addon looks · Guild macros · Open · Tested macros for your class. Drag one onto a button. · Update macros · Key layout · Question 1 of 4 · Binds 1-6, Q, E, R, F, C, V to the main bar. · Mouse in right hand · Mouse in left hand · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_addons_layout">
+    <div class="sim-st sim-st-o_addons_layout sim-g sim-g-addons">
       <img src="img/sim/o_addons_layout.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_addons_kit" aria-hidden="true"></label>
       <label class="sim-hot sim-h16" for="sim-p_addons" aria-hidden="true"></label>
@@ -1151,7 +1138,7 @@
         UW Guild · Set up my game · Page 1 of 2 · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Play together · Addon kit · Ready · The few addons the guild plays with. · Check kit · Leveling · Fix my kit · Optional extras · Show kit · Gear and bags · Guild layout · The officers&#x27; raid frames, bars and meter. · Guild · Addon looks · Imports the raid frames, bars and meter the officers shared, through each addon&#x27;s own import. · Settings · Related: · Guild macros · No guild layout has been shared yet. · Tested macros for your class. Drag one onto a button. · Open · Update macros · Key layout · Question 1 of 4 · Binds 1-6, Q, E, R, F, C, V to the main bar. · Mouse in right hand · Mouse in left hand · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_addons_macros">
+    <div class="sim-st sim-st-o_addons_macros sim-g sim-g-addons">
       <img src="img/sim/o_addons_macros.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_addons_kit" aria-hidden="true"></label>
       <label class="sim-hot sim-h16" for="sim-o_addons_layout" aria-hidden="true"></label>
@@ -1180,7 +1167,7 @@
         UW Guild · Set up my game · Page 1 of 2 · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Play together · Addon kit · Ready · The few addons the guild plays with. · Check kit · Leveling · Fix my kit · Optional extras · Show kit · Gear and bags · Guild layout · The officers&#x27; raid frames, bars and meter. · Guild · Addon looks · Guild macros · Open · Tested macros for your class. Drag one onto a button. · Settings · Update macros · The guild&#x27;s tested macros: 5-Button Easy Play (1, 2, 3, Q and E), your class&#x27;s, every class&#x27;s and your professions&#x27;, each with what a press does and what Alt does. Drag one onto the button you want: nothing goes on your bars by itself, and your own macros stay as they are. Undo bar changes puts back what UW put on this character&#x27;s bars, newest first. Update macros brings the guild macros you have to their newest version. · Related: · Key layout · New spells onto my bars · Question 1 of 4 · Mouse in right hand · Binds 1-6, Q, E, R, F, C, V to the main bar. · Mouse in left hand · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_addons_quiet">
+    <div class="sim-st sim-st-o_addons_quiet sim-g sim-g-addons">
       <img src="img/sim/o_addons_quiet.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_addons_report" aria-hidden="true"></label>
       <label class="sim-hot sim-h291" for="sim-p_addons" aria-hidden="true"></label>
@@ -1207,7 +1194,7 @@
         UW Guild · Set up my game · Page 2 of 2 · Search · Count my alts as me · Start here · Save BattleTag · Your characters count as one person. · Play together · Something broken? · Report a problem, or test UW_Guild. · Report · Leveling · Self-test · Version · Gear and bags · Share addon counts · Feature use, errors and setup, as totals with no names. · Guild · Chat buttons and quiet · Buttons above chat, Next up and automatic lines. · Next up · Turn off buttons · Turn off Next up · Turn on Quiet · Settings · The buttons above chat show only while something waits for a click. Next up is one suggestion at a break. Quiet holds UW_Guild&#x27;s automatic whispers and guild lines; what you press still goes. · Related: · Next up: nothing to suggest right now. It looks again at your next break (a level, a town, after a dungeon). · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_addons_report">
+    <div class="sim-st sim-st-o_addons_report sim-g sim-g-addons">
       <img src="img/sim/o_addons_report.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-p_addons" aria-hidden="true"></label>
       <label class="sim-hot sim-h298" for="sim-o_addons_quiet" aria-hidden="true"></label>
@@ -1234,7 +1221,7 @@
         UW Guild · Set up my game · Page 2 of 2 · Search · Count my alts as me · Start here · Save BattleTag · Your characters count as one person. · Play together · Something broken? · Report a problem, or test UW_Guild. · Report · Leveling · Self-test · Version · Gear and bags · A short report for the officers, a self-test of UW_Guild, and your version against the newest. · Guild · Related: · Addon kit · Contact the Guild Master · Share addon counts · Feature use, errors and setup, as totals with no names. · Settings · Chat buttons and quiet · Next up · Buttons above chat, Next up and automatic lines. · Turn off buttons · Turn off Next up · Turn on Quiet · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_addons_setup">
+    <div class="sim-st sim-st-o_addons_setup sim-g sim-g-addons">
       <img src="img/sim/o_addons_setup.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h291" for="sim-o_addons_kit" aria-hidden="true"></label>
       <label class="sim-hot sim-h305" for="sim-o_addons_layout" aria-hidden="true"></label>
@@ -1263,7 +1250,7 @@
         UW Guild · Set up my game · Page 1 of 2 · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Play together · Sets your game the way the Guild Master plays it: camera, names over heads, chat, addon looks, keys and the guild layout. It asks first, and Undo UW changes reverts it. The Settings page has every lever. · Leveling · Gear and bags · Related: · Addon kit · Guild macros · Guild · Ready · The few addons the guild plays with. · Check kit · Fix my kit · Optional extras · Show kit · Settings · Guild layout · The officers&#x27; raid frames, bars and meter. · Addon looks · Tested macros for your class. Drag one onto a button. · Open · Update macros · Key layout · Question 1 of 4 · Binds 1-6, Q, E, R, F, C, V to the main bar. · Mouse in right hand · Mouse in left hand · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_addons_share">
+    <div class="sim-st sim-st-o_addons_share sim-g sim-g-addons">
       <img src="img/sim/o_addons_share.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_addons_report" aria-hidden="true"></label>
       <label class="sim-hot sim-h315" for="sim-o_addons_quiet" aria-hidden="true"></label>
@@ -1290,7 +1277,7 @@
         UW Guild · Set up my game · Page 2 of 2 · Search · Count my alts as me · Start here · Save BattleTag · Your characters count as one person. · Play together · Something broken? · Report a problem, or test UW_Guild. · Report · Leveling · Self-test · Version · Gear and bags · Share addon counts · Feature use, errors and setup, as totals with no names. · Guild · Once a day, tells the Guild Master&#x27;s addon which UW_Guild features you used, its errors, your setup and which addons do each job. Only totals are kept, never names. On officers&#x27; and buddies&#x27; addons, also the week-one counts. · Settings · Off: nothing is sent; nothing in game changes. · Related: · Addon kit · Addon counts: shared. Once a day, totals of UW_Guild features you used, its errors, your setup and which addons do each job; never names, other players or chat. /uw share off: your addon stops sending the Guild Master&#x27;s addon its daily counts (features used, UW_Guild errors, your setup, which addons do each job) and deletes what it held. Nothing in game changes. · Chat buttons and quiet · Buttons above chat, Next up and automatic lines. · Next up · Turn off buttons · Turn off Next up · Turn on Quiet · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_guild_contact">
+    <div class="sim-st sim-st-o_guild_contact sim-g sim-g-guild">
       <img src="img/sim/o_guild_contact.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_guild_craft" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_guild_welcome" aria-hidden="true"></label>
@@ -1325,7 +1312,7 @@
         UW Guild · Guild · Search · Welcome window · Start here · Open it · Our norms and how to get started. · Play together · Crafting · Share your recipes and see guildmates&#x27; too. · Who crafts what · Leveling · Cooldowns · Gear and bags · Rallies and group nights · What&#x27;s on · A heads-up before each Rally and group night. · Loot rules · How rolls work · Main spec before off spec, rolls only. · Set up my game · Guild jobs · Settings · Show jobs · Who holds each guild job; how to take one. · What you like · Pick · Pick what you enjoy, to find your people. · Rate a leader · Rate · Rate a guild group&#x27;s leader, in private. · Contact the Guild Master · Show · The Guild Master&#x27;s BattleTag. · The Guild Master&#x27;s BattleTag, for anything you&#x27;d rather not post in guild chat. · Related: · Guild Master: add BattleTag Storm#110232 as a Battle.net friend. · Detailed tips · Discord · Copy invite · Groups, events, raid nights. The invite, ready to copy. · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_guild_craft">
+    <div class="sim-st sim-st-o_guild_craft sim-g sim-g-guild">
       <img src="img/sim/o_guild_craft.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-p_guild" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_guild_welcome" aria-hidden="true"></label>
@@ -1351,7 +1338,7 @@
         UW Guild · Guild · Page 1 of 2 · Search · Welcome window · Start here · Open it · Our norms and how to get started. · Play together · Crafting · Share your recipes and see guildmates&#x27; too. · Who crafts what · Leveling · Cooldowns · Gear and bags · Guildmates see what you can craft, and you see theirs. Open each profession window once to add recipes. · Off: nothing is shared, and online guildmates forget what they had. · Related: · Send mats to my alts · Guild jobs · Set up my game · Sharing your professions with the guild. Open each profession window once to add your recipes. · Settings · Rallies and group nights · What&#x27;s on · A heads-up before each Rally and group night. · Loot rules · How rolls work · Main spec before off spec, rolls only. · Show jobs · Who holds each guild job; how to take one. · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_guild_discord">
+    <div class="sim-st sim-st-o_guild_discord sim-g sim-g-guild">
       <img src="img/sim/o_guild_discord.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_guild_craft" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_guild_welcome" aria-hidden="true"></label>
@@ -1386,7 +1373,7 @@
         UW Guild · Guild · Search · Welcome window · Start here · Open it · Our norms and how to get started. · Play together · Crafting · Share your recipes and see guildmates&#x27; too. · Who crafts what · Leveling · Cooldowns · Gear and bags · Rallies and group nights · What&#x27;s on · A heads-up before each Rally and group night. · Loot rules · How rolls work · Main spec before off spec, rolls only. · Set up my game · Guild jobs · Settings · Show jobs · Who holds each guild job; how to take one. · What you like · Pick · Pick what you enjoy, to find your people. · Rate a leader · Rate · Rate a guild group&#x27;s leader, in private. · Contact the Guild Master · Show · The Guild Master&#x27;s BattleTag. · Discord · Copy invite · Groups, events, raid nights. The invite, ready to copy. · Where groups and events come together. Raids need it, even just to listen. To link this character there, click Link my character in #welcome-rules, then type your character&#x27;s name. · Detailed tips · Related: · Raid plan · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_guild_events">
+    <div class="sim-st sim-st-o_guild_events sim-g sim-g-guild">
       <img src="img/sim/o_guild_events.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h43" for="sim-o_guild_craft" aria-hidden="true"></label>
       <label class="sim-hot sim-h38" for="sim-o_guild_welcome" aria-hidden="true"></label>
@@ -1421,7 +1408,7 @@
         UW Guild · Guild · Search · Welcome window · Start here · Open it · Our norms and how to get started. · Play together · Crafting · Share your recipes and see guildmates&#x27; too. · Who crafts what · Leveling · Cooldowns · Rallies and group nights · Gear and bags · What&#x27;s on · A heads-up before each Rally and group night. · A login line and a heads-up 10 minutes before each Rally or group night. /uw events lists them. · Set up my game · Off: no login line or 10-minute heads-ups. · Settings · Related: · Call a group · Guildmates near my level · Event lines and 10-minute heads-ups are on. · Loot rules · How rolls work · Main spec before off spec, rolls only. · Guild jobs · Show jobs · Who holds each guild job; how to take one. · What you like · Pick · Pick what you enjoy, to find your people. · Rate a leader · Rate · Rate a guild group&#x27;s leader, in private. · Contact the Guild Master · Show · The Guild Master&#x27;s BattleTag. · Detailed tips · Discord · Copy invite · Groups, events, raid nights. The invite, ready to copy. · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_guild_jobs">
+    <div class="sim-st sim-st-o_guild_jobs sim-g sim-g-guild">
       <img src="img/sim/o_guild_jobs.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h43" for="sim-o_guild_craft" aria-hidden="true"></label>
       <label class="sim-hot sim-h38" for="sim-o_guild_welcome" aria-hidden="true"></label>
@@ -1456,7 +1443,7 @@
         UW Guild · Guild · Search · Welcome window · Start here · Open it · Our norms and how to get started. · Play together · Crafting · Share your recipes and see guildmates&#x27; too. · Who crafts what · Leveling · Cooldowns · Rallies and group nights · Gear and bags · What&#x27;s on · A heads-up before each Rally and group night. · Loot rules · How rolls work · Main spec before off spec, rolls only. · Set up my game · Guild jobs · Show jobs · Who holds each guild job; how to take one. · Settings · Who holds each guild job, read from guild notes, and how to take one on. · Related: · Contact the Guild Master · Guild jobs, from guild notes (open the guild roster to see them): 4 more in chat · What you like · Pick · Pick what you enjoy, to find your people. · Rate a leader · Rate · Rate a guild group&#x27;s leader, in private. · Show · The Guild Master&#x27;s BattleTag. · Detailed tips · Discord · Copy invite · Groups, events, raid nights. The invite, ready to copy. · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_guild_likes">
+    <div class="sim-st sim-st-o_guild_likes sim-g sim-g-guild">
       <img src="img/sim/o_guild_likes.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_guild_craft" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_guild_welcome" aria-hidden="true"></label>
@@ -1491,7 +1478,7 @@
         UW Guild · Guild · Search · Welcome window · Start here · Open it · Our norms and how to get started. · Play together · Crafting · Share your recipes and see guildmates&#x27; too. · Who crafts what · Leveling · Cooldowns · Gear and bags · Rallies and group nights · What&#x27;s on · A heads-up before each Rally and group night. · Loot rules · How rolls work · Main spec before off spec, rolls only. · Set up my game · Guild jobs · Settings · Show jobs · Who holds each guild job; how to take one. · What you like · Pick · Pick what you enjoy, to find your people. · Pick what you enjoy: leveling, dungeons, raids, PvP, professions, social, exploring, RP. Linked on Discord, these show as your roles there. · Related: · Guildmates near my level · Rate a leader · Rate · Rate a guild group&#x27;s leader, in private. · Contact the Guild Master · Show · The Guild Master&#x27;s BattleTag. · Discord · Detailed tips · Copy invite · Groups, events, raid nights. The invite, ready to copy. · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_guild_loot">
+    <div class="sim-st sim-st-o_guild_loot sim-g sim-g-guild">
       <img src="img/sim/o_guild_loot.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h43" for="sim-o_guild_craft" aria-hidden="true"></label>
       <label class="sim-hot sim-h38" for="sim-o_guild_welcome" aria-hidden="true"></label>
@@ -1526,7 +1513,7 @@
         UW Guild · Guild · Search · Welcome window · Start here · Open it · Our norms and how to get started. · Play together · Crafting · Share your recipes and see guildmates&#x27; too. · Who crafts what · Leveling · Cooldowns · Rallies and group nights · Gear and bags · What&#x27;s on · A heads-up before each Rally and group night. · Loot rules · How rolls work · Main spec before off spec, rolls only. · Set up my game · Main spec before off spec, with rolls only. /roll for main spec, /roll 99 for off spec. · Settings · Related: · Raid plan · Rate a leader · Everyone: /roll for main spec, /roll 99 for off spec. 2 more in chat · Guild jobs · Show jobs · Who holds each guild job; how to take one. · What you like · Pick · Pick what you enjoy, to find your people. · Rate · Rate a guild group&#x27;s leader, in private. · Contact the Guild Master · Show · The Guild Master&#x27;s BattleTag. · Detailed tips · Discord · Copy invite · Groups, events, raid nights. The invite, ready to copy. · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_guild_rate">
+    <div class="sim-st sim-st-o_guild_rate sim-g sim-g-guild">
       <img src="img/sim/o_guild_rate.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h43" for="sim-o_guild_craft" aria-hidden="true"></label>
       <label class="sim-hot sim-h38" for="sim-o_guild_welcome" aria-hidden="true"></label>
@@ -1561,7 +1548,7 @@
         UW Guild · Guild · Search · Welcome window · Start here · Open it · Our norms and how to get started. · Play together · Crafting · Share your recipes and see guildmates&#x27; too. · Who crafts what · Leveling · Cooldowns · Rallies and group nights · Gear and bags · What&#x27;s on · A heads-up before each Rally and group night. · Loot rules · How rolls work · Main spec before off spec, rolls only. · Set up my game · Guild jobs · Show jobs · Who holds each guild job; how to take one. · Settings · What you like · Pick · Pick what you enjoy, to find your people. · Rate a leader · Rate · Rate a guild group&#x27;s leader, in private. · After a guild group&#x27;s boss kill, one private ask, at most once a day. · Off: no asks; /uw rate still works. · Related: · Thank a guildmate · You&#x27;ll be asked after a guild group&#x27;s boss kill, at most once a day. /uw rate off stops it. · Contact the Guild Master · Show · The Guild Master&#x27;s BattleTag. · Detailed tips · Discord · Copy invite · Groups, events, raid nights. The invite, ready to copy. · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_guild_welcome">
+    <div class="sim-st sim-st-o_guild_welcome sim-g sim-g-guild">
       <img src="img/sim/o_guild_welcome.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h373" for="sim-o_guild_craft" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-p_guild" aria-hidden="true"></label>
@@ -1596,7 +1583,7 @@
         UW Guild · Guild · Search · Welcome window · Start here · Open it · Our norms and how to get started. · Play together · Related: · Discord · Contact the Guild Master · Leveling · Crafting · Share your recipes and see guildmates&#x27; too. · Who crafts what · Gear and bags · Cooldowns · Rallies and group nights · What&#x27;s on · A heads-up before each Rally and group night. · Set up my game · Loot rules · How rolls work · Main spec before off spec, rolls only. · Settings · Guild jobs · Show jobs · Who holds each guild job; how to take one. · What you like · Pick · Pick what you enjoy, to find your people. · Rate a leader · Rate · Rate a guild group&#x27;s leader, in private. · Show · The Guild Master&#x27;s BattleTag. · Copy invite · Groups, events, raid nights. The invite, ready to copy. · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_items_bags">
+    <div class="sim-st sim-st-o_items_bags sim-g sim-g-items">
       <img src="img/sim/o_items_bags.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h392" for="sim-o_items_set_market" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_items_gear" aria-hidden="true"></label>
@@ -1624,7 +1611,7 @@
         UW Guild · Gear and bags · Upgrades, spec, bags and auction prices. · Search · Wear clear gear upgrades · Start here · Undo last swap · Puts on clear upgrades; asks on close calls. · Play together · Delete and Make room in bags · Delete drops your cheapest junk; Make room swaps it for loot. · Leveling · Delete on your bags drops the cheapest junk; with full bags, Make room swaps junk for better loot. Junk worth less than anything in full bags stays on the corpse. Shift-click Delete keeps an item. · Guild · Off: no Delete or Make room buttons; you clear bags by hand. · Related: · Send mats to my alts · Set up my game · Bag buttons are on: Delete for your cheapest junk, and Make room on the loot window when bags are full. · Settings · What would go · One click mails crafting mats to your alts. · GearQuest follows my spec · Needs GearQuestForever · GearQuest ranks gear for the spec you play. · Cheap Upgrades follows my spec · Needs CheapUpgrades · Cheap Upgrades rates gear for the talents you&#x27;ve spent. · Market trends · Auction prices over time, and when to sell. · Open · Sync UW Buy Plan · Clear watchlist · Farm advice · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_items_cuspec">
+    <div class="sim-st sim-st-o_items_cuspec sim-g sim-g-items">
       <img src="img/sim/o_items_cuspec.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h228" for="sim-o_items_set_market" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_items_gear" aria-hidden="true"></label>
@@ -1652,7 +1639,7 @@
         UW Guild · Gear and bags · Upgrades, spec, bags and auction prices. · Search · Wear clear gear upgrades · Start here · Undo last swap · Puts on clear upgrades; asks on close calls. · Play together · Delete and Make room in bags · Delete drops your cheapest junk; Make room swaps it for loot. · Leveling · Send mats to my alts · What would go · One click mails crafting mats to your alts. · GearQuest follows my spec · Guild · Needs GearQuestForever · GearQuest ranks gear for the spec you play. · Set up my game · Cheap Upgrades follows my spec · Needs CheapUpgrades · Cheap Upgrades rates gear for the talents you&#x27;ve spent. · Settings · Rates gear for the talents you&#x27;ve spent. A spec you pick in Cheap Upgrades stays until you respec. · Off: keeps the current spec. · Related: · Market trends · Auction prices over time, and when to sell. · Open · Sync UW Buy Plan · Clear watchlist · Farm advice · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_items_gear">
+    <div class="sim-st sim-st-o_items_gear sim-g sim-g-items">
       <img src="img/sim/o_items_gear.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h408" for="sim-o_items_set_market" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-p_items" aria-hidden="true"></label>
@@ -1680,7 +1667,7 @@
         UW Guild · Gear and bags · Upgrades, spec, bags and auction prices. · Search · Wear clear gear upgrades · Start here · Undo last swap · Puts on clear upgrades; asks on close calls. · Play together · Only when it&#x27;s clear: same slot and armor type, higher item level, no stat lower. Bind on Equip and other upgrades for your class and talents ask first, and say by how much. Never in combat or a loot roll. /uw gear undo swaps back. · Leveling · Off: no swaps, questions or upgrade notes; upgrades stay in your bags until you put them on. · Guild · Related: · Delete and Make room in bags · New spells onto my bars · Set up my game · Auto-equip is on. Clear upgrades go on by themselves, with a line here each time. · Settings · Delete drops your cheapest junk; Make room swaps it for loot. · Send mats to my alts · What would go · One click mails crafting mats to your alts. · GearQuest follows my spec · Needs GearQuestForever · GearQuest ranks gear for the spec you play. · Cheap Upgrades follows my spec · Needs CheapUpgrades · Cheap Upgrades rates gear for the talents you&#x27;ve spent. · Market trends · Auction prices over time, and when to sell. · Open · Sync UW Buy Plan · Clear watchlist · Farm advice · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_items_gqspec">
+    <div class="sim-st sim-st-o_items_gqspec sim-g sim-g-items">
       <img src="img/sim/o_items_gqspec.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h228" for="sim-o_items_set_market" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_items_gear" aria-hidden="true"></label>
@@ -1708,7 +1695,7 @@
         UW Guild · Gear and bags · Upgrades, spec, bags and auction prices. · Search · Wear clear gear upgrades · Start here · Undo last swap · Puts on clear upgrades; asks on close calls. · Play together · Delete and Make room in bags · Delete drops your cheapest junk; Make room swaps it for loot. · Leveling · Send mats to my alts · What would go · One click mails crafting mats to your alts. · GearQuest follows my spec · Guild · Needs GearQuestForever · GearQuest ranks gear for the spec you play. · Set up my game · Ranks gear for the spec you play (druids: bear or cat form). A spec you pick in GearQuest stays. · Settings · Off: keeps the current spec. · Related: · Cheap Upgrades follows my spec · Needs CheapUpgrades · Cheap Upgrades rates gear for the talents you&#x27;ve spent. · Market trends · Auction prices over time, and when to sell. · Open · Sync UW Buy Plan · Clear watchlist · Farm advice · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_items_mail">
+    <div class="sim-st sim-st-o_items_mail sim-g sim-g-items">
       <img src="img/sim/o_items_mail.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h209" for="sim-o_items_set_market" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_items_gear" aria-hidden="true"></label>
@@ -1736,7 +1723,7 @@
         UW Guild · Gear and bags · Upgrades, spec, bags and auction prices. · Search · Wear clear gear upgrades · Start here · Undo last swap · Puts on clear upgrades; asks on close calls. · Play together · Delete and Make room in bags · Delete drops your cheapest junk; Make room swaps it for loot. · Leveling · Send mats to my alts · What would go · One click mails crafting mats to your alts. · One click mails crafting materials to your own alt whose professions use them. /uw mail shows what would go. · Guild · Set up my game · Off: no Send mats button; mail by hand. · Related: · Crafting · Settings · No alts known yet. Log in to each alt once with UW_Guild on. · GearQuest follows my spec · Needs GearQuestForever · GearQuest ranks gear for the spec you play. · Cheap Upgrades follows my spec · Needs CheapUpgrades · Cheap Upgrades rates gear for the talents you&#x27;ve spent. · Market trends · Auction prices over time, and when to sell. · Open · Sync UW Buy Plan · Clear watchlist · Farm advice · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_items_set_market">
+    <div class="sim-st sim-st-o_items_set_market sim-g sim-g-items">
       <img src="img/sim/o_items_set_market.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h420" for="sim-p_items" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_items_gear" aria-hidden="true"></label>
@@ -1764,7 +1751,7 @@
         UW Guild · Gear and bags · Upgrades, spec, bags and auction prices. · Search · Wear clear gear upgrades · Start here · Undo last swap · Puts on clear upgrades; asks on close calls. · Play together · Delete and Make room in bags · Delete drops your cheapest junk; Make room swaps it for loot. · Leveling · Send mats to my alts · What would go · One click mails crafting mats to your alts. · GearQuest follows my spec · Guild · Needs GearQuestForever · GearQuest ranks gear for the spec you play. · Set up my game · Cheap Upgrades follows my spec · Needs CheapUpgrades · Cheap Upgrades rates gear for the talents you&#x27;ve spent. · Settings · Market trends · Auction prices over time, and when to sell. · Open · Sync UW Buy Plan · Clear watchlist · Farm advice · Auction house prices over time for what you carry, and advice on when to sell. · Related: · Window look · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_level_bars">
+    <div class="sim-st sim-st-o_level_bars sim-g sim-g-level">
       <img src="img/sim/o_level_bars.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h429" for="sim-o_level_guide" aria-hidden="true"></label>
       <label class="sim-hot sim-h422" for="sim-p_level" aria-hidden="true"></label>
@@ -1791,7 +1778,7 @@
         UW Guild · Leveling · Page 1 of 2 · Search · Turning one off never changes your rank or your progress. · Start here · New spells onto my bars · New spells and ranks go onto your bars. · Play together · A new rank replaces the old one on your bars; a new spell takes the first empty slot. Never macros or items. · Off: new spells and ranks wait in your spellbook. · Gear and bags · Related: · Wear clear gear upgrades · Guild macros · Guild · Bars on: new spells go into an empty bar slot, and spell ranks auto-update to your highest rank (/uw bars ranks checks now; /uw bars off stops it). · Set up my game · Settings · Space uses quest items · Space uses the quest item your target needs. · Quest guide marker · A pin and marker at your quest&#x27;s next step. · My leveling route · XP spot for my level · Gathering run · Quest chain tags · List my chains · Shows each quest&#x27;s step in its chain (3/7). · Keep the quest window open · Waits a moment for the next quest after a turn-in. · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_level_chain">
+    <div class="sim-st sim-st-o_level_chain sim-g sim-g-level">
       <img src="img/sim/o_level_chain.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h441" for="sim-o_level_guide" aria-hidden="true"></label>
       <label class="sim-hot sim-h422" for="sim-o_level_bars" aria-hidden="true"></label>
@@ -1818,7 +1805,7 @@
         UW Guild · Leveling · Page 1 of 2 · Search · Turning one off never changes your rank or your progress. · Start here · New spells onto my bars · New spells and ranks go onto your bars. · Play together · Space uses quest items · Space uses the quest item your target needs. · Gear and bags · Quest guide marker · A pin and marker at your quest&#x27;s next step. · My leveling route · Guild · XP spot for my level · Gathering run · Quest chain tags · Set up my game · List my chains · Shows each quest&#x27;s step in its chain (3/7). · Settings · Questie&#x27;s tracker shows each quest&#x27;s step in its chain (3/7); hover for every step. /uw chain lists them. · Off: Questie&#x27;s tracker shows quest names only. · Related: · Dungeon quests · Chain tags in Questie&#x27;s tracker are on. Hover a quest title to see every step. · Keep the quest window open · Waits a moment for the next quest after a turn-in. · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_level_dungeons">
+    <div class="sim-st sim-st-o_level_dungeons sim-g sim-g-level">
       <img src="img/sim/o_level_dungeons.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h449" for="sim-o_level_view" aria-hidden="true"></label>
       <label class="sim-hot sim-h422" for="sim-p_level" aria-hidden="true"></label>
@@ -1840,7 +1827,7 @@
         UW Guild · Leveling · Page 2 of 2 · Search · Turning one off never changes your rank or your progress. · Start here · Dungeon lines in chat · Dungeons as they open, and their quests in your group. · Play together · At a level where a dungeon opens, one line in your chat names it. Inside one with a group, a line names its quests and who carries each, and a button tells the group. · Gear and bags · Off: neither line, and no button. · Guild · Related: · Dungeon quests · Call a group · Set up my game · On: a line when a dungeon opens at your level, and your group&#x27;s quests inside one. /uw dungeons off stops them. · Settings · Outline and compass · Walkable ground and a quest compass. · Outline · Compass · Power ring · A ring around you for nearby quest and elite enemies. · World map strip · Adds a bar under your World Map. · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_level_guide">
+    <div class="sim-st sim-st-o_level_guide sim-g sim-g-level">
       <img src="img/sim/o_level_guide.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h441" for="sim-p_level" aria-hidden="true"></label>
       <label class="sim-hot sim-h422" for="sim-o_level_bars" aria-hidden="true"></label>
@@ -1867,7 +1854,7 @@
         UW Guild · Leveling · Page 1 of 2 · Search · Turning one off never changes your rank or your progress. · Start here · New spells onto my bars · New spells and ranks go onto your bars. · Play together · Space uses quest items · Space uses the quest item your target needs. · Gear and bags · Quest guide marker · A pin and marker at your quest&#x27;s next step. · My leveling route · Guild · XP spot for my level · Gathering run · The map pin and on-screen marker point at your tracked quest&#x27;s next step. Wandering NPCs: along their route, and a line once in sight. Your own pin always wins. · Set up my game · Settings · Off: no map pin or marker for your next step. · Related: · Dungeon quests · Quest chain tags · The quest guide is on, but it needs Questie to point anywhere: /uw kit shows where to get it. · List my chains · Shows each quest&#x27;s step in its chain (3/7). · Keep the quest window open · Waits a moment for the next quest after a turn-in. · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_level_hold">
+    <div class="sim-st sim-st-o_level_hold sim-g sim-g-level">
       <img src="img/sim/o_level_hold.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h441" for="sim-o_level_guide" aria-hidden="true"></label>
       <label class="sim-hot sim-h422" for="sim-o_level_bars" aria-hidden="true"></label>
@@ -1894,7 +1881,7 @@
         UW Guild · Leveling · Page 1 of 2 · Search · Turning one off never changes your rank or your progress. · Start here · New spells onto my bars · New spells and ranks go onto your bars. · Play together · Space uses quest items · Space uses the quest item your target needs. · Gear and bags · Quest guide marker · A pin and marker at your quest&#x27;s next step. · My leveling route · Guild · XP spot for my level · Gathering run · Quest chain tags · Set up my game · List my chains · Shows each quest&#x27;s step in its chain (3/7). · Settings · Keep the quest window open · Waits a moment for the next quest after a turn-in. · After a turn-in, DialogueUI waits a moment for the next quest. · Off: it closes as it normally would. · Related: · Guild layout · Quest window stays open for the next quest. · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_level_mapactions">
+    <div class="sim-st sim-st-o_level_mapactions sim-g sim-g-level">
       <img src="img/sim/o_level_mapactions.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h462" for="sim-o_level_guide" aria-hidden="true"></label>
       <label class="sim-hot sim-h471" for="sim-o_level_view" aria-hidden="true"></label>
@@ -1930,7 +1917,7 @@
         UW Guild · Leveling · Turning one off never changes your rank or your progress. · Search · New spells onto my bars · Start here · New spells and ranks go onto your bars. · Space uses quest items · Play together · Space uses the quest item your target needs. · Quest guide marker · My leveling route · A pin and marker at your quest&#x27;s next step. · Gear and bags · XP spot for my level · Gathering run · Quest chain tags · Guild · List my chains · Shows each quest&#x27;s step in its chain (3/7). · Set up my game · Keep the quest window open · Waits a moment for the next quest after a turn-in. · Settings · Dungeon lines in chat · Dungeons as they open, and their quests in your group. · Outline and compass · Walkable ground and a quest compass. · Outline · Compass · Power ring · A ring around you for nearby quest and elite enemies. · World map strip · Adds a bar under your World Map. · Adds a bar under your World Map. Click its x to hide it. · Off: no bar under your World Map. · Related: · World map strip off. Turn it back on in the UW Guild window under Leveling. · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_level_powerring">
+    <div class="sim-st sim-st-o_level_powerring sim-g sim-g-level">
       <img src="img/sim/o_level_powerring.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h478" for="sim-o_level_view" aria-hidden="true"></label>
       <label class="sim-hot sim-h422" for="sim-o_level_dungeons" aria-hidden="true"></label>
@@ -1952,7 +1939,7 @@
         UW Guild · Leveling · Page 2 of 2 · Search · Turning one off never changes your rank or your progress. · Start here · Dungeon lines in chat · Dungeons as they open, and their quests in your group. · Play together · Outline and compass · Walkable ground and a quest compass. · Settings · Gear and bags · Outline · Compass · Power ring · Guild · A ring around you for nearby quest and elite enemies. · Shows a ring around you for nearby quest and elite enemies. Click its x to hide it. · Set up my game · Off: no ring around your character. · Related: · Quest guide marker · Power ring off. Turn it back on in the UW Guild window under Leveling. · World map strip · Adds a bar under your World Map. · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_level_space">
+    <div class="sim-st sim-st-o_level_space sim-g sim-g-level">
       <img src="img/sim/o_level_space.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h487" for="sim-o_level_guide" aria-hidden="true"></label>
       <label class="sim-hot sim-h422" for="sim-o_level_bars" aria-hidden="true"></label>
@@ -1979,7 +1966,7 @@
         UW Guild · Leveling · Page 1 of 2 · Search · Turning one off never changes your rank or your progress. · Start here · New spells onto my bars · New spells and ranks go onto your bars. · Play together · Space uses quest items · Space uses the quest item your target needs. · Gear and bags · When your target is part of a quest you carry an item for, and it&#x27;s in range, Space uses the item. Shift+Space uses it in fights too. · Guild · Off: Space only jumps. · Set up my game · Related: · Quest guide marker · Quest chain tags · Space for quest items is on: Space next to a quest target, Shift+Space in fights too. · Settings · My leveling route · A pin and marker at your quest&#x27;s next step. · XP spot for my level · Gathering run · List my chains · Shows each quest&#x27;s step in its chain (3/7). · Keep the quest window open · Waits a moment for the next quest after a turn-in. · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_level_view">
+    <div class="sim-st sim-st-o_level_view sim-g sim-g-level">
       <img src="img/sim/o_level_view.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h478" for="sim-p_level" aria-hidden="true"></label>
       <label class="sim-hot sim-h422" for="sim-o_level_dungeons" aria-hidden="true"></label>
@@ -2001,7 +1988,7 @@
         UW Guild · Leveling · Page 2 of 2 · Search · Turning one off never changes your rank or your progress. · Start here · Dungeon lines in chat · Dungeons as they open, and their quests in your group. · Play together · Outline and compass · Walkable ground and a quest compass. · Settings · Gear and bags · Outline · Compass · An outline of the ground you can walk on, drawn around you in the middle of the screen, and a compass across the top with your quest steps, quest givers and services. Turn each on with its button or a key in Key Bindings. Settings sets their size, color, place and what the compass shows. Inside a dungeon, with ForeverDungeonJournal, the compass names the bosses that drop an upgrade for you or that a quest of yours needs. · Guild · Set up my game · Related: · Quest guide marker · Dungeon quests · Power ring · A ring around you for nearby quest and elite enemies. · World map strip · Adds a bar under your World Map. · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_play_call">
+    <div class="sim-st sim-st-o_play_call sim-g sim-g-play">
       <img src="img/sim/o_play_call.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-p_play" aria-hidden="true"></label>
       <label class="sim-hot sim-h497" for="sim-o_play_prep" aria-hidden="true"></label>
@@ -2031,7 +2018,7 @@
         UW Guild · Play together · Search · Guildmates near my level · Start here · Find guildmates · Who&#x27;s on near your level, free ones first. · Call a group · Calls a group for your level in guild chat. · Leveling · Turn on asks · Gear and bags · Writes a line in guild chat for the dungeon at your level, then you invite whoever types inv. Anyone can also just ask in guild chat. · Guild · Related: · Dungeon quests · Thank a guildmate · Set up my game · Leads you to a dungeon&#x27;s quests and its door. · Blackfathom Deeps · Settings · Shadowfang Keep · Razorfen Kraul · Meet point · Needs a group · Your group&#x27;s markers point at you to meet up. · Target them first · Thank someone you just grouped with. · Ask a guild enchanter · Ask an online enchanter from your character panel. · Best per slot · Hide the button · Raid plan · Raid role. To join raids, tell an officer. · Show my plan · Open Calendar · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_play_enchant">
+    <div class="sim-st sim-st-o_play_enchant sim-g sim-g-play">
       <img src="img/sim/o_play_enchant.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_play_call" aria-hidden="true"></label>
       <label class="sim-hot sim-h16" for="sim-o_play_prep" aria-hidden="true"></label>
@@ -2061,7 +2048,7 @@
         UW Guild · Play together · Search · Guildmates near my level · Start here · Find guildmates · Who&#x27;s on near your level, free ones first. · Call a group · Calls a group for your level in guild chat. · Leveling · Turn off asks · Gear and bags · Dungeon quests · Leads you to a dungeon&#x27;s quests and its door. · Blackfathom Deeps · Guild · Shadowfang Keep · Razorfen Kraul · Meet point · Needs a group · Set up my game · Your group&#x27;s markers point at you to meet up. · Settings · Thank a guildmate · Target them first · Thank someone you just grouped with. · Ask a guild enchanter · Ask an online enchanter from your character panel. · Best per slot · Hide the button · The icon under your wrist slot lists enchants online guildmates can make for your gear, best value for your level, gear and gold first. Click one to whisper them. A notice says when one is near you. · Related: · Crafting · No guild enchanter knows an enchant for your gear yet. · Raid plan · Raid role. To join raids, tell an officer. · Show my plan · Detailed tips · Open Calendar · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_play_meet">
+    <div class="sim-st sim-st-o_play_meet sim-g sim-g-play">
       <img src="img/sim/o_play_meet.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_play_call" aria-hidden="true"></label>
       <label class="sim-hot sim-h16" for="sim-o_play_prep" aria-hidden="true"></label>
@@ -2092,7 +2079,7 @@
         UW Guild · Play together · Search · Guildmates near my level · Start here · Find guildmates · Who&#x27;s on near your level, free ones first. · Call a group · Calls a group for your level in guild chat. · Leveling · Turn off asks · Gear and bags · Dungeon quests · Leads you to a dungeon&#x27;s quests and its door. · Blackfathom Deeps · Guild · Shadowfang Keep · Razorfen Kraul · Meet point · Needs a group · Set up my game · Your group&#x27;s markers point at you to meet up. · Settings · In a group, your spot becomes the group&#x27;s meet point: their markers point at you until you clear it. · Clear it · Related: · Quest guide marker · Thank a guildmate · Target them first · Thank someone you just grouped with. · Ask a guild enchanter · Ask an online enchanter from your character panel. · Best per slot · Hide the button · Raid plan · Raid role. To join raids, tell an officer. · Show my plan · Open Calendar · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_play_near">
+    <div class="sim-st sim-st-o_play_near sim-g sim-g-play">
       <img src="img/sim/o_play_near.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h517" for="sim-o_play_call" aria-hidden="true"></label>
       <label class="sim-hot sim-h497" for="sim-o_play_prep" aria-hidden="true"></label>
@@ -2122,7 +2109,7 @@
         UW Guild · Play together · Search · Guildmates near my level · Start here · Find guildmates · Who&#x27;s on near your level, free ones first. · Who&#x27;s online within a few levels of you, free ones first. Click a name in chat to whisper or invite. · Leveling · Related: · Call a group · Dungeon quests · Meet point · Gear and bags · Calls a group for your level in guild chat. · Guild · Turn on asks · Set up my game · Leads you to a dungeon&#x27;s quests and its door. · Blackfathom Deeps · Settings · Shadowfang Keep · Razorfen Kraul · Needs a group · Your group&#x27;s markers point at you to meet up. · Thank a guildmate · Target them first · Thank someone you just grouped with. · Ask a guild enchanter · Ask an online enchanter from your character panel. · Best per slot · Hide the button · Raid plan · Raid role. To join raids, tell an officer. · Show my plan · Open Calendar · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_play_plan">
+    <div class="sim-st sim-st-o_play_plan sim-g sim-g-play">
       <img src="img/sim/o_play_plan.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_play_call" aria-hidden="true"></label>
       <label class="sim-hot sim-h16" for="sim-o_play_prep" aria-hidden="true"></label>
@@ -2152,7 +2139,7 @@
         UW Guild · Play together · Search · Guildmates near my level · Start here · Find guildmates · Who&#x27;s on near your level, free ones first. · Call a group · Calls a group for your level in guild chat. · Leveling · Turn off asks · Gear and bags · Dungeon quests · Leads you to a dungeon&#x27;s quests and its door. · Blackfathom Deeps · Guild · Shadowfang Keep · Razorfen Kraul · Meet point · Needs a group · Set up my game · Your group&#x27;s markers point at you to meet up. · Settings · Thank a guildmate · Target them first · Thank someone you just grouped with. · Ask a guild enchanter · Ask an online enchanter from your character panel. · Best per slot · Show the button · Raid plan · Raid role. To join raids, tell an officer. · Show my plan · Open Calendar · The raid leader pastes the plan code; you see your lines. Guild kills, attendance and loot awards are shared live from the raid. · Related: · Loot rules · Addon kit · No plan yet. Your raid leader sends one before the pull, from the boss&#x27;s guide in Discord (/uw plan ready checks your gear and bags). · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_play_prep">
+    <div class="sim-st sim-st-o_play_prep sim-g sim-g-play">
       <img src="img/sim/o_play_prep.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_play_call" aria-hidden="true"></label>
       <label class="sim-hot sim-h16" for="sim-p_play" aria-hidden="true"></label>
@@ -2182,7 +2169,7 @@
         UW Guild · Play together · Search · Guildmates near my level · Start here · Find guildmates · Who&#x27;s on near your level, free ones first. · Call a group · Calls a group for your level in guild chat. · Leveling · Turn off asks · Gear and bags · Dungeon quests · Leads you to a dungeon&#x27;s quests and its door. · Blackfathom Deeps · Guild · Shadowfang Keep · Razorfen Kraul · Before a dungeon, an arrow walks you to each of its quests you can take now, then to the entrance. Pick one near your level. · Set up my game · Settings · Related: · Quest guide marker · Dungeon prep needs Questie (with QuestieDB): /uw kit shows where to get it. · Meet point · Needs a group · Your group&#x27;s markers point at you to meet up. · Thank a guildmate · Target them first · Thank someone you just grouped with. · Ask a guild enchanter · Best per slot · Ask an online enchanter from your character panel. · Hide the button · Raid plan · Raid role. To join raids, tell an officer. · Show my plan · Detailed tips · Open Calendar · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_play_thanks">
+    <div class="sim-st sim-st-o_play_thanks sim-g sim-g-play">
       <img src="img/sim/o_play_thanks.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_play_call" aria-hidden="true"></label>
       <label class="sim-hot sim-h16" for="sim-o_play_prep" aria-hidden="true"></label>
@@ -2212,7 +2199,7 @@
         UW Guild · Play together · Search · Guildmates near my level · Start here · Find guildmates · Who&#x27;s on near your level, free ones first. · Call a group · Calls a group for your level in guild chat. · Leveling · Turn off asks · Gear and bags · Dungeon quests · Leads you to a dungeon&#x27;s quests and its door. · Blackfathom Deeps · Guild · Shadowfang Keep · Razorfen Kraul · Meet point · Needs a group · Set up my game · Your group&#x27;s markers point at you to meet up. · Settings · Thank a guildmate · Target them first · Thank someone you just grouped with. · Thank someone you grouped with in the last 3 hours. It counts toward their Officer path. Once a day each. · Related: · Rate a leader · Ask a guild enchanter · Ask an online enchanter from your character panel. · Best per slot · Hide the button · Raid plan · Raid role. To join raids, tell an officer. · Show my plan · Open Calendar · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_start_call">
+    <div class="sim-st sim-st-o_start_call sim-g sim-g-start">
       <img src="img/sim/o_start_call.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h240" for="sim-o_start_prep" aria-hidden="true"></label>
       <label class="sim-hot sim-h243" for="sim-p_start" aria-hidden="true"></label>
@@ -2236,7 +2223,7 @@
         UW Guild · Start here · Picked for you now. Level 24, member. · Search · Guildmates near my level · Who&#x27;s on near your level, free ones first. · Play together · Nell Brook · 22 · The Barrens · Leveling · Lio Pell · 23 · Wailing Caverns · busy · Gear and bags · Find guildmates · Guild · Dungeon quests · Blackfathom Deeps · Leads you to a dungeon&#x27;s quests and its door. · Set up my game · Shadowfang Keep · Razorfen Kraul · Call a group · Settings · Calls a group for your level in guild chat. · Turn off asks · Writes a line in guild chat for the dungeon at your level, then you invite whoever types inv. Anyone can also just ask in guild chat. · Related: · Thank a guildmate · Wear clear gear upgrades · Undo last swap · Puts on clear upgrades; asks on close calls. · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_start_gear">
+    <div class="sim-st sim-st-o_start_gear sim-g sim-g-start">
       <img src="img/sim/o_start_gear.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h240" for="sim-o_start_prep" aria-hidden="true"></label>
       <label class="sim-hot sim-h243" for="sim-o_start_call" aria-hidden="true"></label>
@@ -2260,7 +2247,7 @@
         UW Guild · Start here · Picked for you now. Level 24, member. · Search · Guildmates near my level · Who&#x27;s on near your level, free ones first. · Play together · Nell Brook · 22 · The Barrens · Leveling · Lio Pell · 23 · Wailing Caverns · busy · Gear and bags · Find guildmates · Guild · Dungeon quests · Blackfathom Deeps · Leads you to a dungeon&#x27;s quests and its door. · Set up my game · Shadowfang Keep · Razorfen Kraul · Call a group · Settings · Calls a group for your level in guild chat. · Turn on asks · Wear clear gear upgrades · Undo last swap · Puts on clear upgrades; asks on close calls. · Only when it&#x27;s clear: same slot and armor type, higher item level, no stat lower. Bind on Equip and other upgrades for your class and talents ask first, and say by how much. Never in combat or a loot roll. /uw gear undo swaps back. · Off: no swaps, questions or upgrade notes; upgrades stay in your bags until you put them on. · Related: · Delete and Make room in bags · New spells onto my bars · Auto-equip is on. Clear upgrades go on by themselves, with a line here each time. · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_start_near">
+    <div class="sim-st sim-st-o_start_near sim-g sim-g-start">
       <img src="img/sim/o_start_near.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h530" for="sim-o_start_prep" aria-hidden="true"></label>
       <label class="sim-hot sim-h533" for="sim-o_start_call" aria-hidden="true"></label>
@@ -2284,7 +2271,7 @@
         UW Guild · Start here · Picked for you now. Level 24, member. · Search · Guildmates near my level · Who&#x27;s on near your level, free ones first. · Play together · Nell Brook · 22 · The Barrens · Leveling · Lio Pell · 23 · Wailing Caverns · busy · Gear and bags · Find guildmates · Guild · Who&#x27;s online within a few levels of you, free ones first. Click a name in chat to whisper or invite. · Set up my game · Related: · Call a group · Dungeon quests · Meet point · Settings · Leads you to a dungeon&#x27;s quests and its door. · Blackfathom Deeps · Shadowfang Keep · Razorfen Kraul · Calls a group for your level in guild chat. · Turn off asks · Wear clear gear upgrades · Undo last swap · Puts on clear upgrades; asks on close calls. · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-o_start_prep">
+    <div class="sim-st sim-st-o_start_prep sim-g sim-g-start">
       <img src="img/sim/o_start_prep.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h240" for="sim-p_start" aria-hidden="true"></label>
       <label class="sim-hot sim-h536" for="sim-o_start_call" aria-hidden="true"></label>
@@ -2490,7 +2477,7 @@
       <label class="sim-hot sim-h5" for="sim-p_addons" aria-hidden="true"></label>
       <label class="sim-hot sim-h6" for="sim-p_settings" aria-hidden="true"></label>
       <p class="sr">
-        UW Guild · Settings · Search · Every game and addon setting, in one place. · GAME · Start here · Camera and looting · Names over heads · Play together · Chat and text · Sound · Leveling · Comfort · Display and FPS · Gear and bags · Window look · Quest invites · Guild · Set up my game · ADDONS · Addon looks · Questie · Other addons · Integrations · UW GUILD · Outline and compass · Power ring · World map strip · Ask a guild enchanter · Market trends · Detailed tips · 9 guildmates online
+        UW Guild · Settings · Every game and addon setting, in one place. · Search · GAME · Start here · Camera and looting · Names over heads · Play together · Chat and text · Sound · Leveling · Comfort · Display and FPS · Gear and bags · Window look · Quest invites · Guild · Set up my game · ADDONS · Addon looks · Questie · Other addons · Integrations · UW GUILD · Outline and compass · Power ring · World map strip · Ask a guild enchanter · Market trends · Detailed tips · 9 guildmates online
       </p>
     </div>
     <div class="sim-st sim-st-p_start">
@@ -2517,7 +2504,7 @@
         UW Guild · Start here · Picked for you now. Level 24, member. · Search · Guildmates near my level · Who&#x27;s on near your level, free ones first. · Play together · Nell Brook · 22 · The Barrens · Leveling · Lio Pell · 23 · Wailing Caverns · busy · Gear and bags · Find guildmates · Guild · Dungeon quests · Blackfathom Deeps · Leads you to a dungeon&#x27;s quests and its door. · Set up my game · Shadowfang Keep · Razorfen Kraul · Call a group · Settings · Calls a group for your level in guild chat. · Turn off asks · Wear clear gear upgrades · Undo last swap · Puts on clear upgrades; asks on close calls. · Detailed tips · 9 guildmates online
       </p>
     </div>
-    <div class="sim-st sim-st-t_addons_alts">
+    <div class="sim-st sim-st-t_addons_alts sim-g sim-g-addons">
       <img src="img/sim/t_addons_alts.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h43" for="sim-o_addons_kit" aria-hidden="true"></label>
       <label class="sim-hot sim-h46" for="sim-o_addons_layout" aria-hidden="true"></label>
@@ -2559,7 +2546,7 @@
         UW Guild · Set up my game · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Play together · Addon kit · Ready · The few addons the guild plays with. · Check kit · Leveling · Fix my kit · Optional extras · Show kit · Guild layout · Gear and bags · The officers&#x27; raid frames, bars and meter. · Guild · Addon looks · Guild macros · Tested macros for your class. Drag one onto a button. · Open · Update macros · Settings · Key layout · Question 3 of 4 · Binds 1-6, Q, E, R, F, C, V to the main bar. · No hold keys · Shift: one more bar · Shift and Ctrl: two more · Count my alts as me · Your characters count as one person. · Off: your characters count as separate people. Turn it back on: UW Guild &gt; Set up my game. · Something broken? · Report a problem, or test UW_Guild. · Report · Self-test · Version · Share addon counts · Feature use, errors and setup, as totals with no names. · Chat buttons and quiet · Detailed tips · Buttons above chat, Next up and automatic lines. · Next up · Turn off buttons · Turn off Next up · Turn on Quiet · 9 guildmates online · Off · Open settings · UW Off: your characters count as separate people. Turn it back on: UW Guild &gt; Set up my game.
       </p>
     </div>
-    <div class="sim-st sim-st-t_addons_share">
+    <div class="sim-st sim-st-t_addons_share sim-g sim-g-addons">
       <img src="img/sim/t_addons_share.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h561" for="sim-o_addons_kit" aria-hidden="true"></label>
       <label class="sim-hot sim-h564" for="sim-o_addons_layout" aria-hidden="true"></label>
@@ -2602,7 +2589,7 @@
         UW Guild · Set up my game · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Addon kit · Play together · Ready · Check kit · The few addons the guild plays with. · Leveling · Fix my kit · Optional extras · Show kit · Guild layout · Gear and bags · The officers&#x27; raid frames, bars and meter. · Addon looks · Guild · Guild macros · Tested macros for your class. Drag one onto a button. · Open · Update macros · Settings · Key layout · Question 3 of 4 · Binds 1-6, Q, E, R, F, C, V to the main bar. · No hold keys · Shift: one more bar · Shift and Ctrl: two more · Count my alts as me · Save BattleTag · Your characters count as one person. · Something broken? · Report a problem, or test UW_Guild. · Report · Self-test · Version · Share addon counts · Feature use, errors and setup, as totals with no names. · /uw share off: your addon stops sending the Guild Master&#x27;s addon its daily counts (features used, UW_Guild errors, your setup, which addons do each job) and deletes what it held. Nothing in game changes. · Chat buttons and quiet · Detailed tips · Buttons above chat, Next up and automatic lines. · Next up · Turn off buttons · Turn off Next up · Turn on Quiet · 9 guildmates online · Off · Open settings · UW /uw share off: your addon stops sending the Guild Master&#x27;s addon its daily counts (features used, UW_Guild errors, your setup, which addons do each job) and deletes what it held. Nothing in game changes.
       </p>
     </div>
-    <div class="sim-st sim-st-t_guild_craft">
+    <div class="sim-st sim-st-t_guild_craft sim-g sim-g-guild">
       <img src="img/sim/t_guild_craft.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_guild_craft" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_guild_welcome" aria-hidden="true"></label>
@@ -2637,7 +2624,7 @@
         UW Guild · Guild · Search · Welcome window · Start here · Open it · Our norms and how to get started. · Play together · Crafting · Share your recipes and see guildmates&#x27; too. · Who crafts what · Leveling · Cooldowns · Gear and bags · Stopped sharing your professions, weapons, talents and quests, and asked online guildmates to forget them. /uw craft on to share again. · Rallies and group nights · What&#x27;s on · A heads-up before each Rally and group night. · Set up my game · Loot rules · Settings · How rolls work · Main spec before off spec, rolls only. · Guild jobs · Show jobs · Who holds each guild job; how to take one. · What you like · Pick · Pick what you enjoy, to find your people. · Rate a leader · Rate · Rate a guild group&#x27;s leader, in private. · Contact the Guild Master · Show · The Guild Master&#x27;s BattleTag. · Discord · Copy invite · Groups, events, raid nights. The invite, ready to copy. · Detailed tips · 9 guildmates online · Share my crafting and quests with the guild · Off · Open settings · UW Stopped sharing your professions, weapons, talents and quests, and asked online guildmates to forget them. /uw craft on to share again.
       </p>
     </div>
-    <div class="sim-st sim-st-t_guild_events">
+    <div class="sim-st sim-st-t_guild_events sim-g sim-g-guild">
       <img src="img/sim/t_guild_events.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_guild_craft" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_guild_welcome" aria-hidden="true"></label>
@@ -2672,7 +2659,7 @@
         UW Guild · Guild · Search · Welcome window · Start here · Open it · Our norms and how to get started. · Play together · Crafting · Share your recipes and see guildmates&#x27; too. · Who crafts what · Leveling · Cooldowns · Gear and bags · Rallies and group nights · What&#x27;s on · A heads-up before each Rally and group night. · No more event lines or heads-ups. /uw events on brings them back. · Set up my game · Loot rules · How rolls work · Main spec before off spec, rolls only. · Settings · Guild jobs · Show jobs · Who holds each guild job; how to take one. · What you like · Pick · Pick what you enjoy, to find your people. · Rate a leader · Rate · Rate a guild group&#x27;s leader, in private. · Contact the Guild Master · Show · The Guild Master&#x27;s BattleTag. · Discord · Copy invite · Groups, events, raid nights. The invite, ready to copy. · Detailed tips · 9 guildmates online · Rally and group night heads-ups · Off · Open settings · UW No more event lines or heads-ups. /uw events on brings them back.
       </p>
     </div>
-    <div class="sim-st sim-st-t_guild_rate">
+    <div class="sim-st sim-st-t_guild_rate sim-g sim-g-guild">
       <img src="img/sim/t_guild_rate.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_guild_craft" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_guild_welcome" aria-hidden="true"></label>
@@ -2707,7 +2694,7 @@
         UW Guild · Guild · Search · Welcome window · Start here · Open it · Our norms and how to get started. · Play together · Crafting · Share your recipes and see guildmates&#x27; too. · Who crafts what · Leveling · Cooldowns · Gear and bags · Rallies and group nights · What&#x27;s on · A heads-up before each Rally and group night. · Loot rules · How rolls work · Main spec before off spec, rolls only. · Set up my game · Guild jobs · Settings · Show jobs · Who holds each guild job; how to take one. · What you like · Pick · Pick what you enjoy, to find your people. · Rate a leader · Rate · Rate a guild group&#x27;s leader, in private. · No more asks to rate a leader. /uw rate on brings them back. · Contact the Guild Master · Show · The Guild Master&#x27;s BattleTag. · Discord · Copy invite · Groups, events, raid nights. The invite, ready to copy. · Detailed tips · 9 guildmates online · Ask me to rate the leader · Off · Open settings · UW No more asks to rate a leader. /uw rate on brings them back.
       </p>
     </div>
-    <div class="sim-st sim-st-t_items_bags">
+    <div class="sim-st sim-st-t_items_bags sim-g sim-g-items">
       <img src="img/sim/t_items_bags.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h173" for="sim-o_items_set_market" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_items_gear" aria-hidden="true"></label>
@@ -2735,7 +2722,7 @@
         UW Guild · Gear and bags · Upgrades, spec, bags and auction prices. · Search · Wear clear gear upgrades · Start here · Undo last swap · Puts on clear upgrades; asks on close calls. · Play together · Delete and Make room in bags · Delete drops your cheapest junk; Make room swaps it for loot. · Leveling · Bag buttons are off. /uw bags on brings them back. · Send mats to my alts · What would go · Guild · One click mails crafting mats to your alts. · GearQuest follows my spec · Needs GearQuestForever · Set up my game · GearQuest ranks gear for the spec you play. · Settings · Cheap Upgrades follows my spec · Needs CheapUpgrades · Cheap Upgrades rates gear for the talents you&#x27;ve spent. · Market trends · Auction prices over time, and when to sell. · Open · Sync UW Buy Plan · Clear watchlist · Farm advice · Detailed tips · 9 guildmates online · Off · Open settings · UW Bag buttons are off. /uw bags on brings them back.
       </p>
     </div>
-    <div class="sim-st sim-st-t_items_gear">
+    <div class="sim-st sim-st-t_items_gear sim-g sim-g-items">
       <img src="img/sim/t_items_gear.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h308" for="sim-o_items_set_market" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_items_gear" aria-hidden="true"></label>
@@ -2763,7 +2750,7 @@
         UW Guild · Gear and bags · Upgrades, spec, bags and auction prices. · Search · Wear clear gear upgrades · Start here · Undo last swap · Puts on clear upgrades; asks on close calls. · Play together · Auto-equip is off on this account. Turn it back on: UW Guild &gt; Gear and bags. · Leveling · Delete and Make room in bags · Delete drops your cheapest junk; Make room swaps it for loot. · Guild · Send mats to my alts · What would go · One click mails crafting mats to your alts. · Set up my game · GearQuest follows my spec · Needs GearQuestForever · GearQuest ranks gear for the spec you play. · Settings · Cheap Upgrades follows my spec · Needs CheapUpgrades · Cheap Upgrades rates gear for the talents you&#x27;ve spent. · Market trends · Auction prices over time, and when to sell. · Open · Sync UW Buy Plan · Clear watchlist · Farm advice · Detailed tips · 9 guildmates online · UW Auto-equip is off on this account. Turn it back on: UW Guild &gt; Gear and bags.
       </p>
     </div>
-    <div class="sim-st sim-st-t_items_mail">
+    <div class="sim-st sim-st-t_items_mail sim-g sim-g-items">
       <img src="img/sim/t_items_mail.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h173" for="sim-o_items_set_market" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_items_gear" aria-hidden="true"></label>
@@ -2791,7 +2778,7 @@
         UW Guild · Gear and bags · Upgrades, spec, bags and auction prices. · Search · Wear clear gear upgrades · Start here · Undo last swap · Puts on clear upgrades; asks on close calls. · Play together · Delete and Make room in bags · Delete drops your cheapest junk; Make room swaps it for loot. · Leveling · Send mats to my alts · What would go · One click mails crafting mats to your alts. · Mail button off. /uw mail on brings it back. · Guild · GearQuest follows my spec · Needs GearQuestForever · Set up my game · GearQuest ranks gear for the spec you play. · Settings · Cheap Upgrades follows my spec · Needs CheapUpgrades · Cheap Upgrades rates gear for the talents you&#x27;ve spent. · Market trends · Auction prices over time, and when to sell. · Open · Sync UW Buy Plan · Clear watchlist · Farm advice · Detailed tips · 9 guildmates online · Send mats button at a mailbox · Off · Open settings · UW Mail button off. /uw mail on brings it back.
       </p>
     </div>
-    <div class="sim-st sim-st-t_level_bars">
+    <div class="sim-st sim-st-t_level_bars sim-g sim-g-level">
       <img src="img/sim/t_level_bars.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h612" for="sim-o_level_guide" aria-hidden="true"></label>
       <label class="sim-hot sim-h190" for="sim-o_level_view" aria-hidden="true"></label>
@@ -2827,7 +2814,7 @@
         UW Guild · Leveling · Turning one off never changes your rank or your progress. · Search · New spells onto my bars · Start here · New spells and ranks go onto your bars. · Play together · Bars off: new spells and ranks stay in the spellbook. Turn it back on: UW Guild &gt; Leveling. · Space uses quest items · Gear and bags · Space uses the quest item your target needs. · Guild · Quest guide marker · A pin and marker at your quest&#x27;s next step. · My leveling route · Set up my game · XP spot for my level · Gathering run · Quest chain tags · Settings · List my chains · Shows each quest&#x27;s step in its chain (3/7). · Keep the quest window open · Waits a moment for the next quest after a turn-in. · Dungeon lines in chat · Dungeons as they open, and their quests in your group. · Outline and compass · Walkable ground and a quest compass. · Outline · Compass · Power ring · A ring around you for nearby quest and elite enemies. · World map strip · Adds a bar under your World Map. · Detailed tips · 9 guildmates online · Off · Open settings · UW Bars off: new spells and ranks stay in the spellbook. Turn it back on: UW Guild &gt; Leveling.
       </p>
     </div>
-    <div class="sim-st sim-st-t_level_chain">
+    <div class="sim-st sim-st-t_level_chain sim-g sim-g-level">
       <img src="img/sim/t_level_chain.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h184" for="sim-o_level_guide" aria-hidden="true"></label>
       <label class="sim-hot sim-h190" for="sim-o_level_view" aria-hidden="true"></label>
@@ -2863,7 +2850,7 @@
         UW Guild · Leveling · Turning one off never changes your rank or your progress. · Search · New spells onto my bars · Start here · New spells and ranks go onto your bars. · Play together · Space uses quest items · Space uses the quest item your target needs. · Quest guide marker · Gear and bags · A pin and marker at your quest&#x27;s next step. · My leveling route · XP spot for my level · Gathering run · Guild · Quest chain tags · List my chains · Shows each quest&#x27;s step in its chain (3/7). · Set up my game · Chain tags in Questie&#x27;s tracker are off. /uw chain on brings them back. · Settings · Keep the quest window open · Waits a moment for the next quest after a turn-in. · Dungeon lines in chat · Dungeons as they open, and their quests in your group. · Outline and compass · Walkable ground and a quest compass. · Outline · Compass · Power ring · A ring around you for nearby quest and elite enemies. · World map strip · Adds a bar under your World Map. · Detailed tips · 9 guildmates online · Quest chain tags in Questie · Off · Open settings · UW Chain tags in Questie&#x27;s tracker are off. /uw chain on brings them back.
       </p>
     </div>
-    <div class="sim-st sim-st-t_level_dungeons">
+    <div class="sim-st sim-st-t_level_dungeons sim-g sim-g-level">
       <img src="img/sim/t_level_dungeons.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h184" for="sim-o_level_guide" aria-hidden="true"></label>
       <label class="sim-hot sim-h190" for="sim-o_level_view" aria-hidden="true"></label>
@@ -2899,7 +2886,7 @@
         UW Guild · Leveling · Turning one off never changes your rank or your progress. · Search · New spells onto my bars · Start here · New spells and ranks go onto your bars. · Play together · Space uses quest items · Space uses the quest item your target needs. · Quest guide marker · Gear and bags · A pin and marker at your quest&#x27;s next step. · My leveling route · XP spot for my level · Gathering run · Guild · Quest chain tags · List my chains · Shows each quest&#x27;s step in its chain (3/7). · Set up my game · Keep the quest window open · Settings · Waits a moment for the next quest after a turn-in. · Dungeon lines in chat · Dungeons as they open, and their quests in your group. · Off: no dungeon lines in chat, and no button to tell the group. /uw dungeons on brings them back. · Outline and compass · Walkable ground and a quest compass. · Outline · Compass · Power ring · A ring around you for nearby quest and elite enemies. · World map strip · Adds a bar under your World Map. · Detailed tips · 9 guildmates online · Off · Open settings · UW Off: no dungeon lines in chat, and no button to tell the group. /uw dungeons on brings them back.
       </p>
     </div>
-    <div class="sim-st sim-st-t_level_guide">
+    <div class="sim-st sim-st-t_level_guide sim-g sim-g-level">
       <img src="img/sim/t_level_guide.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h184" for="sim-o_level_guide" aria-hidden="true"></label>
       <label class="sim-hot sim-h190" for="sim-o_level_view" aria-hidden="true"></label>
@@ -2935,7 +2922,7 @@
         UW Guild · Leveling · Turning one off never changes your rank or your progress. · Search · New spells onto my bars · Start here · New spells and ranks go onto your bars. · Play together · Space uses quest items · Space uses the quest item your target needs. · Quest guide marker · Gear and bags · A pin and marker at your quest&#x27;s next step. · My leveling route · XP spot for my level · Gathering run · Guild · The quest guide is off and its pin is gone. /uw guide on brings it back. · Set up my game · Quest chain tags · Settings · List my chains · Shows each quest&#x27;s step in its chain (3/7). · Keep the quest window open · Waits a moment for the next quest after a turn-in. · Dungeon lines in chat · Dungeons as they open, and their quests in your group. · Outline and compass · Walkable ground and a quest compass. · Outline · Compass · Power ring · A ring around you for nearby quest and elite enemies. · World map strip · Adds a bar under your World Map. · Detailed tips · 9 guildmates online · Off · Open settings · UW The quest guide is off and its pin is gone. /uw guide on brings it back.
       </p>
     </div>
-    <div class="sim-st sim-st-t_level_hold">
+    <div class="sim-st sim-st-t_level_hold sim-g sim-g-level">
       <img src="img/sim/t_level_hold.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h184" for="sim-o_level_guide" aria-hidden="true"></label>
       <label class="sim-hot sim-h615" for="sim-o_level_view" aria-hidden="true"></label>
@@ -2971,7 +2958,7 @@
         UW Guild · Leveling · Turning one off never changes your rank or your progress. · Search · New spells onto my bars · Start here · New spells and ranks go onto your bars. · Play together · Space uses quest items · Space uses the quest item your target needs. · Quest guide marker · Gear and bags · A pin and marker at your quest&#x27;s next step. · My leveling route · XP spot for my level · Gathering run · Guild · Quest chain tags · List my chains · Shows each quest&#x27;s step in its chain (3/7). · Set up my game · Keep the quest window open · Settings · Waits a moment for the next quest after a turn-in. · Quest window closes as DialogueUI decides. · Dungeon lines in chat · Dungeons as they open, and their quests in your group. · Outline and compass · Walkable ground and a quest compass. · Outline · Compass · Power ring · A ring around you for nearby quest and elite enemies. · World map strip · Adds a bar under your World Map. · Detailed tips · 9 guildmates online · Off · Open settings · UW Quest window closes as DialogueUI decides.
       </p>
     </div>
-    <div class="sim-st sim-st-t_level_mapactions">
+    <div class="sim-st sim-st-t_level_mapactions sim-g sim-g-level">
       <img src="img/sim/t_level_mapactions.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h184" for="sim-o_level_guide" aria-hidden="true"></label>
       <label class="sim-hot sim-h552" for="sim-o_level_view" aria-hidden="true"></label>
@@ -3007,7 +2994,7 @@
         UW Guild · Leveling · Turning one off never changes your rank or your progress. · Search · New spells onto my bars · Start here · New spells and ranks go onto your bars. · Play together · Space uses quest items · Space uses the quest item your target needs. · Quest guide marker · Gear and bags · A pin and marker at your quest&#x27;s next step. · My leveling route · XP spot for my level · Gathering run · Guild · Quest chain tags · List my chains · Shows each quest&#x27;s step in its chain (3/7). · Set up my game · Keep the quest window open · Settings · Waits a moment for the next quest after a turn-in. · Dungeon lines in chat · Dungeons as they open, and their quests in your group. · Outline and compass · Walkable ground and a quest compass. · Outline · Compass · Power ring · A ring around you for nearby quest and elite enemies. · World map strip · Adds a bar under your World Map. · World map strip on. · Detailed tips · 9 guildmates online · On · Open settings · UW World map strip on.
       </p>
     </div>
-    <div class="sim-st sim-st-t_level_powerring">
+    <div class="sim-st sim-st-t_level_powerring sim-g sim-g-level">
       <img src="img/sim/t_level_powerring.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h184" for="sim-o_level_guide" aria-hidden="true"></label>
       <label class="sim-hot sim-h552" for="sim-o_level_view" aria-hidden="true"></label>
@@ -3043,7 +3030,7 @@
         UW Guild · Leveling · Turning one off never changes your rank or your progress. · Search · New spells onto my bars · Start here · New spells and ranks go onto your bars. · Play together · Space uses quest items · Space uses the quest item your target needs. · Quest guide marker · Gear and bags · A pin and marker at your quest&#x27;s next step. · My leveling route · XP spot for my level · Gathering run · Guild · Quest chain tags · List my chains · Shows each quest&#x27;s step in its chain (3/7). · Set up my game · Keep the quest window open · Settings · Waits a moment for the next quest after a turn-in. · Dungeon lines in chat · Dungeons as they open, and their quests in your group. · Outline and compass · Walkable ground and a quest compass. · Outline · Compass · Power ring · A ring around you for nearby quest and elite enemies. · x · Power ring on. · World map strip · Adds a bar under your World Map. · Detailed tips · 9 guildmates online · On · Open settings · UW Power ring on.
       </p>
     </div>
-    <div class="sim-st sim-st-t_level_space">
+    <div class="sim-st sim-st-t_level_space sim-g sim-g-level">
       <img src="img/sim/t_level_space.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h622" for="sim-o_level_guide" aria-hidden="true"></label>
       <label class="sim-hot sim-h615" for="sim-o_level_view" aria-hidden="true"></label>
@@ -3079,7 +3066,7 @@
         UW Guild · Leveling · Turning one off never changes your rank or your progress. · Search · New spells onto my bars · Start here · New spells and ranks go onto your bars. · Play together · Space uses quest items · Space uses the quest item your target needs. · Space for quest items is off. /uw space on turns it back on. · Gear and bags · Quest guide marker · Guild · A pin and marker at your quest&#x27;s next step. · My leveling route · XP spot for my level · Gathering run · Set up my game · Quest chain tags · List my chains · Shows each quest&#x27;s step in its chain (3/7). · Settings · Keep the quest window open · Waits a moment for the next quest after a turn-in. · Dungeon lines in chat · Dungeons as they open, and their quests in your group. · Outline and compass · Walkable ground and a quest compass. · Outline · Compass · Power ring · A ring around you for nearby quest and elite enemies. · World map strip · Adds a bar under your World Map. · Detailed tips · 9 guildmates online · Off · Open settings · UW Space for quest items is off. /uw space on turns it back on.
       </p>
     </div>
-    <div class="sim-st sim-st-t_start_gear">
+    <div class="sim-st sim-st-t_start_gear sim-g sim-g-start">
       <img src="img/sim/t_start_gear.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h240" for="sim-o_start_prep" aria-hidden="true"></label>
       <label class="sim-hot sim-h243" for="sim-o_start_call" aria-hidden="true"></label>
@@ -3103,7 +3090,7 @@
         UW Guild · Start here · Picked for you now. Level 24, member. · Search · Guildmates near my level · Who&#x27;s on near your level, free ones first. · Play together · Nell Brook · 22 · The Barrens · Leveling · Lio Pell · 23 · Wailing Caverns · busy · Gear and bags · Find guildmates · Guild · Dungeon quests · Blackfathom Deeps · Leads you to a dungeon&#x27;s quests and its door. · Set up my game · Shadowfang Keep · Razorfen Kraul · Call a group · Settings · Calls a group for your level in guild chat. · Turn on asks · Wear clear gear upgrades · Undo last swap · Puts on clear upgrades; asks on close calls. · Auto-equip is off on this account. Turn it back on: UW Guild &gt; Gear and bags. · Detailed tips · 9 guildmates online · Off · Open settings · UW Auto-equip is off on this account. Turn it back on: UW Guild &gt; Gear and bags.
       </p>
     </div>
-    <div class="sim-st sim-st-u_addons_keys_Mouse_in_left_hand">
+    <div class="sim-st sim-st-u_addons_keys_Mouse_in_left_hand sim-g sim-g-addons">
       <img src="img/sim/u_addons_keys_Mouse_in_left_hand.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h43" for="sim-o_addons_kit" aria-hidden="true"></label>
       <label class="sim-hot sim-h46" for="sim-o_addons_layout" aria-hidden="true"></label>
@@ -3146,7 +3133,7 @@
         UW Guild · Set up my game · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Play together · Addon kit · Ready · The few addons the guild plays with. · Check kit · Leveling · Fix my kit · Optional extras · Show kit · Guild layout · Gear and bags · The officers&#x27; raid frames, bars and meter. · Guild · Addon looks · Guild macros · Tested macros for your class. Drag one onto a button. · Open · Update macros · Settings · Key layout · Question 3 of 4 · Binds 1-6, Q, E, R, F, C, V to the main bar. · No hold keys · Shift: one more bar · Shift and Ctrl: two more · More buttons by holding a key? Answer with the buttons in the handbook (/uw), Your keys. · Count my alts as me · Save BattleTag · Your characters count as one person. · Something broken? · Report a problem, or test UW_Guild. · Report · Self-test · Version · Share addon counts · Feature use, errors and setup, as totals with no names. · Chat buttons and quiet · Detailed tips · Buttons above chat, Next up and automatic lines. · Next up · Turn off buttons · Turn off Next up · Turn on Quiet · 9 guildmates online · UW More buttons by holding a key? Answer with the buttons in the handbook (/uw), Your keys.
       </p>
     </div>
-    <div class="sim-st sim-st-u_addons_kit_Fix_my_kit">
+    <div class="sim-st sim-st-u_addons_kit_Fix_my_kit sim-g sim-g-addons">
       <img src="img/sim/u_addons_kit_Fix_my_kit.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h43" for="sim-o_addons_kit" aria-hidden="true"></label>
       <label class="sim-hot sim-h69" for="sim-o_addons_layout" aria-hidden="true"></label>
@@ -3189,7 +3176,7 @@
         UW Guild · Set up my game · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Play together · Addon kit · Ready · The few addons the guild plays with. · Check kit · Leveling · Fix my kit · Optional extras · Show kit · Nothing to fix here: no duplicates, and every Everyone addon that&#x27;s installed is on. · Gear and bags · Guild · Guild layout · The officers&#x27; raid frames, bars and meter. · Addon looks · Settings · Guild macros · Tested macros for your class. Drag one onto a button. · Open · Update macros · Key layout · Question 1 of 4 · Binds 1-6, Q, E, R, F, C, V to the main bar. · Mouse in right hand · Mouse in left hand · Count my alts as me · Save BattleTag · Your characters count as one person. · Something broken? · Report a problem, or test UW_Guild. · Report · Self-test · Version · Share addon counts · Feature use, errors and setup, as totals with no names. · Chat buttons and quiet · Detailed tips · Buttons above chat, Next up and automatic lines. · Next up · Turn off buttons · Turn off Next up · Turn on Quiet · 9 guildmates online · UW Nothing to fix here: no duplicates, and every Everyone addon that&#x27;s installed is on.
       </p>
     </div>
-    <div class="sim-st sim-st-u_addons_kit_Optional_extras">
+    <div class="sim-st sim-st-u_addons_kit_Optional_extras sim-g sim-g-addons">
       <img src="img/sim/u_addons_kit_Optional_extras.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h43" for="sim-o_addons_kit" aria-hidden="true"></label>
       <label class="sim-hot sim-h69" for="sim-o_addons_layout" aria-hidden="true"></label>
@@ -3232,7 +3219,7 @@
         UW Guild · Set up my game · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Play together · Addon kit · Ready · The few addons the guild plays with. · Check kit · Leveling · Fix my kit · Optional extras · Show kit · Extras you have: 0 of 14. 14 more in chat · Gear and bags · Guild · Guild layout · The officers&#x27; raid frames, bars and meter. · Addon looks · Settings · Guild macros · Tested macros for your class. Drag one onto a button. · Open · Update macros · Key layout · Question 1 of 4 · Binds 1-6, Q, E, R, F, C, V to the main bar. · Mouse in right hand · Mouse in left hand · Count my alts as me · Save BattleTag · Your characters count as one person. · Something broken? · Report a problem, or test UW_Guild. · Report · Self-test · Version · Share addon counts · Feature use, errors and setup, as totals with no names. · Chat buttons and quiet · Detailed tips · Buttons above chat, Next up and automatic lines. · Next up · Turn off buttons · Turn off Next up · Turn on Quiet · 9 guildmates online · UW Extras you have: 0 of 14. · [ ] Finding a group when no guildmate is on: LFGForever · [ ] Selling and buying: Auctionator · [ ] Gear by stat at the auction house: AuctionStatFilter · [ ] Gear upgrades at the auction house: AuctionUpgrades · [ ] Rares: RareScanner · [ ] Quest item sparkles: ForeverLootSparkles · [ ] Herb, ore and fish map: GatherLite · [ ] Profession leveling: CraftersJournal or ForeverWowCraftScanner · [ ] Walking routes: ShortestPathForever · [ ] Buff back in one click: Manners · [ ] Small comforts (sounds, moving frames): EnhanceQoL · [ ] Quests read aloud (big download): Spoken · [ ] Attunements and dungeon quests: Attune · [ ] Troubleshooting (catches errors): !BugGrabber
       </p>
     </div>
-    <div class="sim-st sim-st-u_addons_kit_Show_kit">
+    <div class="sim-st sim-st-u_addons_kit_Show_kit sim-g sim-g-addons">
       <img src="img/sim/u_addons_kit_Show_kit.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h561" for="sim-o_addons_kit" aria-hidden="true"></label>
       <label class="sim-hot sim-h628" for="sim-o_addons_layout" aria-hidden="true"></label>
@@ -3272,10 +3259,10 @@
       <label class="sim-hot sim-h431" for="sim-t_addons_alts" aria-hidden="true"></label>
       <label class="sim-hot sim-h641" for="sim-t_addons_share" aria-hidden="true"></label>
       <p class="sr">
-        UW Guild · Set up my game · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Addon kit · Play together · Ready · Check kit · The few addons the guild plays with. · Leveling · Fix my kit · Optional extras · Show kit · Guild addon kit (as shipped with UW_Guild v2026.12.21.2352-f966946): 4 more in chat · Gear and bags · Guild · Guild layout · The officers&#x27; raid frames, bars and meter. · Addon looks · Settings · Guild macros · Tested macros for your class. Drag one onto a button. · Open · Update macros · Key layout · Question 1 of 4 · Binds 1-6, Q, E, R, F, C, V to the main bar. · Mouse in right hand · Mouse in left hand · Count my alts as me · Save BattleTag · Your characters count as one person. · Something broken? · Report a problem, or test UW_Guild. · Report · Self-test · Version · Share addon counts · Feature use, errors and setup, as totals with no names. · Chat buttons and quiet · Detailed tips · Buttons above chat, Next up and automatic lines. · Next up · Turn off buttons · Turn off Next up · Turn on Quiet · 9 guildmates online · UW Guild addon kit (as shipped with UW_Guild v2026.12.21.2352-f966946): · Everyone: EllesmereUI, OpenMap or Leatrix Maps, Forever Dungeon Journal, DialogueUI · Raiding: Deadly Boss Mods or BigWigs · Extras: 14 optional. What each does: Set up my game &gt; Addon kit &gt; Optional extras. · Doubled up? Fix my kit (Set up my game &gt; Addon kit) keeps the kit&#x27;s addon and turns off any that does the same job.
+        UW Guild · Set up my game · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Addon kit · Play together · Ready · Check kit · The few addons the guild plays with. · Leveling · Fix my kit · Optional extras · Show kit · Guild addon kit (as shipped with UW_Guild v2026.12.22.1850-f265dd1): 4 more in chat · Gear and bags · Guild · Guild layout · The officers&#x27; raid frames, bars and meter. · Addon looks · Settings · Guild macros · Tested macros for your class. Drag one onto a button. · Open · Update macros · Key layout · Question 1 of 4 · Binds 1-6, Q, E, R, F, C, V to the main bar. · Mouse in right hand · Mouse in left hand · Count my alts as me · Save BattleTag · Your characters count as one person. · Something broken? · Report a problem, or test UW_Guild. · Report · Self-test · Version · Share addon counts · Feature use, errors and setup, as totals with no names. · Chat buttons and quiet · Detailed tips · Buttons above chat, Next up and automatic lines. · Next up · Turn off buttons · Turn off Next up · Turn on Quiet · 9 guildmates online · UW Guild addon kit (as shipped with UW_Guild v2026.12.22.1850-f265dd1): · Everyone: EllesmereUI, OpenMap or Leatrix Maps, Forever Dungeon Journal, DialogueUI · Raiding: Deadly Boss Mods or BigWigs · Extras: 14 optional. What each does: Set up my game &gt; Addon kit &gt; Optional extras. · Doubled up? Fix my kit (Set up my game &gt; Addon kit) keeps the kit&#x27;s addon and turns off any that does the same job.
       </p>
     </div>
-    <div class="sim-st sim-st-u_addons_layout_Addon_looks">
+    <div class="sim-st sim-st-u_addons_layout_Addon_looks sim-g sim-g-addons">
       <img src="img/sim/u_addons_layout_Addon_looks.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h43" for="sim-o_addons_kit" aria-hidden="true"></label>
       <label class="sim-hot sim-h46" for="sim-o_addons_layout" aria-hidden="true"></label>
@@ -3318,7 +3305,7 @@
         UW Guild · Set up my game · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Play together · Addon kit · Ready · The few addons the guild plays with. · Check kit · Leveling · Fix my kit · Optional extras · Show kit · Guild layout · Gear and bags · The officers&#x27; raid frames, bars and meter. · Guild · Addon looks · None of the addons with a guild look is on here. /uw kit list shows the kit. · Settings · Guild macros · Tested macros for your class. Drag one onto a button. · Open · Update macros · Key layout · Question 1 of 4 · Binds 1-6, Q, E, R, F, C, V to the main bar. · Mouse in right hand · Mouse in left hand · Count my alts as me · Save BattleTag · Your characters count as one person. · Something broken? · Report a problem, or test UW_Guild. · Report · Self-test · Version · Share addon counts · Feature use, errors and setup, as totals with no names. · Chat buttons and quiet · Detailed tips · Buttons above chat, Next up and automatic lines. · Next up · Turn off buttons · Turn off Next up · Turn on Quiet · 9 guildmates online · UW None of the addons with a guild look is on here. /uw kit list shows the kit.
       </p>
     </div>
-    <div class="sim-st sim-st-u_addons_macros_Update_macros">
+    <div class="sim-st sim-st-u_addons_macros_Update_macros sim-g sim-g-addons">
       <img src="img/sim/u_addons_macros_Update_macros.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_addons_kit" aria-hidden="true"></label>
       <label class="sim-hot sim-h16" for="sim-o_addons_layout" aria-hidden="true"></label>
@@ -3361,7 +3348,7 @@
         UW Guild · Set up my game · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Play together · Addon kit · Ready · The few addons the guild plays with. · Check kit · Leveling · Fix my kit · Optional extras · Show kit · Gear and bags · Guild layout · The officers&#x27; raid frames, bars and meter. · Guild · Addon looks · Guild macros · Open · Tested macros for your class. Drag one onto a button. · Settings · Update macros · Your guild macros are up to date. · Key layout · Question 1 of 4 · Binds 1-6, Q, E, R, F, C, V to the main bar. · Mouse in right hand · Mouse in left hand · Count my alts as me · Save BattleTag · Your characters count as one person. · Something broken? · Report · Report a problem, or test UW_Guild. · Self-test · Version · Share addon counts · Feature use, errors and setup, as totals with no names. · Chat buttons and quiet · Detailed tips · Buttons above chat, Next up and automatic lines. · Next up · 9 guildmates online · Turn off buttons · Turn off Next up · Turn on Quiet · UW Your guild macros are up to date.
       </p>
     </div>
-    <div class="sim-st sim-st-u_addons_quiet_Turn_off_Next_up">
+    <div class="sim-st sim-st-u_addons_quiet_Turn_off_Next_up sim-g sim-g-addons">
       <img src="img/sim/u_addons_quiet_Turn_off_Next_up.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h43" for="sim-o_addons_kit" aria-hidden="true"></label>
       <label class="sim-hot sim-h46" for="sim-o_addons_layout" aria-hidden="true"></label>
@@ -3403,7 +3390,7 @@
         UW Guild · Set up my game · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Play together · Addon kit · Ready · The few addons the guild plays with. · Check kit · Leveling · Fix my kit · Optional extras · Show kit · Guild layout · Gear and bags · The officers&#x27; raid frames, bars and meter. · Guild · Addon looks · Guild macros · Tested macros for your class. Drag one onto a button. · Open · Update macros · Settings · Key layout · Question 3 of 4 · Binds 1-6, Q, E, R, F, C, V to the main bar. · No hold keys · Shift: one more bar · Shift and Ctrl: two more · Count my alts as me · Save BattleTag · Your characters count as one person. · Something broken? · Report a problem, or test UW_Guild. · Report · Self-test · Version · Share addon counts · Feature use, errors and setup, as totals with no names. · Chat buttons and quiet · Buttons above chat, Next up and automatic lines. · Turn on buttons · Turn on Next up · Turn on Quiet · Detailed tips · Next up is off on all your characters: no suggestion above chat. /uw next on brings it back. · 9 guildmates online · UW Next up is off on all your characters: no suggestion above chat. /uw next on brings it back.
       </p>
     </div>
-    <div class="sim-st sim-st-u_addons_quiet_Turn_off_buttons">
+    <div class="sim-st sim-st-u_addons_quiet_Turn_off_buttons sim-g sim-g-addons">
       <img src="img/sim/u_addons_quiet_Turn_off_buttons.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h43" for="sim-o_addons_kit" aria-hidden="true"></label>
       <label class="sim-hot sim-h46" for="sim-o_addons_layout" aria-hidden="true"></label>
@@ -3446,7 +3433,7 @@
         UW Guild · Set up my game · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Play together · Addon kit · Ready · The few addons the guild plays with. · Check kit · Leveling · Fix my kit · Optional extras · Show kit · Guild layout · Gear and bags · The officers&#x27; raid frames, bars and meter. · Guild · Addon looks · Guild macros · Tested macros for your class. Drag one onto a button. · Open · Update macros · Settings · Key layout · Question 3 of 4 · Binds 1-6, Q, E, R, F, C, V to the main bar. · No hold keys · Shift: one more bar · Shift and Ctrl: two more · Count my alts as me · Save BattleTag · Your characters count as one person. · Something broken? · Report a problem, or test UW_Guild. · Report · Self-test · Version · Share addon counts · Feature use, errors and setup, as totals with no names. · Chat buttons and quiet · Buttons above chat, Next up and automatic lines. · Next up · Turn on buttons · Turn off Next up · Turn on Quiet · Detailed tips · Buttons above chat hidden on all your characters. /uw show brings them back. · 9 guildmates online · UW Buttons above chat hidden on all your characters. /uw show brings them back.
       </p>
     </div>
-    <div class="sim-st sim-st-u_addons_quiet_Turn_on_Quiet">
+    <div class="sim-st sim-st-u_addons_quiet_Turn_on_Quiet sim-g sim-g-addons">
       <img src="img/sim/u_addons_quiet_Turn_on_Quiet.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h561" for="sim-o_addons_kit" aria-hidden="true"></label>
       <label class="sim-hot sim-h564" for="sim-o_addons_layout" aria-hidden="true"></label>
@@ -3488,7 +3475,7 @@
         UW Guild · Set up my game · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Addon kit · Play together · Ready · Check kit · The few addons the guild plays with. · Leveling · Fix my kit · Optional extras · Show kit · Guild layout · Gear and bags · The officers&#x27; raid frames, bars and meter. · Addon looks · Guild · Guild macros · Tested macros for your class. Drag one onto a button. · Open · Update macros · Settings · Key layout · Question 3 of 4 · Binds 1-6, Q, E, R, F, C, V to the main bar. · No hold keys · Shift: one more bar · Shift and Ctrl: two more · Count my alts as me · Save BattleTag · Your characters count as one person. · Something broken? · Report a problem, or test UW_Guild. · Report · Self-test · Version · Share addon counts · Feature use, errors and setup, as totals with no names. · Chat buttons and quiet · Buttons above chat, Next up and automatic lines. · Turn on buttons · Turn on Next up · Turn off Quiet · Quiet ON: no automatic whispers, guild lines or whisper answers from UW_Guild on this account. 2 more in chat · Detailed tips · 9 guildmates online · UW Quiet ON: no automatic whispers, guild lines or whisper answers from UW_Guild on this account. · It stays on after /reload and logout, until /uw quiet off. What you press yourself still goes. · Type /reload now so the Discord bot goes quiet too (it reads this at the next save).
       </p>
     </div>
-    <div class="sim-st sim-st-u_addons_report_Self_test">
+    <div class="sim-st sim-st-u_addons_report_Self_test sim-g sim-g-addons">
       <img src="img/sim/u_addons_report_Self_test.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h43" for="sim-o_addons_kit" aria-hidden="true"></label>
       <label class="sim-hot sim-h46" for="sim-o_addons_layout" aria-hidden="true"></label>
@@ -3528,10 +3515,10 @@
       <label class="sim-hot sim-h89" for="sim-t_addons_alts" aria-hidden="true"></label>
       <label class="sim-hot sim-h60" for="sim-t_addons_share" aria-hidden="true"></label>
       <p class="sr">
-        UW Guild · Set up my game · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Play together · Addon kit · Ready · The few addons the guild plays with. · Check kit · Leveling · Fix my kit · Optional extras · Show kit · Guild layout · Gear and bags · The officers&#x27; raid frames, bars and meter. · Guild · Addon looks · Guild macros · Tested macros for your class. Drag one onto a button. · Open · Update macros · Settings · Key layout · Question 3 of 4 · Binds 1-6, Q, E, R, F, C, V to the main bar. · No hold keys · Shift: one more bar · Shift and Ctrl: two more · Count my alts as me · Save BattleTag · Your characters count as one person. · Something broken? · Report a problem, or test UW_Guild. · Report · Self-test · Version · Selftest v2026.12.21.2352-f966946: 10 ok, 1 warn, 0 fail. 2 more in chat · Share addon counts · Feature use, errors and setup, as totals with no names. · Chat buttons and quiet · Detailed tips · Buttons above chat, Next up and automatic lines. · Next up · Turn off buttons · Turn off Next up · Turn on Quiet · 9 guildmates online · UW Selftest v2026.12.21.2352-f966946: 10 ok, 1 warn, 0 fail. · skip Enchant button: turned off (/uw enchant on) · warn Quest chains: Questie&#x27;s quest data isn&#x27;t readable: no chain tags
+        UW Guild · Set up my game · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Play together · Addon kit · Ready · The few addons the guild plays with. · Check kit · Leveling · Fix my kit · Optional extras · Show kit · Guild layout · Gear and bags · The officers&#x27; raid frames, bars and meter. · Guild · Addon looks · Guild macros · Tested macros for your class. Drag one onto a button. · Open · Update macros · Settings · Key layout · Question 3 of 4 · Binds 1-6, Q, E, R, F, C, V to the main bar. · No hold keys · Shift: one more bar · Shift and Ctrl: two more · Count my alts as me · Save BattleTag · Your characters count as one person. · Something broken? · Report a problem, or test UW_Guild. · Report · Self-test · Version · Selftest v2026.12.22.1850-f265dd1: 10 ok, 1 warn, 0 fail. 2 more in chat · Share addon counts · Feature use, errors and setup, as totals with no names. · Chat buttons and quiet · Detailed tips · Buttons above chat, Next up and automatic lines. · Next up · Turn off buttons · Turn off Next up · Turn on Quiet · 9 guildmates online · UW Selftest v2026.12.22.1850-f265dd1: 10 ok, 1 warn, 0 fail. · skip Enchant button: turned off (/uw enchant on) · warn Quest chains: Questie&#x27;s quest data isn&#x27;t readable: no chain tags
       </p>
     </div>
-    <div class="sim-st sim-st-u_addons_report_Version">
+    <div class="sim-st sim-st-u_addons_report_Version sim-g sim-g-addons">
       <img src="img/sim/u_addons_report_Version.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h561" for="sim-o_addons_kit" aria-hidden="true"></label>
       <label class="sim-hot sim-h564" for="sim-o_addons_layout" aria-hidden="true"></label>
@@ -3571,10 +3558,10 @@
       <label class="sim-hot sim-h572" for="sim-t_addons_alts" aria-hidden="true"></label>
       <label class="sim-hot sim-h641" for="sim-t_addons_share" aria-hidden="true"></label>
       <p class="sr">
-        UW Guild · Set up my game · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Addon kit · Play together · Ready · Check kit · The few addons the guild plays with. · Leveling · Fix my kit · Optional extras · Show kit · Guild layout · Gear and bags · The officers&#x27; raid frames, bars and meter. · Addon looks · Guild · Guild macros · Tested macros for your class. Drag one onto a button. · Open · Update macros · Settings · Key layout · Question 3 of 4 · Binds 1-6, Q, E, R, F, C, V to the main bar. · No hold keys · Shift: one more bar · Shift and Ctrl: two more · Count my alts as me · Save BattleTag · Your characters count as one person. · Something broken? · Report a problem, or test UW_Guild. · Report · Self-test · Version · UW_Guild 2026.12.21.2352-f966946. The newest is on unbotheredwarlords.github.io/addon: if its version matches this one, you&#x27;re up to date. · Share addon counts · Feature use, errors and setup, as totals with no names. · Chat buttons and quiet · Detailed tips · Buttons above chat, Next up and automatic lines. · Next up · Turn off buttons · Turn off Next up · Turn on Quiet · 9 guildmates online · UW UW_Guild 2026.12.21.2352-f966946. The newest is on unbotheredwarlords.github.io/addon: if its version matches this one, you&#x27;re up to date.
+        UW Guild · Set up my game · Search · Guild setup · Start here · Apply · The Guild Master&#x27;s camera, names, chat and keys. · Addon kit · Play together · Ready · Check kit · The few addons the guild plays with. · Leveling · Fix my kit · Optional extras · Show kit · Guild layout · Gear and bags · The officers&#x27; raid frames, bars and meter. · Addon looks · Guild · Guild macros · Tested macros for your class. Drag one onto a button. · Open · Update macros · Settings · Key layout · Question 3 of 4 · Binds 1-6, Q, E, R, F, C, V to the main bar. · No hold keys · Shift: one more bar · Shift and Ctrl: two more · Count my alts as me · Save BattleTag · Your characters count as one person. · Something broken? · Report a problem, or test UW_Guild. · Report · Self-test · Version · UW_Guild 2026.12.22.1850-f265dd1. The newest is on unbotheredwarlords.github.io/addon: if its version matches this one, you&#x27;re up to date. · Share addon counts · Feature use, errors and setup, as totals with no names. · Chat buttons and quiet · Detailed tips · Buttons above chat, Next up and automatic lines. · Next up · Turn off buttons · Turn off Next up · Turn on Quiet · 9 guildmates online · UW UW_Guild 2026.12.22.1850-f265dd1. The newest is on unbotheredwarlords.github.io/addon: if its version matches this one, you&#x27;re up to date.
       </p>
     </div>
-    <div class="sim-st sim-st-u_guild_craft_Cooldowns">
+    <div class="sim-st sim-st-u_guild_craft_Cooldowns sim-g sim-g-guild">
       <img src="img/sim/u_guild_craft_Cooldowns.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_guild_craft" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_guild_welcome" aria-hidden="true"></label>
@@ -3609,7 +3596,7 @@
         UW Guild · Guild · Search · Welcome window · Start here · Open it · Our norms and how to get started. · Play together · Crafting · Share your recipes and see guildmates&#x27; too. · Who crafts what · Leveling · Cooldowns · Gear and bags · No profession cooldowns tracked yet (Transmutes, Mooncloth, Salt Shaker). Open your profession window once. · Rallies and group nights · What&#x27;s on · A heads-up before each Rally and group night. · Set up my game · Loot rules · Settings · How rolls work · Main spec before off spec, rolls only. · Guild jobs · Show jobs · Who holds each guild job; how to take one. · What you like · Pick · Pick what you enjoy, to find your people. · Rate a leader · Rate · Rate a guild group&#x27;s leader, in private. · Contact the Guild Master · Show · The Guild Master&#x27;s BattleTag. · Discord · Copy invite · Groups, events, raid nights. The invite, ready to copy. · Detailed tips · 9 guildmates online · UW No profession cooldowns tracked yet (Transmutes, Mooncloth, Salt Shaker). Open your profession window once.
       </p>
     </div>
-    <div class="sim-st sim-st-u_items_set_market_Clear_watchlist">
+    <div class="sim-st sim-st-u_items_set_market_Clear_watchlist sim-g sim-g-items">
       <img src="img/sim/u_items_set_market_Clear_watchlist.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h420" for="sim-o_items_set_market" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_items_gear" aria-hidden="true"></label>
@@ -3637,7 +3624,7 @@
         UW Guild · Gear and bags · Upgrades, spec, bags and auction prices. · Search · Wear clear gear upgrades · Start here · Undo last swap · Puts on clear upgrades; asks on close calls. · Play together · Delete and Make room in bags · Delete drops your cheapest junk; Make room swaps it for loot. · Leveling · Send mats to my alts · What would go · One click mails crafting mats to your alts. · GearQuest follows my spec · Guild · Needs GearQuestForever · GearQuest ranks gear for the spec you play. · Set up my game · Cheap Upgrades follows my spec · Needs CheapUpgrades · Cheap Upgrades rates gear for the talents you&#x27;ve spent. · Settings · Market trends · Auction prices over time, and when to sell. · Open · Sync UW Buy Plan · Clear watchlist · Farm advice · Your watchlist is empty. · Detailed tips · 9 guildmates online · UW Your watchlist is empty.
       </p>
     </div>
-    <div class="sim-st sim-st-u_items_set_market_Farm_advice">
+    <div class="sim-st sim-st-u_items_set_market_Farm_advice sim-g sim-g-items">
       <img src="img/sim/u_items_set_market_Farm_advice.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h420" for="sim-o_items_set_market" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_items_gear" aria-hidden="true"></label>
@@ -3665,7 +3652,7 @@
         UW Guild · Gear and bags · Upgrades, spec, bags and auction prices. · Search · Wear clear gear upgrades · Start here · Undo last swap · Puts on clear upgrades; asks on close calls. · Play together · Delete and Make room in bags · Delete drops your cheapest junk; Make room swaps it for loot. · Leveling · Send mats to my alts · What would go · One click mails crafting mats to your alts. · GearQuest follows my spec · Guild · Needs GearQuestForever · GearQuest ranks gear for the spec you play. · Set up my game · Cheap Upgrades follows my spec · Needs CheapUpgrades · Cheap Upgrades rates gear for the talents you&#x27;ve spent. · Settings · Market trends · Auction prices over time, and when to sell. · Open · Sync UW Buy Plan · Clear watchlist · Farm advice · No Auctionator scan or guild bank list yet: scan the AH once or open your profession windows. · Detailed tips · 9 guildmates online · UW No Auctionator scan or guild bank list yet: scan the AH once or open your profession windows.
       </p>
     </div>
-    <div class="sim-st sim-st-u_items_set_market_Sync_UW_Buy_Plan">
+    <div class="sim-st sim-st-u_items_set_market_Sync_UW_Buy_Plan sim-g sim-g-items">
       <img src="img/sim/u_items_set_market_Sync_UW_Buy_Plan.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h420" for="sim-o_items_set_market" aria-hidden="true"></label>
       <label class="sim-hot sim-h8" for="sim-o_items_gear" aria-hidden="true"></label>
@@ -3693,7 +3680,7 @@
         UW Guild · Gear and bags · Upgrades, spec, bags and auction prices. · Search · Wear clear gear upgrades · Start here · Undo last swap · Puts on clear upgrades; asks on close calls. · Play together · Delete and Make room in bags · Delete drops your cheapest junk; Make room swaps it for loot. · Leveling · Send mats to my alts · What would go · One click mails crafting mats to your alts. · GearQuest follows my spec · Guild · Needs GearQuestForever · GearQuest ranks gear for the spec you play. · Set up my game · Cheap Upgrades follows my spec · Needs CheapUpgrades · Cheap Upgrades rates gear for the talents you&#x27;ve spent. · Settings · Market trends · Auction prices over time, and when to sell. · Open · Sync UW Buy Plan · Clear watchlist · Farm advice · Auctionator&#x27;s shopping lists aren&#x27;t available. · Detailed tips · 9 guildmates online · UW Auctionator&#x27;s shopping lists aren&#x27;t available.
       </p>
     </div>
-    <div class="sim-st sim-st-u_level_guide_Gathering_run">
+    <div class="sim-st sim-st-u_level_guide_Gathering_run sim-g sim-g-level">
       <img src="img/sim/u_level_guide_Gathering_run.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h184" for="sim-o_level_guide" aria-hidden="true"></label>
       <label class="sim-hot sim-h190" for="sim-o_level_view" aria-hidden="true"></label>
@@ -3729,7 +3716,7 @@
         UW Guild · Leveling · Turning one off never changes your rank or your progress. · Search · New spells onto my bars · Start here · New spells and ranks go onto your bars. · Play together · Space uses quest items · Space uses the quest item your target needs. · Quest guide marker · Gear and bags · A pin and marker at your quest&#x27;s next step. · My leveling route · XP spot for my level · Gathering run · Guild · No Mining or Herbalism on this character yet (open its window once if you have it). · Set up my game · Quest chain tags · Settings · List my chains · Shows each quest&#x27;s step in its chain (3/7). · Keep the quest window open · Waits a moment for the next quest after a turn-in. · Dungeon lines in chat · Dungeons as they open, and their quests in your group. · Outline and compass · Walkable ground and a quest compass. · Outline · Compass · Power ring · A ring around you for nearby quest and elite enemies. · World map strip · Adds a bar under your World Map. · Detailed tips · 9 guildmates online · UW No Mining or Herbalism on this character yet (open its window once if you have it).
       </p>
     </div>
-    <div class="sim-st sim-st-u_level_guide_XP_spot_for_my_level">
+    <div class="sim-st sim-st-u_level_guide_XP_spot_for_my_level sim-g sim-g-level">
       <img src="img/sim/u_level_guide_XP_spot_for_my_level.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h184" for="sim-o_level_guide" aria-hidden="true"></label>
       <label class="sim-hot sim-h615" for="sim-o_level_view" aria-hidden="true"></label>
@@ -3765,7 +3752,7 @@
         UW Guild · Leveling · Turning one off never changes your rank or your progress. · Search · New spells onto my bars · Start here · New spells and ranks go onto your bars. · Play together · Space uses quest items · Space uses the quest item your target needs. · Quest guide marker · Gear and bags · A pin and marker at your quest&#x27;s next step. · My leveling route · XP spot for my level · Gathering run · Guild · XP spots come from Questie&#x27;s data: /uw kit shows where to get it. · Set up my game · Quest chain tags · List my chains · Shows each quest&#x27;s step in its chain (3/7). · Settings · Keep the quest window open · Waits a moment for the next quest after a turn-in. · Dungeon lines in chat · Dungeons as they open, and their quests in your group. · Outline and compass · Walkable ground and a quest compass. · Outline · Compass · Power ring · A ring around you for nearby quest and elite enemies. · World map strip · Adds a bar under your World Map. · Detailed tips · 9 guildmates online · UW XP spots come from Questie&#x27;s data: /uw kit shows where to get it.
       </p>
     </div>
-    <div class="sim-st sim-st-u_level_view_Compass">
+    <div class="sim-st sim-st-u_level_view_Compass sim-g sim-g-level">
       <img src="img/sim/u_level_view_Compass.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h184" for="sim-o_level_guide" aria-hidden="true"></label>
       <label class="sim-hot sim-h552" for="sim-o_level_view" aria-hidden="true"></label>
@@ -3801,7 +3788,7 @@
         UW Guild · Leveling · Turning one off never changes your rank or your progress. · Search · New spells onto my bars · Start here · New spells and ranks go onto your bars. · Play together · Space uses quest items · Space uses the quest item your target needs. · Quest guide marker · Gear and bags · A pin and marker at your quest&#x27;s next step. · My leveling route · XP spot for my level · Gathering run · Guild · Quest chain tags · List my chains · Shows each quest&#x27;s step in its chain (3/7). · Set up my game · Keep the quest window open · Settings · Waits a moment for the next quest after a turn-in. · Dungeon lines in chat · Dungeons as they open, and their quests in your group. · Outline and compass · Walkable ground and a quest compass. · Outline · Compass · Compass on. /uw compass again turns it off. · Power ring · A ring around you for nearby quest and elite enemies. · World map strip · Adds a bar under your World Map. · Detailed tips · 9 guildmates online · UW Compass on. /uw compass again turns it off.
       </p>
     </div>
-    <div class="sim-st sim-st-u_level_view_Outline">
+    <div class="sim-st sim-st-u_level_view_Outline sim-g sim-g-level">
       <img src="img/sim/u_level_view_Outline.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h184" for="sim-o_level_guide" aria-hidden="true"></label>
       <label class="sim-hot sim-h552" for="sim-o_level_view" aria-hidden="true"></label>
@@ -3837,7 +3824,7 @@
         UW Guild · Leveling · Turning one off never changes your rank or your progress. · Search · New spells onto my bars · Start here · New spells and ranks go onto your bars. · Play together · Space uses quest items · Space uses the quest item your target needs. · Quest guide marker · Gear and bags · A pin and marker at your quest&#x27;s next step. · My leveling route · XP spot for my level · Gathering run · Guild · Quest chain tags · List my chains · Shows each quest&#x27;s step in its chain (3/7). · Set up my game · Keep the quest window open · Settings · Waits a moment for the next quest after a turn-in. · Dungeon lines in chat · Dungeons as they open, and their quests in your group. · Outline and compass · Walkable ground and a quest compass. · Outline · Compass · Walkable outline on. /uw terrain again turns it off. The walkable outline needs Shortest Path Forever. The compass works without it. Set keys in Options &gt; Keybindings &gt; AddOns &gt; Unbothered Warlords. · Power ring · A ring around you for nearby quest and elite enemies. · World map strip · Detailed tips · Adds a bar under your World Map. · 9 guildmates online · UW Walkable outline on. /uw terrain again turns it off. · The walkable outline needs Shortest Path Forever. The compass works without it. · Set keys in Options &gt; Keybindings &gt; AddOns &gt; Unbothered Warlords.
       </p>
     </div>
-    <div class="sim-st sim-st-u_play_call_Turn_on_asks">
+    <div class="sim-st sim-st-u_play_call_Turn_on_asks sim-g sim-g-play">
       <img src="img/sim/u_play_call_Turn_on_asks.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_play_call" aria-hidden="true"></label>
       <label class="sim-hot sim-h659" for="sim-o_play_prep" aria-hidden="true"></label>
@@ -3867,7 +3854,7 @@
         UW Guild · Play together · Search · Guildmates near my level · Start here · Find guildmates · Who&#x27;s on near your level, free ones first. · Call a group · Calls a group for your level in guild chat. · Leveling · Turn off asks · Gear and bags · Group asks from guild chat show again, so you can call a group for whoever is waiting. · Guild · Dungeon quests · Leads you to a dungeon&#x27;s quests and its door. · Blackfathom Deeps · Set up my game · Shadowfang Keep · Razorfen Kraul · Settings · Meet point · Needs a group · Your group&#x27;s markers point at you to meet up. · Thank a guildmate · Target them first · Thank someone you just grouped with. · Ask a guild enchanter · Ask an online enchanter from your character panel. · Best per slot · Hide the button · Raid plan · Raid role. To join raids, tell an officer. · Show my plan · Open Calendar · Detailed tips · 9 guildmates online · UW Group asks from guild chat show again, so you can call a group for whoever is waiting.
       </p>
     </div>
-    <div class="sim-st sim-st-u_play_enchant_Hide_the_button">
+    <div class="sim-st sim-st-u_play_enchant_Hide_the_button sim-g sim-g-play">
       <img src="img/sim/u_play_enchant_Hide_the_button.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_play_call" aria-hidden="true"></label>
       <label class="sim-hot sim-h16" for="sim-o_play_prep" aria-hidden="true"></label>
@@ -3897,7 +3884,7 @@
         UW Guild · Play together · Search · Guildmates near my level · Start here · Find guildmates · Who&#x27;s on near your level, free ones first. · Call a group · Calls a group for your level in guild chat. · Leveling · Turn off asks · Gear and bags · Dungeon quests · Leads you to a dungeon&#x27;s quests and its door. · Blackfathom Deeps · Guild · Shadowfang Keep · Razorfen Kraul · Meet point · Needs a group · Set up my game · Your group&#x27;s markers point at you to meet up. · Settings · Thank a guildmate · Target them first · Thank someone you just grouped with. · Ask a guild enchanter · Ask an online enchanter from your character panel. · Best per slot · Show the button · Enchant button off. /uw enchant on brings it back. · Raid plan · Raid role. To join raids, tell an officer. · Show my plan · Open Calendar · Detailed tips · 9 guildmates online · UW Enchant button off. /uw enchant on brings it back.
       </p>
     </div>
-    <div class="sim-st sim-st-u_play_meet_Clear_it">
+    <div class="sim-st sim-st-u_play_meet_Clear_it sim-g sim-g-play">
       <img src="img/sim/u_play_meet_Clear_it.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_play_call" aria-hidden="true"></label>
       <label class="sim-hot sim-h16" for="sim-o_play_prep" aria-hidden="true"></label>
@@ -3927,7 +3914,7 @@
         UW Guild · Play together · Search · Guildmates near my level · Start here · Find guildmates · Who&#x27;s on near your level, free ones first. · Call a group · Calls a group for your level in guild chat. · Leveling · Turn off asks · Gear and bags · Dungeon quests · Leads you to a dungeon&#x27;s quests and its door. · Blackfathom Deeps · Guild · Shadowfang Keep · Razorfen Kraul · Meet point · Needs a group · Set up my game · Your group&#x27;s markers point at you to meet up. · Settings · In a group, your spot becomes the group&#x27;s meet point: their markers point at you until you clear it. · Clear it · Related: · Quest guide marker · No meet point to clear. · Thank a guildmate · Target them first · Thank someone you just grouped with. · Ask a guild enchanter · Ask an online enchanter from your character panel. · Best per slot · Hide the button · Raid plan · Raid role. To join raids, tell an officer. · Show my plan · Open Calendar · Detailed tips · 9 guildmates online · UW No meet point to clear.
       </p>
     </div>
-    <div class="sim-st sim-st-u_play_plan_Open_Calendar">
+    <div class="sim-st sim-st-u_play_plan_Open_Calendar sim-g sim-g-play">
       <img src="img/sim/u_play_plan_Open_Calendar.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_play_call" aria-hidden="true"></label>
       <label class="sim-hot sim-h16" for="sim-o_play_prep" aria-hidden="true"></label>
@@ -3957,7 +3944,7 @@
         UW Guild · Play together · Search · Guildmates near my level · Start here · Find guildmates · Who&#x27;s on near your level, free ones first. · Call a group · Calls a group for your level in guild chat. · Leveling · Turn off asks · Gear and bags · Dungeon quests · Leads you to a dungeon&#x27;s quests and its door. · Blackfathom Deeps · Guild · Shadowfang Keep · Razorfen Kraul · Meet point · Needs a group · Set up my game · Your group&#x27;s markers point at you to meet up. · Settings · Thank a guildmate · Target them first · Thank someone you just grouped with. · Ask a guild enchanter · Ask an online enchanter from your character panel. · Best per slot · Show the button · Raid plan · Raid role. To join raids, tell an officer. · Show my plan · Open Calendar · Type /calendar to open the guild Calendar. · Detailed tips · 9 guildmates online · UW Type /calendar to open the guild Calendar.
       </p>
     </div>
-    <div class="sim-st sim-st-u_play_prep_Razorfen_Kraul">
+    <div class="sim-st sim-st-u_play_prep_Razorfen_Kraul sim-g sim-g-play">
       <img src="img/sim/u_play_prep_Razorfen_Kraul.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_play_call" aria-hidden="true"></label>
       <label class="sim-hot sim-h16" for="sim-o_play_prep" aria-hidden="true"></label>
@@ -3987,7 +3974,7 @@
         UW Guild · Play together · Search · Guildmates near my level · Start here · Find guildmates · Who&#x27;s on near your level, free ones first. · Call a group · Calls a group for your level in guild chat. · Leveling · Turn off asks · Gear and bags · Dungeon quests · Leads you to a dungeon&#x27;s quests and its door. · Blackfathom Deeps · Guild · Shadowfang Keep · Razorfen Kraul · Dungeon prep needs Questie (with QuestieDB): /uw kit shows where to get it. · Set up my game · Settings · Meet point · Needs a group · Your group&#x27;s markers point at you to meet up. · Thank a guildmate · Target them first · Thank someone you just grouped with. · Ask a guild enchanter · Ask an online enchanter from your character panel. · Best per slot · Hide the button · Raid plan · Raid role. To join raids, tell an officer. · Show my plan · Open Calendar · Detailed tips · 9 guildmates online · UW Dungeon prep needs Questie (with QuestieDB): /uw kit shows where to get it.
       </p>
     </div>
-    <div class="sim-st sim-st-u_play_prep_Shadowfang_Keep">
+    <div class="sim-st sim-st-u_play_prep_Shadowfang_Keep sim-g sim-g-play">
       <img src="img/sim/u_play_prep_Shadowfang_Keep.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h13" for="sim-o_play_call" aria-hidden="true"></label>
       <label class="sim-hot sim-h16" for="sim-o_play_prep" aria-hidden="true"></label>
@@ -4017,7 +4004,7 @@
         UW Guild · Play together · Search · Guildmates near my level · Start here · Find guildmates · Who&#x27;s on near your level, free ones first. · Call a group · Calls a group for your level in guild chat. · Leveling · Turn off asks · Gear and bags · Dungeon quests · Leads you to a dungeon&#x27;s quests and its door. · Blackfathom Deeps · Guild · Shadowfang Keep · Razorfen Kraul · Dungeon prep needs Questie (with QuestieDB): /uw kit shows where to get it. · Set up my game · Settings · Meet point · Needs a group · Your group&#x27;s markers point at you to meet up. · Thank a guildmate · Target them first · Thank someone you just grouped with. · Ask a guild enchanter · Ask an online enchanter from your character panel. · Best per slot · Hide the button · Raid plan · Raid role. To join raids, tell an officer. · Show my plan · Open Calendar · Detailed tips · 9 guildmates online · UW Dungeon prep needs Questie (with QuestieDB): /uw kit shows where to get it.
       </p>
     </div>
-    <div class="sim-st sim-st-u_start_call_Turn_off_asks">
+    <div class="sim-st sim-st-u_start_call_Turn_off_asks sim-g sim-g-start">
       <img src="img/sim/u_start_call_Turn_off_asks.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h240" for="sim-o_start_prep" aria-hidden="true"></label>
       <label class="sim-hot sim-h243" for="sim-o_start_call" aria-hidden="true"></label>
@@ -4041,7 +4028,7 @@
         UW Guild · Start here · Picked for you now. Level 24, member. · Search · Guildmates near my level · Who&#x27;s on near your level, free ones first. · Play together · Nell Brook · 22 · The Barrens · Leveling · Lio Pell · 23 · Wailing Caverns · busy · Gear and bags · Find guildmates · Guild · Dungeon quests · Blackfathom Deeps · Leads you to a dungeon&#x27;s quests and its door. · Set up my game · Shadowfang Keep · Razorfen Kraul · Call a group · Settings · Calls a group for your level in guild chat. · Turn on asks · Group asks from guild chat won&#x27;t show for you now; officers and other guildmates still see them. /uw asks on brings them back. · Wear clear gear upgrades · Undo last swap · Puts on clear upgrades; asks on close calls. · Detailed tips · 9 guildmates online · UW Group asks from guild chat won&#x27;t show for you now; officers and other guildmates still see them. /uw asks on brings them back.
       </p>
     </div>
-    <div class="sim-st sim-st-u_start_prep_Razorfen_Kraul">
+    <div class="sim-st sim-st-u_start_prep_Razorfen_Kraul sim-g sim-g-start">
       <img src="img/sim/u_start_prep_Razorfen_Kraul.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h240" for="sim-o_start_prep" aria-hidden="true"></label>
       <label class="sim-hot sim-h249" for="sim-o_start_call" aria-hidden="true"></label>
@@ -4065,7 +4052,7 @@
         UW Guild · Start here · Picked for you now. Level 24, member. · Search · Guildmates near my level · Who&#x27;s on near your level, free ones first. · Play together · Nell Brook · 22 · The Barrens · Leveling · Lio Pell · 23 · Wailing Caverns · busy · Gear and bags · Find guildmates · Guild · Dungeon quests · Blackfathom Deeps · Leads you to a dungeon&#x27;s quests and its door. · Set up my game · Shadowfang Keep · Razorfen Kraul · Dungeon prep needs Questie (with QuestieDB): /uw kit shows where to get it. · Settings · Call a group · Calls a group for your level in guild chat. · Turn off asks · Wear clear gear upgrades · Undo last swap · Puts on clear upgrades; asks on close calls. · Detailed tips · 9 guildmates online · UW Dungeon prep needs Questie (with QuestieDB): /uw kit shows where to get it.
       </p>
     </div>
-    <div class="sim-st sim-st-u_start_prep_Shadowfang_Keep">
+    <div class="sim-st sim-st-u_start_prep_Shadowfang_Keep sim-g sim-g-start">
       <img src="img/sim/u_start_prep_Shadowfang_Keep.webp" width="984" height="923" alt="" decoding="sync" loading="lazy">
       <label class="sim-hot sim-h240" for="sim-o_start_prep" aria-hidden="true"></label>
       <label class="sim-hot sim-h249" for="sim-o_start_call" aria-hidden="true"></label>
@@ -4230,10 +4217,6 @@
       <p class="sim-tabs"><label class="sim-chip" for="sim-p_start">Start here</label><label class="sim-chip" for="sim-p_play">Play together</label><label class="sim-chip" for="sim-p_level">Leveling</label><label class="sim-chip" for="sim-p_items">Gear and bags</label><label class="sim-chip" for="sim-p_guild">Guild</label><label class="sim-chip" for="sim-p_addons">Set up my game</label><label class="sim-chip" for="sim-p_settings">Settings</label></p>
       <p class="sim-acts"><label class="sim-chip" for="sim-o_start_near">Guildmates near my level</label><label class="sim-chip" for="sim-o_start_prep">Dungeon quests</label><label class="sim-chip" for="sim-u_start_prep_Shadowfang_Keep">Shadowfang Keep</label><label class="sim-chip" for="sim-u_start_prep_Razorfen_Kraul">Razorfen Kraul</label><label class="sim-chip" for="sim-b_start_call">Call a group</label><label class="sim-chip" for="sim-u_start_call_Turn_off_asks">Turn off asks</label><label class="sim-chip" for="sim-o_start_gear">Wear clear gear upgrades</label><label class="sim-chip" for="sim-t_start_gear">Wear clear gear upgrades tick box</label><label class="sim-chip" for="sim-b_start_gear">Undo last swap</label></p>
       <p class="sim-guide"><a href="guide.html#prep">Dungeon quests in the addon guide</a></p>
-    </div>
-    <div class="sim-u sim-u-m_settings_2">
-      <p class="sim-tabs"><label class="sim-chip" for="sim-p_start">Start here</label><label class="sim-chip" for="sim-p_play">Play together</label><label class="sim-chip" for="sim-p_level">Leveling</label><label class="sim-chip" for="sim-p_items">Gear and bags</label><label class="sim-chip" for="sim-p_guild">Guild</label><label class="sim-chip" for="sim-p_addons">Set up my game</label><label class="sim-chip" for="sim-p_settings">Settings</label></p>
-      <p class="sim-guide"><a href="guide.html#settings">Settings in the addon guide</a></p>
     </div>
     <div class="sim-u sim-u-o_addons_alts">
       <p class="sim-tabs"><label class="sim-chip" for="sim-p_start">Start here</label><label class="sim-chip" for="sim-p_play">Play together</label><label class="sim-chip" for="sim-p_level">Leveling</label><label class="sim-chip" for="sim-p_items">Gear and bags</label><label class="sim-chip" for="sim-p_guild">Guild</label><label class="sim-chip" for="sim-p_addons">Set up my game</label><label class="sim-chip" for="sim-p_settings">Settings</label></p>
@@ -4767,7 +4750,7 @@
       <details id="errors"><summary>Red error text, or something looks wrong</summary><p>In game, open Set up my game &gt; <a href="guide.html#report">Something broken?</a> and click <strong>Self-test</strong>. It checks the addon and tells you what's off. Still stuck? Whisper any officer in game.</p></details>
       <details id="remove"><summary>Stop automatic updates, or remove the addon</summary><p>Start menu, <strong>UW Guild addon</strong>, <strong>Stop automatic updates</strong>. The addon stays. Or in a command prompt: <code>schtasks /Delete /TN "UW_Guild updater" /F</code>. On Linux: app menu, <strong>Stop UW Guild addon automatic updates</strong>. To remove the addon too, delete the <strong>UW_Guild</strong> folder in AddOns.</p></details>
       <details id="start-fresh"><summary>Start fresh</summary><p>Close WoW, open the <span class="nowrap">_forever_ › WTF</span> folder and search it for <strong>UW_Guild.lua</strong>. Delete every one it finds. UW Guild then starts like a first install on this PC. Your guild rank and Discord link aren't in that file, so they stay. Officers: your copy may hold guild records, so ask in #officer-chat first.</p></details>
-      <details id="verify"><summary>Check the download is ours (optional)</summary><p>The zip's SHA-256 is <code class="hash">8d502f46476f7ba602a7c805fa5dda771810b208f281351e952bfaf62291863d</code>. On Windows, in PowerShell: <code>Get-FileHash UW_Guild.zip</code>. On a Mac, in Terminal: <code>shasum -a 256 UW_Guild.zip</code>. On Linux: <code>sha256sum UW_Guild.zip</code>. The two should match. This page's build is fb89ab9 (<a href="version.json">version.json</a>).</p></details>
+      <details id="verify"><summary>Check the download is ours (optional)</summary><p>The zip's SHA-256 is <code class="hash">8d502f46476f7ba602a7c805fa5dda771810b208f281351e952bfaf62291863d</code>. On Windows, in PowerShell: <code>Get-FileHash UW_Guild.zip</code>. On a Mac, in Terminal: <code>shasum -a 256 UW_Guild.zip</code>. On Linux: <code>sha256sum UW_Guild.zip</code>. The two should match. This page's build is a477499 (<a href="version.json">version.json</a>).</p></details>
     </div>
   </section>
 </main>
