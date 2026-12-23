@@ -70,6 +70,7 @@ body {
 }
 h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.15; margin: 0; letter-spacing: .02em; }
 h2 { font-size: var(--fs-h2); }
+@media (max-width: 22rem) { h2 { font-size: min(var(--fs-h2), 15vw); } }   /* a long word fits at 200% text */
 /* Card and step titles use the reading face: Cinzel is all capitals, which slows reading at small sizes, so it stays
    for the h1 and h2 only (two clear levels: display for sections, sans for what's inside them). */
 h3 { font-family: var(--sans); font-size: var(--fs-h3); letter-spacing: .005em; line-height: 1.25; }
@@ -417,7 +418,9 @@ footer p + p { margin-top: .4rem; }
   .way li { padding-left: 2.2rem; min-height: 1.6rem; }
   .way li::before { width: 1.6rem; height: 1.6rem; font-size: .85rem; top: .1rem; }
 }
-@media (max-width: 22rem) { .way li { padding-left: 1.9rem; } }
+@media (max-width: 22rem) { .way { padding-inline: min(1rem, 3.5vw); } .way li { padding-left: min(1.9rem, 17vw); }
+  /* at 200% text a command also takes the room under its number, so its longest word is whole */
+  .way li .cmd { --out: min(0px, 22vw - 3.8rem); margin-left: var(--out); max-width: calc(100% - var(--out)); } }
 /* A jump to #join, #in-game or #discord lands below the sticky bar. */
 .section, .way { scroll-margin-top: var(--s-8); }
 .zip-size { display: block; margin-top: var(--s-2); }
@@ -450,7 +453,7 @@ footer a { padding-block: .35rem; }
 .bar-brand:hover img { transform: scale(1.06); box-shadow: 0 0 14px var(--glow-2); }
 .bar-brand:hover span { text-decoration: underline; text-underline-offset: .2em; }
 .bar-actions { display: flex; gap: .6rem; }
-@media (max-width: 22rem) { .bar-inner { padding-inline: .75rem; } .bar-brand img { width: 1.75rem; height: 1.75rem; } }   /* the name fits at 200% text */
+@media (max-width: 22rem) { .bar-inner { padding-inline: min(.75rem, 3vw); } .bar-brand { gap: min(.6rem, 2.5vw); font-size: min(1rem, 9vw); } .bar-brand img { width: 1.75rem; height: 1.75rem; } }   /* the name fits at 200% text */
 @media (min-width: 56rem) {   /* hero text on the left: the buttons line up under it */
   .bar .bar-inner { padding-inline-start: max(clamp(2rem, 7vw, 7rem), calc((100% - 74rem) / 2 + 1.25rem)); }
 }
@@ -790,4 +793,19 @@ footer a { padding-block: .35rem; }
     .hero::before { background: linear-gradient(90deg, var(--shade-3), var(--shade-2) 34%, transparent 60%),
       linear-gradient(180deg, transparent 72%, var(--bg)); }
   }
+}
+
+/* Printing: dark ink on white paper. Nothing arrives by scrolling on paper, so nothing may start faded out, and one
+   element sized in container units (.embers) blanks the whole home page in Chrome. */
+@media print {
+  *, *::before, *::after { animation: none !important; transition: none !important; text-shadow: none !important; }
+  html { color-scheme: light; background: var(--white); }
+  .embers, .hero-bg, .hero::before, .hero::after, .scroll-cue, .site-nav, .foot-nav, .final { display: none; }
+  body { --bg: var(--white); --bg-2: var(--white); --card: var(--white); --card-2: var(--white); --text: var(--black); --muted: var(--black);
+    --gold: var(--black); --ember: var(--black); --ember-100: var(--black); --ember-200: var(--black); background: none; color: var(--black); }
+  .hero { min-height: 0; padding-block: 1rem; }
+  .bar { position: static; }
+  .bar-inner, .btn, .join-card, .way li::before, .steps li::before { background: none !important; box-shadow: none; }
+  .way, .steps li, .path, .kc, .rank { break-inside: avoid; }
+  .kicker, h2, h3 { break-after: avoid; }
 }
