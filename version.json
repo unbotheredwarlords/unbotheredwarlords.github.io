@@ -2,7 +2,7 @@
   "version": "2026.12.23.0342-cb26468",
   "released": "2026-12-23T03:42Z",
   "addon_commit": "cb26468",
-  "site_commit": "636fac6",
+  "site_commit": "8386c92",
   "zip": "UW_Guild.zip",
   "zip_bytes": 1487940,
   "zip_sha256": "605e4735c41260435fd10a934b82658fc0bf38ff64c80e6bf220e4ddb86c44bf",
@@ -10,5 +10,5 @@
   "interface": [
     16001
   ],
-  "site": "1e42ef78fb7b8ac6"
+  "site": "30642ee5c8c71aab"
 }
