@@ -88,6 +88,11 @@ code.cmd { display: block; width: fit-content; max-width: 100%; margin: var(--s-
 .cmd .tok { white-space: nowrap; }   /* a piece of a command: it breaks only at a space or a <wbr> after a slash, never at a hyphen */
 @media (max-width: 30rem) { .faq .nowrap, .steps .nowrap, .way .nowrap { white-space: normal; } }   /* a folder path may wrap at
    its spaces on a phone (at large text it would push the page sideways) */
+@media (max-width: 22rem) {   /* text at 200% on a phone: a whole piece is wider than the screen, so it may break at its hyphen
+   rather than push the page sideways (WCAG 1.4.10); filling each line first keeps it whole wherever it fits */
+  .cmd .tok { white-space: inherit; }
+  code.cmd { padding-inline: min(var(--s-3), 2.2vw); text-wrap: wrap; }
+}
 .muted { color: var(--muted); }
 .small { font-size: var(--fs-small); }
 .center { text-align: center; }
@@ -239,7 +244,7 @@ h1 span { display: block; color: var(--gold); }
 }
 
 /* Layout */
-main { max-width: 74rem; margin: 0 auto; padding: 0 1.25rem; }
+main { max-width: 74rem; margin: 0 auto; padding: 0 var(--edge); --edge: min(1.25rem, 5.6vw); }   /* the edge stays slim when only the text is large */
 .section { padding: 4.5rem 0 0; }
 .section > h2, .kicker { text-align: center; }
 .kicker { font: 700 var(--fs-label)/1.2 var(--display); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: .7rem; }
@@ -350,7 +355,7 @@ footer p + p { margin-top: .4rem; }
 .kc-get { margin-top: auto; padding-top: .35rem; align-self: flex-start; font-size: var(--fs-label); color: var(--ember);
   font-weight: 700; }
 .kc-gets { margin-top: auto; padding-top: .35rem; display: flex; flex-wrap: wrap; gap: .35rem .85rem; }
-.kc-gets .kc-get { margin-top: 0; padding-top: 0; }
+.kc-gets .kc-get { margin-top: 0; padding: .15rem 0; }   /* at least 24px to tap, side by side (WCAG 2.5.8) */
 .kc-what { color: var(--muted); font-size: var(--fs-small); line-height: 1.4; }
 .kc-chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .2rem; }
 .chip { display: inline-flex; align-items: center; gap: .3rem; font-size: .75rem; line-height: 1.25; padding: .2rem .45rem;
@@ -398,7 +403,8 @@ footer p + p { margin-top: .4rem; }
 .way:hover { transform: translateY(-2px); border-color: var(--line-hi);
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--gold) 18%, transparent), 0 12px 28px var(--shade-1), 0 0 0 1px var(--glow-1); }
 .way h3 { font-size: var(--fs-h3); margin-bottom: var(--s-4); }
-.way ol { list-style: none; padding: 0; margin: 0; counter-reset: step; display: grid; gap: var(--s-4); }
+.way ol { list-style: none; padding: 0; margin: 0; counter-reset: step; display: grid; gap: var(--s-4);
+  grid-template-columns: minmax(0, 1fr); }
 .way li { counter-increment: step; position: relative; padding-left: 2.75rem; min-height: 1.9rem; color: var(--muted);
   max-width: var(--measure); }
 .way li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 1.9rem; height: 1.9rem; border-radius: 50%;
@@ -407,10 +413,11 @@ footer p + p { margin-top: .4rem; }
   box-shadow: 0 0 12px var(--glow-2); transition: transform .2s ease, box-shadow .2s ease; }
 .way li:hover::before { transform: scale(1.08); box-shadow: 0 0 18px var(--glow-3); }
 @media (max-width: 45.99rem) {   /* phones and large text: a slimmer card edge and number, so a word fits its line */
-  .way { padding: 1.2rem 1rem; }
+  .way { padding: 1.2rem min(1rem, 4.5vw); }
   .way li { padding-left: 2.2rem; min-height: 1.6rem; }
   .way li::before { width: 1.6rem; height: 1.6rem; font-size: .85rem; top: .1rem; }
 }
+@media (max-width: 22rem) { .way li { padding-left: 1.9rem; } }
 /* A jump to #join, #in-game or #discord lands below the sticky bar. */
 .section, .way { scroll-margin-top: var(--s-8); }
 .zip-size { display: block; margin-top: var(--s-2); }
@@ -443,6 +450,7 @@ footer a { padding-block: .35rem; }
 .bar-brand:hover img { transform: scale(1.06); box-shadow: 0 0 14px var(--glow-2); }
 .bar-brand:hover span { text-decoration: underline; text-underline-offset: .2em; }
 .bar-actions { display: flex; gap: .6rem; }
+@media (max-width: 22rem) { .bar-inner { padding-inline: .75rem; } .bar-brand img { width: 1.75rem; height: 1.75rem; } }   /* the name fits at 200% text */
 @media (min-width: 56rem) {   /* hero text on the left: the buttons line up under it */
   .bar .bar-inner { padding-inline-start: max(clamp(2rem, 7vw, 7rem), calc((100% - 74rem) / 2 + 1.25rem)); }
 }
@@ -583,7 +591,7 @@ footer a { padding-block: .35rem; }
 .guide-rail .path-icon { width: 2rem; height: 2rem; margin: 0; float: none; font-size: 1rem; }
 .guide-rail .icon { width: 1.125rem; height: 1.125rem; }
 @media (max-width: 63.99rem) {   /* phones and tablets: the page list is one row that stays at the top while you read */
-  .guide-rail { position: sticky; top: 0; z-index: 5; margin-inline: -1.25rem; padding: .5rem 1.25rem;
+  .guide-rail { position: sticky; top: 0; z-index: 5; margin-inline: calc(var(--edge) * -1); padding: .5rem 1.25rem;
     background: var(--bg) url("img/grain.png"); border-bottom: 1px solid var(--line); }
   .guide-rail ul { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none;
     scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
@@ -769,3 +777,17 @@ footer a { padding-block: .35rem; }
 }
 .os-panel > .steps { margin-top: 0; }
 .os-panel > p + .steps { margin-top: var(--s-4); }
+
+/* Browsers without color-mix (Safari before 16.2, Chrome before 111: older phones). A mix that uses a var() can't fall back
+   to an earlier line of the same rule, it just goes blank, so the shades that keep words readable are given again here. */
+@supports not (color: color-mix(in srgb, red, blue)) {
+  .hero::before { background: linear-gradient(180deg, var(--shade-1), var(--shade-2) 45%, var(--bg) 97%); }
+  .site-nav-over { background: linear-gradient(180deg, var(--shade-3), var(--shade-1) 62%, transparent); }
+  .btn-ghost, .btn-ghost:hover { border-color: var(--line-hi); background: var(--shade-2); }
+  .zoom { background: var(--bg-deep); }
+  .zoom-badge { background: var(--bg); }
+  @media (min-width: 56rem) {
+    .hero::before { background: linear-gradient(90deg, var(--shade-3), var(--shade-2) 34%, transparent 60%),
+      linear-gradient(180deg, transparent 72%, var(--bg)); }
+  }
+}
