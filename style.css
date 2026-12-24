@@ -317,7 +317,6 @@ main { max-width: 74rem; margin: 0 auto; padding: 0 var(--edge); --edge: min(1.2
 
 footer { max-width: 74rem; margin: 0 auto; padding: 2rem 1.25rem 2.75rem; text-align: center; }
 footer p + p { margin-top: .4rem; }
-.btag { font-weight: 700; color: var(--text); user-select: all; }
 .promise { margin-top: 1rem; }
 
 /* Long titles never push the page sideways on small phones */

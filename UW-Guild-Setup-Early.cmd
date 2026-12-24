@@ -261,15 +261,19 @@ function IsOfficerPc([string]$addonsDir) {
 }
 
 function GameRunning([string]$addonsDir) {
+  # Windows hides where a program is when it runs as administrator or for someone else on this PC, but never its name.
+  # Then one with the game's own name counts as open: waiting an hour is better than an update the game loads half of.
+  if ($addonsDir.StartsWith($PRACTICE + $SEP, [StringComparison]::OrdinalIgnoreCase)) { return $false }
   $forever = Split-Path -Parent (Split-Path -Parent $addonsDir)
-  try {
-    foreach ($p in Get-Process -ErrorAction SilentlyContinue) {
-      $path = $null
-      try { $path = $p.Path } catch { }
-      if ($path -and $path.StartsWith($forever + $SEP, [StringComparison]::OrdinalIgnoreCase)) { return $true }
-    }
-  } catch { }
-  return $false
+  $names = @("Wow") + @(Get-ChildItem -LiteralPath $forever -Filter "*.exe" -ErrorAction SilentlyContinue | ForEach-Object { $_.BaseName })
+  $all = @(Get-Process -ErrorAction SilentlyContinue)
+  foreach ($p in $all) {
+    $path = $null
+    try { $path = $p.Path } catch { }
+    if (-not $path) { if ($p.ProcessName -in $names) { return $true } }
+    elseif ($path.StartsWith($forever + $SEP, [StringComparison]::OrdinalIgnoreCase)) { return $true }
+  }
+  return ($all.Count -eq 0)                            # no list at all: nobody can tell, so not now
 }
 
 # --- Files ------------------------------------------------------------------------------------------------------
@@ -686,6 +690,10 @@ function Update([string]$addonsDir, [string]$own = "") {
         Log "kept $have, changed during the update to ${want}: $(SomeNames $late)"
         return "kept"
       }
+    }
+    if ($there -and (GameRunning $addonsDir)) {        # opened while the zip came down
+      SafeRemove $stage
+      throw "WoW Forever was opened during the update"
     }
     # Undo needs the folder from before our first change, so that one is copied even when nobody edited it.
     $forUndo = $before.had -eq "folder" -and -not $before.copy

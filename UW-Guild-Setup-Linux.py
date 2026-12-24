@@ -828,6 +828,9 @@ def update(addons: Path, own: str = "") -> str:
             safe_remove(stage)
             log("kept " + (have or "?") + ", changed during the update to " + want + ": " + names(late))
             return "kept"
+    if there and game_running():                     # opened while the zip came down
+        safe_remove(stage)
+        raise Problem("WoW Forever was opened during the update")
     # Undo needs the folder from before our first change, so that one is copied even when nobody edited it.
     for_undo = before["had"] == "folder" and not before["copy"]
     if (copy_first or for_undo) and here.exists() and files_in(here):
