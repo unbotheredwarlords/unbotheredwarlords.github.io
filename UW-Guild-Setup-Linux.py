@@ -10,6 +10,8 @@
 #     signature against the guild's key below, the zip's size and SHA-256 against version.json, and that every file in
 #     it is a WoW addon file inside UW_Guild/, then swaps the new UW_Guild folder in (the old one comes back if
 #     anything fails);
+#   - before replacing UW_Guild, looks for files in it that you changed or added. Yours stay unless you say otherwise, and
+#     then a copy of your folder is kept first (--put-back brings it back);
 #   - turns on a systemd timer for your user (no sudo) that checks once an hour, and installs an update only while
 #     WoW Forever is closed, so the game never loads half an update;
 #   - lists the guild kit's main addons missing from AddOns, with our addon page's address. It never opens a web page.
@@ -19,7 +21,8 @@
 # with --remove (the addon stays).
 #
 # Python 3.8 or newer, standard library only (Linux Mint 20 and later ship it). Options: --quiet (the timer: no output,
-# no questions), --remove, --addons <folder> (skip the search), --no-schedule (install once, set up nothing),
+# no questions), --remove, --use-guild (the guild's UW_Guild instead of your changed one; yours is copied first),
+# --put-back (your last copied folder back), --addons <folder> (skip the search), --no-schedule (install once, set up nothing),
 # --test-run (tests only: needs --addons, --state-dir and --source, sets up nothing).
 from __future__ import annotations
 
@@ -50,6 +53,12 @@ UNIT = "uw-guild-updater"
 SHIP = (".toc", ".lua", ".xml", ".tga", ".blp", ".ttf", ".ogg", ".mp3", ".md", ".txt")
 MAX_ZIP = 20 * 1024 * 1024
 MAX_UNPACKED = 60 * 1024 * 1024
+# Fingerprints of every UW_Guild file ever shipped (bot/uwbot/knownfiles.py), so your own edits can be told from ours.
+KNOWN = "UW_Guild-files.txt"
+MAX_KNOWN = 5 * 1024 * 1024
+TEXT = (".toc", ".lua", ".xml", ".md", ".txt")
+OURS_IN_TOC = re.compile(rb"^[ \t]*##[ \t]*(?:Version|X-UW-[A-Za-z]+)[ \t]*:")
+JUNK = ("thumbs.db", "desktop.ini", ".ds_store")
 # The site's signing key, the same one UW-Guild-Setup.cmd pins (public half; the private half lives only on the officer
 # PC, where the site is published). version.json.sig = base64 RSA PKCS#1 v1.5 SHA-256 signature over version.json's
 # exact bytes, and version.json pins the zip's SHA-256, so a push to the site repo without that key can't reach any
@@ -399,6 +408,205 @@ def mark_toc(addons: Path, on: bool) -> None:
     toc.write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
+# --- Your own changes ---------------------------------------------------------------------------------------------
+# Standing rule: a member's own change wins (Louis, 24 Dec 2026: the setup "needs to detect ... manual adjustments").
+
+def fingerprint(rel: str, data: bytes) -> str:
+    # The same rule as bot/uwbot/knownfiles.py: line endings, blank ends and the TOC lines we stamp are not edits.
+    if rel.lower().endswith(TEXT):
+        if data.startswith(b"\xef\xbb\xbf"):
+            data = data[3:]
+        lines = [ln.rstrip(b" \t\r") for ln in data.split(b"\n")]
+        if rel.lower() == ADDON.lower() + ".toc":
+            lines = [ln for ln in lines if not OURS_IN_TOC.match(ln)]
+        data = b"\n".join(lines).rstrip(b"\n")
+    return hashlib.sha256(data).hexdigest()[:16]
+
+
+def files_in(folder: Path) -> list[str]:
+    """Every file and link under folder, as paths with /. A link is listed, never followed."""
+    out = []
+    for root, dirs, names in os.walk(folder):
+        for name in names + [d for d in dirs if os.path.islink(os.path.join(root, d))]:
+            out.append(os.path.relpath(os.path.join(root, name), folder).replace(os.sep, "/"))
+    return sorted(out)
+
+
+def read_known(text: str) -> dict[str, set[str]]:
+    known = {}
+    for line in text.splitlines():
+        path, _, prints = line.partition("\t")
+        if prints:
+            known.setdefault(path.lower(), set()).update(prints.split())
+    return known
+
+
+def own_files(here: Path, known: dict[str, set[str]]) -> list[str]:
+    """The files in an installed UW_Guild that no version of ours ever held: edited by the member, or added."""
+    mine = []
+    for rel in files_in(here):
+        if rel.rsplit("/", 1)[-1].lower() in JUNK:
+            continue
+        path = rel
+        while path.lower().startswith(ADDON.lower() + "/"):     # unzipped one folder too deep
+            path = path[len(ADDON) + 1:]
+        p = here / rel
+        if p.is_symlink() or fingerprint(path, p.read_bytes()) not in known.get(path.lower(), ()):
+            mine.append(rel)
+    return mine
+
+
+def same_folder(a: Path, b: Path) -> bool:
+    files = files_in(a)
+    return files == files_in(b) and not any(
+        (a / f).is_symlink() or (b / f).is_symlink() or (a / f).read_bytes() != (b / f).read_bytes() for f in files)
+
+
+def to_disk(folder: Path) -> None:
+    """Everything in it is on the disk itself, not only in memory: a power cut right after can't leave empty files."""
+    for top, _, files in os.walk(folder):
+        for name in [*files, "."]:
+            fd = os.open(os.path.join(top, name), os.O_RDONLY)
+            try:
+                os.fsync(fd)
+            finally:
+                os.close(fd)
+
+
+def copy_folder(src: Path, dst: Path) -> None:
+    """A plain copy, then checked file by file. A link inside is refused: what it points to isn't ours to copy or drop."""
+    for rel in files_in(src):
+        if (src / rel).is_symlink():
+            raise Problem(rel + " in it is a link to somewhere else; replace it by hand")
+    shutil.copytree(src, dst)
+    to_disk(dst)
+    if not same_folder(src, dst):
+        raise Problem("the copy didn't match")
+
+
+def save_copy(here: Path, version: str, end: str = "") -> Path:
+    """A checked copy of the whole folder in the state folder, before another takes its place. It gets its name only once
+    it's whole: one that stopped half way (.part) is never put back, and goes here."""
+    if (STATE / "saved").is_dir():
+        for half in (STATE / "saved").glob("*.part"):
+            safe_remove(half)
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d-%H%M%S")
+    name = stamp + "-" + (re.sub(r"[^0-9A-Za-z.-]", "", version)[:24] or "unknown")
+    saved, n = STATE / "saved" / (name + end), 1
+    while saved.exists():
+        n += 1
+        saved = STATE / "saved" / (name + "-" + str(n) + end)
+    part = saved.with_name(saved.name + ".part")
+    try:
+        copy_folder(here, part / ADDON)
+        os.rename(part, saved)
+        to_disk(saved.parent)
+    except (Problem, OSError) as err:       # shutil.Error is an OSError
+        safe_remove(part)
+        raise Problem("couldn't copy your UW_Guild folder first: " + str(err)) from None
+    return saved / ADDON
+
+
+def saved_copies() -> list[Path]:
+    # Oldest first. A "-replaced" one is what --put-back took out, so it is never what --put-back brings back.
+    try:
+        return sorted(p / ADDON for p in (STATE / "saved").iterdir()
+                      if not p.name.endswith(("-replaced", ".part")) and (p / ADDON).is_dir())
+    except OSError:
+        return []
+
+
+def drop_whole_copies(known: dict[str, set[str]]) -> None:
+    """Copies made only because the site had no list to compare with. Now that there is one, those that hold nothing of
+    yours go; a copy with even one file of yours stays."""
+    for copy in saved_copies():
+        if copy.parent.name.endswith("-whole") and not own_files(copy, known):
+            try:
+                safe_remove(copy.parent)
+            except (Problem, OSError):
+                pass
+
+
+def swap_in(addons: Path, stage: Path) -> None:
+    """The staged folder becomes AddOns/UW_Guild; the old one comes back if that fails."""
+    here, backup = addons / ADDON, addons.parent / (ADDON + ".uw-old")
+    addons.mkdir(parents=True, exist_ok=True)
+    moved = False
+    try:
+        if here.exists():
+            safe_remove(backup)
+            os.rename(here, backup)
+            moved = True
+        os.rename(stage, here)
+    except OSError as err:
+        if moved and not here.exists():
+            os.rename(backup, here)
+        safe_remove(stage)
+        raise Problem("couldn't swap the addon folder: " + str(err)) from None
+    try:
+        safe_remove(backup)
+    except OSError:
+        pass
+
+
+def finish_cut_swap(addons: Path) -> None:
+    # The PC went off between the swap's two renames: the only copy is the old one, so it goes back first. One left
+    # beside a finished update goes, or a UW_Guild you delete later would come back from it.
+    here, backup = addons / ADDON, addons.parent / (ADDON + ".uw-old")
+    if not backup.is_dir() or backup.is_symlink():
+        return
+    if os.path.lexists(here):
+        try:
+            safe_remove(backup)
+        except (Problem, OSError):
+            pass
+        return
+    addons.mkdir(parents=True, exist_ok=True)
+    os.rename(backup, here)
+
+
+def put_back(addons: Path) -> str:
+    """The member's last copied folder back into AddOns. The copy stays, and so does a copy of the folder it replaces."""
+    copies = saved_copies()
+    if not copies:
+        raise Problem("there's no copy of your own UW_Guild to put back")
+    here, toc = addons / ADDON, ADDON + ".toc"
+    if here.is_symlink():
+        raise Problem("AddOns/" + ADDON + " is a link to another folder; replace it by hand")
+    if here.exists():
+        if same_folder(here, copies[-1]):
+            return toc_version(here / toc)
+        args.saved = str(save_copy(here, toc_version(here / toc), "-replaced"))
+    stage = addons.parent / (ADDON + ".uw-new")
+    safe_remove(stage)
+    try:
+        copy_folder(copies[-1], stage)
+    except (Problem, OSError):
+        safe_remove(stage)
+        raise
+    swap_in(addons, stage)
+    return toc_version(here / toc)
+
+
+def names(mine: list[str]) -> str:
+    return ", ".join(mine[:3]) + ("" if len(mine) <= 3 else " and " + str(len(mine) - 3) + " more")
+
+
+def keep_mine(mine: list[str]) -> bool:
+    """Whether the member's own files stay. Keeping them is the answer to everything but a clear no."""
+    if args.use_guild:
+        return False
+    if args.quiet:
+        return True
+    files = str(len(mine)) + (" file" if len(mine) == 1 else " files")
+    say("You changed " + files + " in UW_Guild: " + names(mine) + ".")
+    say("Yours stay unless you pick the guild's. Updates wait while you keep them.")
+    try:
+        return input("Use the guild's instead? We copy yours first. [y/N] ").strip().lower() not in ("y", "yes")
+    except EOFError:
+        return True
+
+
 # --- Download and check -------------------------------------------------------------------------------------------
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -406,7 +614,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         raise Problem("the site answered with a redirect")
 
 
-def fetch(name: str) -> bytes:
+def fetch(name: str, most: int = MAX_ZIP) -> bytes:
     # From the site (https only), or from a folder (tests). No cache: a fresh deploy shows up at once.
     src = args.source
     if src.startswith("https://"):
@@ -414,7 +622,7 @@ def fetch(name: str) -> bytes:
         req = urllib.request.Request(url, headers={"Cache-Control": "no-cache", "User-Agent": "UW-Guild-Setup-Linux"})
         try:
             with urllib.request.build_opener(NoRedirect).open(req, timeout=60) as r:
-                return r.read(MAX_ZIP + 1)
+                return r.read(most + 1)
         except http.client.HTTPException as err:   # a cut-off download (IncompleteRead) isn't an OSError
             raise Problem("the download was cut off (" + type(err).__name__ + ")") from None
     if re.match(r"^[a-z]+://", src):
@@ -491,11 +699,26 @@ def unpack(z: zipfile.ZipFile, dest: Path) -> None:
         os.makedirs(os.path.dirname(target), exist_ok=True)
         with z.open(info) as src, open(target, "wb") as out:
             shutil.copyfileobj(src, out)
+    to_disk(dest)
+
+
+def known_files(info: dict) -> dict[str, set[str]]:
+    """The list of every file we ever shipped, pinned by the signed version.json; {} when this site has none. One that
+    doesn't arrive whole stops the update: without it, a member's edits can't be told from ours."""
+    sha = str(info.get("known_sha256", "")).lower()
+    if not re.fullmatch(r"[0-9a-f]{64}", sha):
+        return {}
+    raw = fetch(KNOWN, MAX_KNOWN)
+    if hashlib.sha256(raw).hexdigest() != sha:
+        raise Problem("the guild's file list doesn't match version.json")
+    return read_known(raw.decode("utf-8", errors="replace"))
 
 
 def update(addons: Path) -> str:
-    """'updated', 'current' or 'newer'. Raises Problem with a reason when it can't."""
+    """'updated', 'current', 'newer' or 'kept' (the member's own changes stay). Raises Problem with a reason when it
+    can't."""
     STATE.mkdir(parents=True, exist_ok=True)
+    finish_cut_swap(addons)
     raw = fetch("version.json")
     if args.pubkey:
         try:
@@ -526,10 +749,21 @@ def update(addons: Path) -> str:
 
     here = addons / ADDON
     have = toc_version(here / (ADDON + ".toc"))
-    if have == want:
+    if have == want and not args.use_guild:
         return "current"
     if version_key(have) > version_key(want):
         return "newer"
+
+    if here.is_symlink():
+        raise Problem("AddOns/" + ADDON + " is a link to another folder; replace it by hand")
+    copy_first, known, there = False, {}, here.exists()
+    if here.exists():
+        known = known_files(info)
+        mine = own_files(here, known) if known else []
+        if mine and keep_mine(mine):
+            log("kept " + (have or "?") + ", waiting with " + want + ": " + names(mine))
+            return "kept"
+        copy_first = bool(mine) or not known     # no list to compare with: copy everything, so nothing can be lost
 
     data = fetch(ADDON + ".zip")
     if len(data) != size:
@@ -540,30 +774,29 @@ def update(addons: Path) -> str:
     interface = addons.parent
     stage = interface / (ADDON + ".uw-new")        # outside AddOns, same disk: the swap is two renames
     backup = interface / (ADDON + ".uw-old")
-    if here.is_symlink():
-        raise Problem("AddOns/" + ADDON + " is a link to another folder; replace it by hand")
     for d in (stage, backup):
         safe_remove(d)
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         check_entries(z, want)
         stage.mkdir(parents=True)
         unpack(z, stage)
-    addons.mkdir(parents=True, exist_ok=True)
-    moved = False
-    try:
-        if here.exists():
-            os.rename(here, backup)
-            moved = True
-        os.rename(stage, here)
-    except OSError as err:
-        if moved and not here.exists():
-            os.rename(backup, here)
-        safe_remove(stage)
-        raise Problem("couldn't swap the addon folder: " + str(err)) from None
-    try:
-        safe_remove(backup)
-    except OSError:
-        pass
+    # Once more, right before the swap: something may have been saved in it while the zip came down.
+    if here.exists() and not copy_first:
+        late = own_files(here, known) if there else [ADDON]
+        if late:
+            safe_remove(stage)
+            log("kept " + (have or "?") + ", changed during the update to " + want + ": " + names(late))
+            return "kept"
+    if copy_first and files_in(here):
+        try:
+            args.saved = str(save_copy(here, have, "" if known else "-whole"))
+        except Problem:
+            safe_remove(stage)
+            raise
+        log("copied the folder to " + args.saved)
+    swap_in(addons, stage)
+    if known:
+        drop_whole_copies(known)
     return "updated"
 
 
@@ -639,6 +872,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--remove", action="store_true")
     ap.add_argument("--no-schedule", action="store_true")
+    ap.add_argument("--use-guild", action="store_true", help="the guild's UW_Guild, not your changed one (yours is copied)")
+    ap.add_argument("--put-back", action="store_true", help="your last copied UW_Guild folder back")
     ap.add_argument("--from-menu", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("--test-run", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("--addons", default="")
@@ -647,7 +882,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--test-pubkey", default="", help=argparse.SUPPRESS)
     ap.add_argument("--proc-root", default="/proc", help=argparse.SUPPRESS)
     args = ap.parse_args(argv)
-    args.pubkey = PUBKEY
+    args.pubkey, args.saved = PUBKEY, ""
     if args.test_run:
         if not (args.addons and args.state_dir):
             print("--test-run needs --addons and --state-dir.")
@@ -696,21 +931,43 @@ def main(argv: list[str] | None = None) -> None:
     say("WoW Forever: " + str(addons.parent.parent))
 
     fresh = not (addons / ADDON).exists()
+    # Someone who deleted the addon's folder meant it: the hourly check leaves it deleted. Running this setup, or Update
+    # now, installs it again. A UW_Guild.uw-old folder means our own update stopped half way, so that one is finished.
+    if args.quiet and fresh and read_config().get("auto") and not (addons.parent / (ADDON + ".uw-old")).exists():
+        log("removed by hand: left alone")
+        sys.exit(0)
     if game_running() and not fresh:
         if args.quiet:
             log("WoW is running: checked later")
             sys.exit(0)
         fail("WoW Forever is open. Close it first (an update while it runs would load half of it), then run this again.")
 
+    if args.put_back:
+        try:
+            finish_cut_swap(addons)
+            now = put_back(addons)
+        except (Problem, OSError) as err:
+            fail("Couldn't put your UW_Guild back: " + str(err) + ".")
+        log("put back " + (now or "?"))
+        say("Your own UW_Guild is back. Updates wait while you keep it.")
+        if args.saved:
+            say("What was there is kept in " + args.saved + ".")
+        done(0)
+
     try:
         result = update(addons)
     except (Problem, OSError, zipfile.BadZipFile) as err:
         fail("Couldn't update UW_Guild: " + str(err) + ". Nothing changed; it tries again within the hour.")
     now = toc_version(addons / ADDON / (ADDON + ".toc"))
-    log(f"{result} {now} ({addons})")
+    if result != "kept":
+        log(f"{result} {now} ({addons})")
     say({"updated": "UW_Guild " + now + " is installed.",
          "current": "UW_Guild " + now + " is already the newest.",
+         "kept": "Your own UW_Guild stays. To take the guild's later, run this again with --use-guild.",
          "newer": "This PC has a newer UW_Guild (" + now + ") than the site. Nothing changed."}[result])
+    if args.saved:
+        say("A copy of your old folder is in " + args.saved + ".")
+        say("To put it back, run this again with --put-back.")
     if result == "updated" and fresh and game_running():
         say("WoW Forever is open: restart WoW to load UW_Guild.")
 
@@ -741,7 +998,7 @@ def main(argv: list[str] | None = None) -> None:
             log("schedule failed: " + str(err))
             say("The addon is installed, but automatic updates couldn't be set up (" + str(err) + ").")
             say("Run this setup again later to update.")
-    if auto and result != "newer":
+    if auto and result not in ("newer", "kept"):
         try:
             mark_toc(addons, True)
         except OSError as err:

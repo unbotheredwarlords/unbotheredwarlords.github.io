@@ -2,12 +2,13 @@
   "version": "2026.12.24.0251-21748f7",
   "released": "2026-12-24T02:51Z",
   "addon_commit": "21748f7",
-  "site_commit": "21748f7",
+  "site_commit": "7cf7bd5",
   "zip": "UW_Guild.zip",
   "zip_bytes": 1132937,
   "zip_sha256": "a7c811dd1cff20889ee0448854176abe79f4b524c3751c5f3018d24b9648f2e4",
   "files": "92f527f41ecc9992",
   "interface": [
     16001
-  ]
+  ],
+  "known_sha256": "adccdc9dab4b97ce7e7e96373df09c495cc611320b95c588e024522b34abcaac"
 }

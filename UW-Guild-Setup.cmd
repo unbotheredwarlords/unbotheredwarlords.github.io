@@ -14,6 +14,8 @@ exit /b %errorlevel%
 #   - downloads version.json and UW_Guild.zip from https://unbotheredwarlords.github.io, checks the zip's size and
 #     SHA-256 against version.json and that every file in it is a WoW addon file inside UW_Guild\, then swaps the
 #     new UW_Guild folder in (the old one comes back if anything fails);
+#   - before replacing UW_Guild, looks for files in it that you changed or added. Yours stay unless you say otherwise, and
+#     then a checked copy of your folder is kept first (Start menu: "Put my own UW Guild back");
 #   - registers a task for this Windows user (no admin) that checks once an hour, and installs an update only while
 #     WoW Forever is closed, so the game never loads half an update.
 #   - names the guild kit's main addons missing from AddOns, with our addon page's address. It never opens a web page.
@@ -22,7 +24,8 @@ exit /b %errorlevel%
 # %LOCALAPPDATA%\UW-Guild (copy of this script, settings, log). Remove it with the Start menu's
 # "UW Guild addon\Stop automatic updates" (the addon stays).
 #
-# Options: -Quiet (the hourly task: no output, no questions), -Remove, -AddOns <folder> (skip the search),
+# Options: -Quiet (the hourly task: no output, no questions), -Remove, -UseGuild (the guild's UW_Guild instead of your
+# changed one; yours is copied first), -PutBack (your last copied folder back), -AddOns <folder> (skip the search),
 # -Source <https URL or folder> (tests: where version.json and the zip come from), -StateDir <folder> (tests: instead of
 # %LOCALAPPDATA%\UW-Guild), -NoSchedule (install once, register nothing), -TestRun (scripts/Test-Updater.ps1 only:
 # needs -AddOns and -StateDir, registers nothing, and runs on the officer PC too, in its temp folders).
@@ -34,6 +37,8 @@ param(
   [switch]$Remove,
   [switch]$NoSchedule,
   [switch]$TestRun,
+  [switch]$UseGuild,
+  [switch]$PutBack,
   [string]$AddOns = "",
   [string]$Source = "https://unbotheredwarlords.github.io",
   [string]$StateDir = "",
@@ -50,6 +55,12 @@ $TASK = "UW_Guild updater"
 $SHIP = @(".toc", ".lua", ".xml", ".tga", ".blp", ".ttf", ".ogg", ".mp3", ".md", ".txt")
 $MAX_ZIP = 20MB
 $MAX_UNPACKED = 60MB
+# Fingerprints of every UW_Guild file ever shipped (bot/uwbot/knownfiles.py), so your own edits can be told from ours.
+$KNOWN_FILE = "UW_Guild-files.txt"
+$MAX_KNOWN = 5MB
+$TEXT_TYPES = @(".toc", ".lua", ".xml", ".md", ".txt")
+$JUNK = @("thumbs.db", "desktop.ini", ".ds_store")
+$SEP = [string][IO.Path]::DirectorySeparatorChar
 # The site's signing key (public half; the private half lives only on the officer PC, where the site is published).
 # version.json.sig = base64 RSA PKCS#1 v1.5 SHA-256 signature over version.json's exact bytes, and version.json pins
 # the zip's SHA-256, so a push to the site repo without that key can't reach any install (red team, 8 Nov 2026).
@@ -77,7 +88,9 @@ if (-not $StateDir) { $StateDir = Join-Path $env:LOCALAPPDATA "UW-Guild" }
 $LOG = Join-Path $StateDir "update.log"
 $CONFIG = Join-Path $StateDir "config.json"
 $SCRIPT_COPY = Join-Path $StateDir "uw-update.ps1"
-$MENU = Join-Path ([Environment]::GetFolderPath("Programs")) "UW Guild addon"
+$SAVED_DIR = Join-Path $StateDir "saved"
+$MENU = [IO.Path]::Combine([Environment]::GetFolderPath("Programs"), "UW Guild addon")
+$script:SavedCopy = ""
 
 function Say([string]$text) { if (-not $Quiet) { Write-Host $text } }
 
@@ -93,7 +106,7 @@ function Log([string]$text) {
 
 function Done([int]$code) {
   # Success closes by itself (one click in all: the download); a problem waits, so it can be read.
-  if (-not $Quiet) {
+  if (-not $Quiet -and -not $TestRun) {
     Write-Host ""
     if ($code -eq 0) { Write-Host "This window closes in 20 seconds."; Start-Sleep -Seconds 20 }
     else { Read-Host "Press Enter to close" | Out-Null }
@@ -237,7 +250,7 @@ function GameRunning([string]$addonsDir) {
     foreach ($p in Get-Process -ErrorAction SilentlyContinue) {
       $path = $null
       try { $path = $p.Path } catch { }
-      if ($path -and $path.StartsWith($forever + "\", [StringComparison]::OrdinalIgnoreCase)) { return $true }
+      if ($path -and $path.StartsWith($forever + $SEP, [StringComparison]::OrdinalIgnoreCase)) { return $true }
     }
   } catch { }
   return $false
@@ -284,6 +297,221 @@ function MarkToc([string]$addonsDir, [bool]$on) {
   [IO.File]::WriteAllText($toc, ($out -join "`r`n") + "`r`n", (New-Object Text.UTF8Encoding($false)))
 }
 
+# --- Your own changes -------------------------------------------------------------------------------------------
+# Standing rule: a member's own change wins (Louis, 24 Dec 2026: the setup "needs to detect ... manual adjustments").
+
+function HexSha([byte[]]$data) {
+  $h = [Security.Cryptography.SHA256]::Create()
+  try { return ([BitConverter]::ToString($h.ComputeHash($data)) -replace '-', '').ToLowerInvariant() } finally { $h.Dispose() }
+}
+
+function Fingerprint([string]$rel, [byte[]]$data) {
+  # The same rule as bot/uwbot/knownfiles.py: line endings, blank ends and the TOC lines we stamp are not edits. The bytes
+  # go through Latin-1, which keeps every one of them.
+  if ($TEXT_TYPES -contains [IO.Path]::GetExtension($rel).ToLowerInvariant()) {
+    $latin = [Text.Encoding]::GetEncoding(28591)
+    $s = $latin.GetString($data)
+    if ($s.StartsWith([string][char]0xEF + [char]0xBB + [char]0xBF, [StringComparison]::Ordinal)) { $s = $s.Substring(3) }
+    $s = [regex]::Replace($s, '[ \t\r]+(?=\n|\z)', '')
+    if ($rel -ieq "$ADDON.toc") {
+      $s = @($s.Split([char]10) | Where-Object { $_ -cnotmatch '^[ \t]*##[ \t]*(?:Version|X-UW-[A-Za-z]+)[ \t]*:' }) -join "`n"
+    }
+    $data = $latin.GetBytes($s.TrimEnd([char]10))
+  }
+  return (HexSha $data).Substring(0, 16)
+}
+
+function FilesIn([string]$folder, [string]$under = "") {
+  # Every file and link under folder, as paths with /. A link is listed, never followed.
+  foreach ($p in [IO.Directory]::GetFileSystemEntries($folder)) {
+    $rel = $under + [IO.Path]::GetFileName($p)
+    if ((IsLink $p) -or -not [IO.Directory]::Exists($p)) { $rel } else { FilesIn $p ($rel + "/") }
+  }
+}
+
+function ReadKnown([string]$text) {
+  $known = @{}
+  foreach ($line in $text.Split([char]10)) {
+    $part = $line.TrimEnd("`r").Split("`t")
+    if ($part.Count -lt 2) { continue }
+    $path = $part[0].ToLowerInvariant()
+    if (-not $known.ContainsKey($path)) { $known[$path] = @{} }
+    foreach ($print in $part[1].Split(' ')) { if ($print) { $known[$path][$print] = $true } }
+  }
+  return $known
+}
+
+function OwnFiles([string]$here, $known) {
+  # The files in an installed UW_Guild that no version of ours ever held: edited by the member, or added.
+  foreach ($rel in @(FilesIn $here | Sort-Object)) {
+    if ($JUNK -contains $rel.Substring($rel.LastIndexOf('/') + 1).ToLowerInvariant()) { continue }
+    $path = $rel
+    while ($path -like "$ADDON/*") { $path = $path.Substring($ADDON.Length + 1) }     # unzipped one folder too deep
+    $full = Join-Path $here $rel
+    $prints = $known[$path.ToLowerInvariant()]
+    if ((IsLink $full) -or -not $prints -or -not $prints.ContainsKey((Fingerprint $path ([IO.File]::ReadAllBytes($full))))) { $rel }
+  }
+}
+
+function SameFolder([string]$a, [string]$b) {
+  $files = @(FilesIn $a | Sort-Object)
+  if (($files -join "|") -cne (@(FilesIn $b | Sort-Object) -join "|")) { return $false }
+  foreach ($rel in $files) {
+    $one = Join-Path $a $rel
+    $two = Join-Path $b $rel
+    if ((IsLink $one) -or (IsLink $two)) { return $false }
+    if ((HexSha ([IO.File]::ReadAllBytes($one))) -ne (HexSha ([IO.File]::ReadAllBytes($two)))) { return $false }
+  }
+  return $true
+}
+
+function ToDisk([string]$file, [byte[]]$data) {
+  # Written through to the disk itself, not only to memory: a power cut right after can't leave an empty file.
+  $out = New-Object IO.FileStream($file, [IO.FileMode]::CreateNew)
+  try { $out.Write($data, 0, $data.Length); $out.Flush($true) } finally { $out.Dispose() }
+}
+
+function CopyFolder([string]$from, [string]$to) {
+  # A plain copy, then checked file by file. A link inside is refused: what it points to isn't ours to copy or drop.
+  New-Item -ItemType Directory -Path $to -Force | Out-Null
+  foreach ($rel in @(FilesIn $from)) {
+    $src = Join-Path $from $rel
+    if (IsLink $src) { throw "$rel in it is a link to somewhere else; replace it by hand" }
+    $dst = Join-Path $to $rel
+    New-Item -ItemType Directory -Path (Split-Path -Parent $dst) -Force | Out-Null
+    ToDisk $dst ([IO.File]::ReadAllBytes($src))
+    [IO.File]::SetLastWriteTimeUtc($dst, [IO.File]::GetLastWriteTimeUtc($src))
+  }
+  if (-not (SameFolder $from $to)) { throw "the copy didn't match" }
+}
+
+function SaveCopy([string]$here, [string]$version, [string]$end = "") {
+  # A checked copy of the whole folder in the state folder, before another takes its place. It gets its name only once
+  # it's whole: one that stopped half way (.part) is never put back, and goes here.
+  if (Test-Path -LiteralPath $SAVED_DIR -PathType Container) {
+    foreach ($half in [IO.Directory]::GetDirectories($SAVED_DIR, "*.part")) { SafeRemove $half }
+  }
+  $v = $version -replace '[^0-9A-Za-z.-]', ''
+  if (-not $v) { $v = "unknown" }
+  if ($v.Length -gt 24) { $v = $v.Substring(0, 24) }
+  $name = [DateTime]::UtcNow.ToString("yyyyMMdd-HHmmss") + "-" + $v
+  $folder = Join-Path $SAVED_DIR ($name + $end)
+  for ($n = 2; Test-Path -LiteralPath $folder; $n++) { $folder = Join-Path $SAVED_DIR "$name-$n$end" }
+  $dest = Join-Path $folder $ADDON
+  $part = "$folder.part"
+  try {
+    CopyFolder $here (Join-Path $part $ADDON)
+    [IO.Directory]::Move($part, $folder)
+  } catch {
+    SafeRemove $part
+    throw "couldn't copy your UW_Guild folder first: $($_.Exception.Message)"
+  }
+  return $dest
+}
+
+function SavedCopies {
+  # Oldest first. A "-replaced" one is what Put back took out, so it is never what Put back brings back.
+  if (-not (Test-Path -LiteralPath $SAVED_DIR -PathType Container)) { return }
+  foreach ($d in @([IO.Directory]::GetDirectories($SAVED_DIR) | Sort-Object)) {
+    $f = Join-Path $d $ADDON
+    if (-not $d.EndsWith("-replaced") -and -not $d.EndsWith(".part") -and (Test-Path -LiteralPath $f -PathType Container)) { $f }
+  }
+}
+
+function DropWholeCopies($known) {
+  # Copies made only because the site had no list to compare with. Now that there is one, those that hold nothing of
+  # the member's go; a copy with even one file of theirs stays.
+  foreach ($copy in @(SavedCopies)) {
+    $folder = Split-Path -Parent $copy
+    if ($folder.EndsWith("-whole") -and @(OwnFiles $copy $known).Count -eq 0) { try { SafeRemove $folder } catch { } }
+  }
+}
+
+function SwapIn([string]$addonsDir, [string]$stage) {
+  # The staged folder becomes AddOns\UW_Guild; the old one comes back if that fails.
+  $here = Join-Path $addonsDir $ADDON
+  $backup = Join-Path (Split-Path -Parent $addonsDir) "$ADDON.uw-old"
+  if (-not (Test-Path -LiteralPath $addonsDir)) { New-Item -ItemType Directory -Path $addonsDir -Force | Out-Null }
+  $moved = $false
+  try {
+    if (Test-Path -LiteralPath $here) {
+      SafeRemove $backup
+      Move-Item -LiteralPath $here -Destination $backup
+      $moved = $true
+    }
+    Move-Item -LiteralPath $stage -Destination $here
+  } catch {
+    if ($moved -and -not (Test-Path -LiteralPath $here)) { Move-Item -LiteralPath $backup -Destination $here }
+    SafeRemove $stage
+    throw "couldn't swap the addon folder (is a file in it open?): $($_.Exception.Message)"
+  }
+  try { SafeRemove $backup } catch { }
+}
+
+function FinishCutSwap([string]$addonsDir) {
+  # The PC went off between the swap's two renames: the only copy is the old one, so it goes back first. One left
+  # beside a finished update goes, or a UW_Guild deleted later would come back from it.
+  $here = Join-Path $addonsDir $ADDON
+  $backup = Join-Path (Split-Path -Parent $addonsDir) "$ADDON.uw-old"
+  if (-not (Test-Path -LiteralPath $backup -PathType Container) -or (IsLink $backup)) { return }
+  if ((Test-Path -LiteralPath $here) -or (IsLink $here)) {
+    try { SafeRemove $backup } catch { }
+    return
+  }
+  if (-not (Test-Path -LiteralPath $addonsDir)) { New-Item -ItemType Directory -Path $addonsDir -Force | Out-Null }
+  Move-Item -LiteralPath $backup -Destination $here
+}
+
+function PutMineBack([string]$addonsDir) {
+  # The member's last copied folder back into AddOns. The copy stays, and so does a copy of the folder it replaces.
+  $copies = @(SavedCopies)
+  if ($copies.Count -eq 0) { throw "there's no copy of your own UW_Guild to put back" }
+  $here = Join-Path $addonsDir $ADDON
+  if (IsLink $here) { throw "AddOns\$ADDON is a link to another folder; replace it by hand" }
+  if (Test-Path -LiteralPath $here) {
+    if (SameFolder $here $copies[-1]) { return }
+    $script:SavedCopy = SaveCopy $here (TocVersion (Join-Path $here "$ADDON.toc")) "-replaced"
+  }
+  $stage = Join-Path (Split-Path -Parent $addonsDir) "$ADDON.uw-new"
+  SafeRemove $stage
+  try { CopyFolder $copies[-1] $stage } catch { SafeRemove $stage; throw }
+  SwapIn $addonsDir $stage
+}
+
+function SomeNames($mine) {
+  $n = @($mine)
+  $s = @($n | Select-Object -First 3) -join ", "
+  if ($n.Count -gt 3) { $s += " and " + ($n.Count - 3) + " more" }
+  return $s
+}
+
+function KeepMine($mine) {
+  # Whether the member's own files stay. Keeping them is the answer to everything but a clear no, and the hourly check
+  # never asks.
+  if ($UseGuild) { return $false }
+  if ($Quiet) { return $true }
+  $n = @($mine).Count
+  $files = "files"
+  if ($n -eq 1) { $files = "file" }
+  Say "You changed $n $files in UW_Guild: $(SomeNames $mine)."
+  Say "Yours stay unless you pick the guild's. Updates wait while you keep them."
+  $answer = ""
+  try { $answer = "$(Read-Host "Press Enter to keep yours, or type G for the guild's (we copy yours first)")" } catch { }
+  return ($answer.Trim() -notin @("g", "guild"))
+}
+
+function KnownFiles($info, [string]$file) {
+  # The list of every file we ever shipped, pinned by the signed version.json; $null when this site has none. One that
+  # doesn't arrive whole stops the update: without it, your edits can't be told from ours.
+  $sha = ([string]$info.known_sha256).ToLowerInvariant()
+  if ($sha -notmatch '^[0-9a-f]{64}$') { return $null }
+  Fetch "$KNOWN_FILE" $file
+  if ((Get-Item -LiteralPath $file).Length -gt $MAX_KNOWN) { throw "the guild's file list has an unexpected size" }
+  $raw = [IO.File]::ReadAllBytes($file)
+  if ((HexSha $raw) -ne $sha) { throw "the guild's file list doesn't match version.json" }
+  return (ReadKnown ([Text.Encoding]::UTF8.GetString($raw)))
+}
+
 # --- Download and check ---------------------------------------------------------------------------------------
 
 function Fetch([string]$name, [string]$dest) {
@@ -324,9 +552,9 @@ function CheckEntries($zip, [string]$want) {
 }
 
 function Unpack($zip, [string]$dest) {
-  $root = [IO.Path]::GetFullPath($dest).TrimEnd('\') + "\"
+  $root = [IO.Path]::GetFullPath($dest).TrimEnd('\', '/') + $SEP
   foreach ($e in $zip.Entries) {
-    $rel = ($e.FullName -replace '/', '\').Substring($ADDON.Length + 1)
+    $rel = ($e.FullName -replace '[\\/]', $SEP).Substring($ADDON.Length + 1)
     if (-not $rel) { continue }
     $target = [IO.Path]::GetFullPath((Join-Path $dest $rel))
     if (-not $target.StartsWith($root, [StringComparison]::OrdinalIgnoreCase)) { throw "unsafe entry $($e.FullName)" }
@@ -335,17 +563,19 @@ function Unpack($zip, [string]$dest) {
     $in = $e.Open()
     try {
       $out = [IO.File]::Create($target)
-      try { $in.CopyTo($out) } finally { $out.Dispose() }
+      try { $in.CopyTo($out); $out.Flush($true) } finally { $out.Dispose() }
     } finally { $in.Dispose() }
   }
 }
 
 function Update([string]$addonsDir) {
-  # Returns "updated", "current" or "newer". Throws with a reason when it can't.
+  # Returns "updated", "current", "newer" or "kept" (the member's own changes stay). Throws with a reason when it can't.
   if (-not (Test-Path -LiteralPath $StateDir)) { New-Item -ItemType Directory -Path $StateDir -Force | Out-Null }
+  FinishCutSwap $addonsDir
   $vfile = Join-Path $StateDir "version.json"
   $sfile = Join-Path $StateDir "version.json.sig"
   $zipFile = Join-Path $StateDir "$ADDON.zip"
+  $knownFile = Join-Path $StateDir $KNOWN_FILE
   try {
     Fetch "version.json" $vfile
     $raw = [IO.File]::ReadAllBytes($vfile)
@@ -372,8 +602,23 @@ function Update([string]$addonsDir) {
     $have = TocVersion (Join-Path $here "$ADDON.toc")
     $haveKey = VersionKey $have
     $wantKey = VersionKey $want
-    if ($have -eq $want) { return "current" }
+    if ($have -eq $want -and -not $UseGuild) { return "current" }
     if ($haveKey -gt $wantKey) { return "newer" }
+
+    if (IsLink $here) { throw "AddOns\$ADDON is a link to another folder; replace it by hand" }
+    $copyFirst = $false
+    $known = $null
+    $there = Test-Path -LiteralPath $here
+    if ($there) {
+      $known = KnownFiles $info $knownFile
+      $mine = @()
+      if ($known) { $mine = @(OwnFiles $here $known) }
+      if ($mine.Count -gt 0 -and (KeepMine $mine)) {
+        Log "kept $have, waiting with ${want}: $(SomeNames $mine)"
+        return "kept"
+      }
+      $copyFirst = $mine.Count -gt 0 -or -not $known     # no list to compare with: copy it all, so nothing can be lost
+    }
 
     Fetch "$ADDON.zip" $zipFile
     $len = (Get-Item -LiteralPath $zipFile).Length
@@ -385,7 +630,6 @@ function Update([string]$addonsDir) {
     $interface = Split-Path -Parent $addonsDir
     $stage = Join-Path $interface "$ADDON.uw-new"     # outside AddOns, same drive: the swap is two renames
     $backup = Join-Path $interface "$ADDON.uw-old"
-    if (IsLink $here) { throw "AddOns\$ADDON is a link to another folder; replace it by hand" }
     foreach ($d in @($stage, $backup)) { SafeRemove $d }
     $zip = [IO.Compression.ZipFile]::OpenRead($zipFile)
     try {
@@ -393,20 +637,27 @@ function Update([string]$addonsDir) {
       New-Item -ItemType Directory -Path $stage -Force | Out-Null
       Unpack $zip $stage
     } finally { $zip.Dispose() }
-    if (-not (Test-Path -LiteralPath $addonsDir)) { New-Item -ItemType Directory -Path $addonsDir -Force | Out-Null }
-    $moved = $false
-    try {
-      if (Test-Path -LiteralPath $here) { Move-Item -LiteralPath $here -Destination $backup; $moved = $true }
-      Move-Item -LiteralPath $stage -Destination $here
-    } catch {
-      if ($moved -and -not (Test-Path -LiteralPath $here)) { Move-Item -LiteralPath $backup -Destination $here }
-      SafeRemove $stage
-      throw "couldn't swap the addon folder (is a file in it open?): $($_.Exception.Message)"
+    # Once more, right before the swap: something may have been saved in it while the zip came down.
+    if (-not $copyFirst -and (Test-Path -LiteralPath $here)) {
+      $late = @($ADDON)
+      if ($there) { $late = @(OwnFiles $here $known) }
+      if ($late.Count -gt 0) {
+        SafeRemove $stage
+        Log "kept $have, changed during the update to ${want}: $(SomeNames $late)"
+        return "kept"
+      }
     }
-    try { SafeRemove $backup } catch { }
+    if ($copyFirst -and @(FilesIn $here).Count -gt 0) {
+      $end = ""
+      if (-not $known) { $end = "-whole" }
+      try { $script:SavedCopy = SaveCopy $here $have $end } catch { SafeRemove $stage; throw }
+      Log "copied the folder to $($script:SavedCopy)"
+    }
+    SwapIn $addonsDir $stage
+    if ($known) { DropWholeCopies $known }
     return "updated"
   } finally {
-    foreach ($tmpFile in @($vfile, $sfile, $zipFile)) {
+    foreach ($tmpFile in @($vfile, $sfile, $zipFile, $knownFile)) {
       if (Test-Path -LiteralPath $tmpFile) { Remove-Item -LiteralPath $tmpFile -Force -ErrorAction SilentlyContinue }
     }
   }
@@ -491,15 +742,31 @@ if (-not $TestRun -and (IsOfficerPc $dir)) {
 Say "WoW Forever: $(Split-Path -Parent (Split-Path -Parent $dir))"
 
 $fresh = -not (Test-Path -LiteralPath (Join-Path $dir $ADDON))
+# Someone who deleted the addon's folder meant it: the hourly check leaves it deleted. Running this setup, or Update now,
+# installs it again. A UW_Guild.uw-old folder means our own update stopped half way, so that one is finished.
+$saved = ReadConfig
+if ($Quiet -and $fresh -and $saved -and $saved.auto -and
+    -not (Test-Path -LiteralPath (Join-Path (Split-Path -Parent $dir) "$ADDON.uw-old"))) {
+  Log "removed by hand: left alone"
+  exit 0
+}
 if ($Quiet -and (GameRunning $dir) -and -not $fresh) { Log "WoW is running: checked later"; exit 0 }
 if (-not $Quiet -and (GameRunning $dir) -and -not $fresh) {
   Say "WoW Forever is open. Close it first (an update while it runs would load half of it), then run this again."
   Done 1
 }
 
+if ($PutBack) {
+  try { FinishCutSwap $dir; PutMineBack $dir } catch { Fail ("Couldn't put your UW_Guild back: " + $_.Exception.Message + ".") }
+  Log "put back $(TocVersion (Join-Path $dir "$ADDON\$ADDON.toc"))"
+  Say "Your own UW_Guild is back. Updates wait while you keep it."
+  if ($script:SavedCopy) { Say "What was there is kept in $($script:SavedCopy)." }
+  Done 0
+}
+
 try { $result = Update $dir } catch { Fail ("Couldn't update UW_Guild: " + $_.Exception.Message + ". Nothing changed; it tries again within the hour.") }
 $now = TocVersion (Join-Path $dir "$ADDON\$ADDON.toc")
-Log "$result $now ($dir)"
+if ($result -ne "kept") { Log "$result $now ($dir)" }
 switch ($result) {
   "updated" {
     Say "UW_Guild $now is installed."
@@ -508,6 +775,7 @@ switch ($result) {
     }
   }
   "current" { Say "UW_Guild $now is already the newest." }
+  "kept"    { Say "Your own UW_Guild stays. To take the guild's later, run this setup again." }
   "newer"   { Say "This PC has a newer UW_Guild ($now) than the site. Nothing changed." }
 }
 
@@ -540,7 +808,18 @@ if (-not $PUBKEY -and -not $NoSchedule -and -not $Quiet -and -not $fromCopy) {
     Say "The addon is installed, but automatic updates couldn't be set up. Run this setup again later to update."
   }
 }
-if ($auto -and $result -ne "newer") { try { MarkToc $dir $true } catch { Log "couldn't mark the TOC: $($_.Exception.Message)" } }
+if ($script:SavedCopy) {
+  Say "A copy of your old folder is in $($script:SavedCopy)."
+  $lnk = Join-Path $MENU "Put my own UW Guild back.lnk"
+  if (-not $TestRun -and (Test-Path -LiteralPath $SCRIPT_COPY) -and (Test-Path -LiteralPath $MENU)) {
+    try {
+      $ps = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe"
+      Shortcut $lnk $ps "-NoProfile -ExecutionPolicy Bypass -File `"$SCRIPT_COPY`" -PutBack" "Put your last copied UW_Guild folder back"
+      Say "To put it back: Start menu, UW Guild addon, Put my own UW Guild back."
+    } catch { Log "no shortcut: $($_.Exception.Message)" }
+  }
+}
+if ($auto -and $result -notin @("newer", "kept")) { try { MarkToc $dir $true } catch { Log "couldn't mark the TOC: $($_.Exception.Message)" } }
 
 if ($result -eq "updated" -and -not $Quiet) {
   Say ""
