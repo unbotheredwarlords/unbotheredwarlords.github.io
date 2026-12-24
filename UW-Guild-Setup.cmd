@@ -119,15 +119,17 @@ function OfferKitPages {
     try { if ([Console]::KeyAvailable) { $key = [Console]::ReadKey($true) } } catch { Start-Sleep -Seconds 20; return }
     if ($key -and $key.Key -eq [ConsoleKey]::O) {
       $opened = @{}
+      $any = $false
       foreach ($name in @($script:KitMissing | Select-Object -First 4)) {
         if ($opened.ContainsKey($name) -or -not $KIT_PAGES.Contains($name)) { continue }
         $opened[$name] = $true
         $page = $KIT_PAGES[$name][1]
         try {
           if ($page -match '^https://www\.curseforge\.com/wow/addons/[a-z0-9-]+$') { Start-Process -FilePath $page }
+          $any = $true
         } catch { Write-Host ("Couldn't open it: " + $page) }
       }
-      Write-Host "Opened. On each page, pick the Forever file."
+      if ($any) { Write-Host "Opened. On each page, pick the Forever file." }
       Start-Sleep -Seconds 5
       return
     }
@@ -582,7 +584,8 @@ if ($result -eq "updated" -and -not $Quiet) {
   Say "Not there? On the character screen, click AddOns, tick UW Guild (and Load out of date AddOns if it asks)."
 }
 if (-not $Quiet -and $result -ne "newer") {
-  $script:KitMissing = @(MissingKit $dir)
+  # No @() around it: MissingKit returns ,$out, so @() would make one item of every name (24 Dec 2026).
+  $script:KitMissing = MissingKit $dir
   if ($script:KitMissing.Count -gt 0) {
     Say ""
     Say "Also recommended for the guild's kit:"
