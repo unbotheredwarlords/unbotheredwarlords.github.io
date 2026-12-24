@@ -47,8 +47,8 @@
     <h1 id="addon-h" class="center">The guild's addon kit</h1>
     <p class="center">UW Guild and the free addons we play with. Install UW Guild, add the addons you want, then press <strong>Guild setup</strong> in game: it sets up the ones marked below, the guild's way.</p>
     <p class="center get"><a class="btn btn-primary btn-lg" href="UW-Guild-Setup.cmd" download>Install for Windows</a></p>
-    <p class="center small other-os">Another computer? <a href="#mac">Mac</a> <span aria-hidden="true">·</span> <a href="#linux">Linux</a> <span aria-hidden="true">·</span> <a href="#manual">Windows, by hand</a></p>
-    <p class="center release">Latest version <code class="ver">2026.12.23.0342-cb26468</code><br><span class="muted small">Released 23 Dec 2026 <span aria-hidden="true">·</span> free <span aria-hidden="true">·</span> updates itself</span></p>
+    <p class="center small other-os">Another computer? <a href="#mac">Mac</a> <span aria-hidden="true">·</span> <a href="#linux">Linux or Steam Deck</a> <span aria-hidden="true">·</span> <a href="#manual">Windows, by hand</a></p>
+    <p class="center release">Latest version <code class="ver">2026.12.23.0342-cb26468</code><br><span class="muted small">Released 23 Dec 2026 <span aria-hidden="true">·</span> free <span aria-hidden="true">·</span> updates itself <span aria-hidden="true">·</span> <a class="nowrap" href="#undo">easy to undo</a></span></p>
 
 
     <ol class="flow" aria-label="How the kit fits together">
@@ -4664,32 +4664,33 @@
     <h2 id="other-h">Another computer?</h2>
     <p class="center"><a class="btn btn-ghost" href="UW_Guild.zip" download>Download UW_Guild.zip</a> <span class="muted small zip-size">1.1 MB</span></p>
     <div class="os">
-      <p class="os-tabs"><a href="#mac">Mac</a><a href="#linux">Linux</a><a href="#manual">Windows, by hand</a></p>
+      <p class="os-tabs"><a href="#mac">Mac</a><a href="#linux">Linux or Steam Deck</a><a href="#manual">Windows, by hand</a></p>
       <section class="os-panel" id="mac" aria-labelledby="mac-h">
         <h3 id="mac-h" class="os-h">On a Mac</h3>
         <ol class="steps" aria-labelledby="mac-h">
           <li><h3>Find your AddOns folder</h3><p>Quit WoW. In the Battle.net app, pick World of Warcraft, click the cog next to Play, then <strong>Show in Finder</strong>. Open <span class="nowrap">_forever_ › Interface › AddOns</span>. A folder missing? Make it: Control-click, <strong>New Folder</strong>.</p></li>
-          <li><h3>Drop it in</h3><p>Double-click <strong>UW_Guild.zip</strong> in Downloads: a <strong>UW_Guild</strong> folder appears beside it. Drag that folder into AddOns. Asked about an old one? Click <strong>Replace</strong>.</p></li>
+          <li><h3>Drop it in</h3><p>Double-click <strong>UW_Guild.zip</strong> in Downloads: a <strong>UW_Guild</strong> folder appears beside it. Is an older <strong>UW_Guild</strong> in AddOns? Drag that one to your Desktop first, so anything you changed in it is safe. One on your Desktop already? Rename that one before you do. Then drag the new one into AddOns.</p></li>
           <li><h3>Tick it in game</h3><p>Start WoW. On the character screen, click <strong>AddOns</strong> and tick <strong>UW Guild</strong>. Says out of date? Tick <strong>Load out of date AddOns</strong>. A welcome window opens when you log in.</p></li>
         </ol>
-        <p class="muted small">For <a href="#kit-h">the other kit addons</a>, the CurseForge app runs on Mac (pick the Forever version). UW Guild isn't on CurseForge and updates on Mac by hand: download UW_Guild.zip again and replace the UW_Guild folder in AddOns. Your settings are kept.</p>
+        <p class="muted small">For <a href="#kit-h">the other kit addons</a>, the CurseForge app runs on Mac (pick the Forever version). UW Guild isn't on CurseForge and updates on Mac by hand: download UW_Guild.zip again and repeat step 2. Your settings are kept.</p>
       </section>
       <section class="os-panel" id="linux" aria-labelledby="linux-h">
-        <h3 id="linux-h" class="os-h">On Linux</h3>
-        <p>For WoW Forever in Lutris, Steam (Proton), Bottles or Wine, on Mint, Ubuntu and the like.</p>
+        <h3 id="linux-h" class="os-h">On Linux or a Steam Deck</h3>
+        <p>For WoW Forever in Lutris, Steam (Proton), Bottles or Wine, on Mint, Ubuntu, SteamOS and the like. On a Steam Deck, start in Desktop Mode: Steam button, <strong>Power</strong>, <strong>Switch to Desktop</strong>.</p>
         <ol class="steps" aria-labelledby="linux-h">
           <li><h3>Download</h3><p>Save <a href="UW-Guild-Setup-Linux.py" download>UW-Guild-Setup-Linux.py</a> in your Downloads folder.</p></li>
-          <li><h3>Run it</h3><p>Close WoW. Open a terminal (Ctrl+Alt+T on Mint), type <code class="cmd"><span class="tok">python3</span> <span class="tok">-I</span> <span class="tok">~/Downloads/</span><wbr><span class="tok">UW-Guild-Setup-Linux.py</span></code> and press Enter.</p></li>
-          <li><h3>That's it</h3><p>It finds WoW Forever in your Wine prefix, installs the addon and turns on updates. No sudo. Start WoW: a welcome window opens.</p></li>
+          <li><h3>Run it</h3><p>Close WoW. Open a terminal: Ctrl+Alt+T on Mint, <strong>Konsole</strong> in a Steam Deck's app menu. Copy this line in, then press Enter. <code class="cmd"><span class="tok">python3</span> <span class="tok">-I</span> <span class="tok">~/Downloads/</span><wbr><span class="tok">UW-Guild-Setup-Linux.py</span></code></p></li>
+          <li><h3>That's it</h3><p>It finds WoW Forever, installs the addon and turns on updates. No sudo. Start WoW: a welcome window opens.</p></li>
         </ol>
         <p class="muted small">It's plain Python: open it in a text editor to read every line. Can't find WoW? It asks you to drag your World of Warcraft folder into the terminal.</p>
+        <p class="muted small">For <a href="#kit-h">the other kit addons</a>, the CurseForge app runs on Linux and Steam Deck too. If it can't find the game, add it by hand there and pick the <span class="nowrap">_forever_</span> folder that setup named.</p>
         <p class="muted small">Rather by hand? Use the zip and the <a href="#manual">Windows steps</a>; for Lutris, WoW usually lives in <code class="cmd">~/Games/battlenet/drive_c/Program Files (x86)/World of Warcraft</code></p>
       </section>
       <section class="os-panel" id="manual" aria-labelledby="manual-h">
         <h3 id="manual-h" class="os-h">On Windows, by hand</h3>
         <ol class="steps" aria-labelledby="manual-h">
           <li><h3>Find your AddOns folder</h3><p>Close WoW. In the Battle.net app, pick World of Warcraft, click the cog next to Play, then <strong>Show in Explorer</strong>. Open <span class="nowrap">_forever_ › Interface › AddOns</span>. A folder missing? Make it: right-click, New, Folder.</p></li>
-          <li><h3>Drop it in</h3><p>Open the zip and drag the <strong>UW_Guild</strong> folder into AddOns, replacing any old one. Used Extract All? Move the inner UW_Guild folder in, not the outer one.</p></li>
+          <li><h3>Drop it in</h3><p>Is an older <strong>UW_Guild</strong> in AddOns? Drag it to your desktop first, so anything you changed in it is safe. One on your desktop already? Rename that one before you do. Open the zip and drag its <strong>UW_Guild</strong> folder into AddOns. Used Extract All? Move the inner UW_Guild folder in, not the outer one.</p></li>
           <li><h3>Tick it in game</h3><p>Start WoW. On the character screen, click <strong>AddOns</strong> and tick <strong>UW Guild</strong>. Says out of date? Tick <strong>Load out of date AddOns</strong>. A welcome window opens when you log in.</p></li>
         </ol>
       </section>
@@ -4699,19 +4700,27 @@
     <ul class="promise">
       <li><svg class="icon" data-icon="kit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg><span><strong>UW Guild</strong> updates itself while WoW is closed. Installed by hand? It tells you in game when there's a newer one.</span></li>
       <li><svg class="icon" data-icon="settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg><span><strong>The guild's setup</strong> changes now and then. Next up offers it once, in a quiet moment. Nothing changes until you press it.</span></li>
-      <li><svg class="icon" data-icon="hold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg><span><strong>Your own choices stay yours.</strong> Undo UW changes puts back everything UW set.</span></li>
+      <li><svg class="icon" data-icon="hold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg><span><strong>Your own choices stay yours.</strong> Undo UW changes puts back every setting UW changed.</span></li>
     </ul>
     <p>Want the newest now? Start menu, <strong>UW Guild addon</strong>, <strong>Update UW Guild addon now</strong>. On Linux it's in your app menu, under Games. Installed by hand? In game, open Set up my game &gt; <a href="guide.html#report">Something broken?</a> and click <strong>Version</strong>. Not the version above? Install again. Your settings and progress stay: WoW keeps them in its WTF folder, not in the addon.</p>
 
+
+    <h2 id="undo">Changed your mind?</h2>
+    <ol class="steps" aria-labelledby="undo">
+      <li><h3>Your settings back</h3><p>In game, open Set up my game and click <strong>Undo UW changes</strong>. It lists what goes back, then asks. Quit WoW after.</p></li>
+      <li><h3>UW Guild out</h3><p><strong>Windows:</strong> Start menu, <strong>UW Guild addon</strong>. If <strong>UW Guild setup</strong> is there, open it and click <strong>Undo UW changes</strong>: that's all. If not, click <strong>Stop automatic updates</strong>, then take the UW_Guild folder out of AddOns.</p><p><strong>Linux or Steam Deck:</strong> app menu, Games, <strong>Undo UW changes</strong>.</p><p><strong>Mac, or by hand:</strong> take the UW_Guild folder out of AddOns. The steps above show where that is.</p></li>
+      <li><h3>Your old one back</h3><p>Moved an older UW_Guild to your desktop? Drag it back into AddOns. The setup's own Undo does this for you.</p></li>
+    </ol>
+    <p class="muted small">Addons from CurseForge stay until you remove them there. Your characters, gold and progress are never touched.</p>
 
     <h2 id="help-h">Stuck?</h2>
     <div class="faq">
       <details id="not-listed"><summary>UW Guild isn't in the AddOns list</summary><p>Used the installer? Restart WoW. By hand? The folder is one level too deep. Open AddOns: you should see <span class="nowrap">UW_Guild › UW_Guild.toc</span>, not <span class="nowrap">UW_Guild › UW_Guild › UW_Guild.toc</span>. Move the inner folder up, then restart WoW (a /reload doesn't find new addons).</p></details>
       <details id="out-of-date"><summary>It says "out of date"</summary><p>That's normal for addons on WoW Forever. On the character screen, click <strong>AddOns</strong> and tick <strong>Load out of date AddOns</strong>.</p></details>
       <details id="errors"><summary>Red error text, or something looks wrong</summary><p>In game, open Set up my game &gt; <a href="guide.html#report">Something broken?</a> and click <strong>Self-test</strong>. It checks the addon and tells you what's off. Still stuck? Whisper any officer in game.</p></details>
-      <details id="remove"><summary>Stop automatic updates, or remove the addon</summary><p>Start menu, <strong>UW Guild addon</strong>, <strong>Stop automatic updates</strong>. The addon stays. Or in a command prompt: <code>schtasks /Delete /TN "UW_Guild updater" /F</code>. On Linux: app menu, <strong>Stop UW Guild addon automatic updates</strong>. To remove the addon too, delete the <strong>UW_Guild</strong> folder in AddOns.</p></details>
+      <details id="remove"><summary>Stop automatic updates, but keep the addon</summary><p>Start menu, <strong>UW Guild addon</strong>, <strong>Stop automatic updates</strong>. Or in a command prompt: <code>schtasks /Delete /TN "UW_Guild updater" /F</code>. On Linux: app menu, <strong>Stop UW Guild addon automatic updates</strong>.</p></details>
       <details id="start-fresh"><summary>Start fresh</summary><p>Close WoW, open the <span class="nowrap">_forever_ › WTF</span> folder and search it for <strong>UW_Guild.lua</strong>. Delete every one it finds. UW Guild then starts like a first install on this PC. Your guild rank and Discord link aren't in that file, so they stay. Officers: your copy may hold guild records, so ask in #officer-chat first.</p></details>
-      <details id="verify"><summary>Check the download is ours (optional)</summary><p>The zip's SHA-256 is <code class="hash">9fa542b7b6915606ef6b70f371a03aa8a04b01899551a6156c6c7c7e63e4d55c</code>. On Windows, in PowerShell: <code>Get-FileHash UW_Guild.zip</code>. On a Mac, in Terminal: <code>shasum -a 256 UW_Guild.zip</code>. On Linux: <code>sha256sum UW_Guild.zip</code>. The two should match. This page's build is 9ed12c8 (<a href="version.json">version.json</a>).</p></details>
+      <details id="verify"><summary>Check the download is ours (optional)</summary><p>The zip's SHA-256 is <code class="hash">9fa542b7b6915606ef6b70f371a03aa8a04b01899551a6156c6c7c7e63e4d55c</code>. On Windows, in PowerShell: <code>Get-FileHash UW_Guild.zip</code>. On a Mac, in Terminal: <code>shasum -a 256 UW_Guild.zip</code>. On Linux: <code>sha256sum UW_Guild.zip</code>. The two should match. This page's build is 0422d12 (<a href="version.json">version.json</a>).</p></details>
     </div>
   </section>
 </main>

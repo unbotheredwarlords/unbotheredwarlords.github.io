@@ -97,6 +97,7 @@ if ($TestRun) {
   if ($TestPublicKey) { $PUBKEY = $TestPublicKey }
 }
 if (-not $StateDir) { $StateDir = Join-Path $env:LOCALAPPDATA "UW-Guild" }
+$PRACTICE = "$StateDir-practice"                  # see Start-UWPractice
 $LOG = Join-Path $StateDir "update.log"
 $CONFIG = Join-Path $StateDir "config.json"
 $SCRIPT_COPY = Join-Path $StateDir "uw-update.ps1"
@@ -252,6 +253,7 @@ function ResolveAddOns {
 
 function IsOfficerPc([string]$addonsDir) {
   # The officer PC gets UW_Guild from the bot's Update-Bot.cmd, a build ahead of the site: never touch it there.
+  if ($addonsDir.StartsWith($PRACTICE + $SEP, [StringComparison]::OrdinalIgnoreCase)) { return $false }
   if (Test-Path -LiteralPath (Join-Path $addonsDir "$ADDON\.uw-local-tests.txt")) { return $true }
   $docs = [Environment]::GetFolderPath("MyDocuments")
   if ($docs -and (Test-Path -LiteralPath (Join-Path $docs "Unbothered-Warlords\bot\running.txt"))) { return $true }
@@ -298,17 +300,16 @@ function MarkToc([string]$addonsDir, [bool]$on) {
   # hasUpdater): its newer-version line then needs no link, and it never suggests this setup.
   $toc = Join-Path $addonsDir "$ADDON\$ADDON.toc"
   if (-not (Test-Path -LiteralPath $toc) -or (IsLink (Join-Path $addonsDir $ADDON))) { return }
-  $out = New-Object System.Collections.Generic.List[string]
-  $placed = -not $on
-  foreach ($line in [IO.File]::ReadAllLines($toc)) {
-    if ($line -match '^\s*##\s*X-UW-Updater\s*:') { continue }
-    $out.Add($line)
-    if (-not $placed -and $line -match '^\s*##\s*Version\s*:') {
-      $out.Add("## X-UW-Updater: " + [DateTime]::UtcNow.ToString("yyyy-MM-dd")); $placed = $true
-    }
+  # Only that line comes and goes: without it the file is byte for byte what it was.
+  $text = [IO.File]::ReadAllText($toc)
+  $new = [regex]::Replace($text, '(?m)^[ \t]*##[ \t]*X-UW-Updater[ \t]*:[^\n]*(\n|\z)', '')
+  if ($on) {
+    $nl = "`n"
+    if ($new.Contains("`r`n")) { $nl = "`r`n" }
+    $after = [regex]::Match($new, '(?m)^[ \t]*##[ \t]*Version[ \t]*:[^\n]*\n')
+    $new = $new.Insert($after.Index + $after.Length, "## X-UW-Updater: " + [DateTime]::UtcNow.ToString("yyyy-MM-dd") + $nl)
   }
-  if (-not $placed) { $out.Insert(0, "## X-UW-Updater: " + [DateTime]::UtcNow.ToString("yyyy-MM-dd")) }
-  [IO.File]::WriteAllText($toc, ($out -join "`r`n") + "`r`n", (New-Object Text.UTF8Encoding($false)))
+  if ($new -cne $text) { [IO.File]::WriteAllText($toc, $new, (New-Object Text.UTF8Encoding($false))) }
 }
 
 # --- Your own changes -------------------------------------------------------------------------------------------
@@ -654,6 +655,8 @@ function Update([string]$addonsDir, [string]$own = "") {
         Log "kept $have, waiting with ${want}: $(SomeNames $mine)"
         return "kept"
       }
+      # Ours from an older setup, with their edits in it: undo brings that one back, not just takes ours out.
+      if ($mine.Count -gt 0 -and -not (Test-Path -LiteralPath (StateFile "installed" $addonsDir))) { $before.had = "folder" }
       $copyFirst = $mine.Count -gt 0 -or -not $known     # no list to compare with: copy it all, so nothing can be lost
     }
 
@@ -751,7 +754,7 @@ function ReadBefore([string]$addonsDir) {
 function SaveBefore($before) { WriteState (StateFile "before" ([string]$before.addons)) $before }
 
 function StartBefore([string]$addonsDir) {
-  # had: "nothing" (no UW_Guild, or one our older setup put there) or "folder"; copy: where that folder is kept, once
+  # had: "nothing" (no UW_Guild, or an unedited one our older setup put there) or "folder"; copy: where that folder is kept, once
   # something replaced it; kit: the kit addons that were there, so undo and "switch off" never count those as ours.
   $had = "nothing"
   if ((Test-Path -LiteralPath (Join-Path $addonsDir $ADDON)) -and -not (OursAlready $addonsDir)) { $had = "folder" }
@@ -868,6 +871,7 @@ function Undo-UW([string]$AddOns) {
     TurnOffUpdates
     $lines += "UW Guild no longer updates itself."
   }
+  MarkToc $AddOns $false                              # a folder that's still there is theirs, and nothing updates it now
   if (HasPicks $here) {
     WriteSetupPicks $here "undo = true"
     $lines += "At your next login, UW Guild offers to put your game settings back."
@@ -936,6 +940,21 @@ $TWINS = @{ "OpenMap" = @("Leatrix_Maps"); "EllesmereUI" = @("ElvUI"); "Auctiona
 
 function Get-UWFound { return @(FindForever | ForEach-Object { $_ }) }
 
+function Start-UWPractice {
+  # For someone whose UW Guild is a test copy: an empty game folder, with setup's own files beside it and no automatic
+  # updates, so every screen and Undo can be tried without touching the game. Main deletes it when the window closes.
+  SafeRemove $PRACTICE
+  $dir = Join-Path $PRACTICE "World of Warcraft\_forever_\Interface\AddOns"
+  New-Item -ItemType Directory -Path $dir -Force | Out-Null
+  $script:StateDir = Join-Path $PRACTICE "setup"
+  $script:LOG = Join-Path $StateDir "update.log"
+  $script:CONFIG = Join-Path $StateDir "config.json"
+  $script:SCRIPT_COPY = Join-Path $StateDir "uw-update.ps1"
+  $script:SAVED_DIR = Join-Path $StateDir "saved"
+  $script:NoSchedule = $true
+  return $dir
+}
+
 function Get-UWState([string]$AddOns) {
   $game = ($AddOns -replace '[\\/]+Interface[\\/]+AddOns[\\/]*$', '')
   if ($game -eq $AddOns -or (Split-Path -Leaf $game) -ine "_forever_" -or -not (Test-Path -LiteralPath $game -PathType Container)) {
@@ -996,7 +1015,8 @@ function Install-UW([string]$AddOns, [string]$Mine = "Keep") {
   if ($updates -and -not $NoSchedule -and $result -in @("updated", "current")) {
     try { MarkToc $AddOns $true } catch { Log "couldn't mark the TOC: $($_.Exception.Message)" }
   }
-  return @{ Result = $result; Version = $version; SavedCopy = $script:SavedCopy; Updates = $updates }
+  return @{ Result = $result; Version = $version; SavedCopy = $script:SavedCopy; Updates = $updates
+    Reads = (HasPicks (Join-Path $AddOns $ADDON)) }
 }
 
 # --- Automatic updates ------------------------------------------------------------------------------------------
@@ -1188,7 +1208,7 @@ function New-UWModel([string]$addOns, [string]$opened, [bool]$setPage) {
     Whole = $true; Picks = @{}; Layout = 'Keep'; Files = 'Keep'
     Result = $null; Updated = $false; SavedCopy = ''; PageOpened = $false
     Undo = $null; Undone = $null; From = 'start'; UndoFrom = 'start'
-    Error = ''; FolderError = ''; ByHand = $false; Retry = $null; Resume = $null
+    Error = ''; FolderError = ''; ByHand = $false; Practice = $false; Retry = $null; Resume = $null
     Call = $null; After = ''; Ask = ''
   }
 }
@@ -1308,6 +1328,7 @@ function Set-UWCall($m, [string]$name, [string]$after) {
   switch ($name) {
     'Get-UWFound' { $with = @{}; $text = 'Looking for WoW Forever...' }
     'Get-UWState' { $text = 'Looking at your addons...' }
+    'Start-UWPractice' { $with = @{}; $text = 'Making the practice folder...' }
     'Install-UW' { $with.Mine = $m.Files; $text = 'Installing UW Guild...' }
     'Set-UWPicks' { $with.Picks = (Get-UWPicksToSave $m); $text = 'Saving what you picked...' }
     'Get-UWUndo' { $text = 'Checking what can be undone...' }
@@ -1326,6 +1347,11 @@ function Receive-UWAnswer($m, $answer) {
       $m.Found = @($answer | Where-Object { $_ })
       if ($m.Found.Count -eq 0) { $m.Screen = 'nofolder'; return }
       $m.AddOns = Get-UWAddOnsFrom ([string]$m.Found[0])
+      Set-UWCall $m 'Get-UWState' 'opened'
+    }
+    'practice' {
+      $m.Practice = $true; $m.Opened = ''
+      $m.AddOns = [string]$answer; $m.Found = @(Get-UWGameFolder $m.AddOns)
       Set-UWCall $m 'Get-UWState' 'opened'
     }
     'opened' {
@@ -1348,6 +1374,8 @@ function Receive-UWAnswer($m, $answer) {
       $m.Result = $answer
       if ([string]$answer.Result -eq 'updated') { $m.Updated = $true }
       if ($answer.SavedCopy) { $m.SavedCopy = [string]$answer.SavedCopy }
+      # Whether the game reads what was picked depends on the copy that's there now, not the one from before.
+      if ($null -ne $answer.Reads) { $m.State.Reads = [bool]$answer.Reads }
       if ($m.Screen -eq 'halfway' -or ($m.Screen -eq 'running' -and $m.From -eq 'halfway')) {
         Set-UWCall $m 'Get-UWState' 'finished'; return
       }
@@ -1448,6 +1476,7 @@ function Step-UWModel($m, [string]$action, $value) {
       $m.AddOns = $dir; $m.ByHand = $true
       Set-UWCall $m 'Get-UWState' 'opened'
     }
+    'practice' { Set-UWCall $m 'Start-UWPractice' 'practice' }
     'undo' { $m.UndoFrom = $m.Screen; Set-UWCall $m 'Get-UWUndo' 'undo' }
     'undonow' { $m.From = 'undo'; Set-UWCall $m 'Get-UWState' 'undoing' }
     'cancel' { if ($m.Screen -eq 'undo') { $m.Screen = $m.UndoFrom } else { $m.Screen = $m.From } }
@@ -1482,6 +1511,9 @@ function Get-UWUpdateNote {
 function Get-UWStartView($m) {
   $again = ([string]$m.State.Kind -in @('ours', 'changed')) -and ($m.Opened -eq 'again' -or $m.State.HasUndo)
   $v = New-UWView 'start' "Play with the guild's setup" "Our Guild Master's addons, look and layout. Take what you like."
+  if ($m.State.Addons -and @(Get-UWCatalog | Where-Object { [string]$m.State.Addons[$_.Folder] -ne 'missing' }).Count -gt 0) {
+    $v.Sub = "Our Guild Master's addons, look and layout. What you already have stays yours."
+  }
   if ($again) {
     $v.Title = 'Change your setup'
     $v.Sub = 'UW Guild is on this PC. Update it, or change what you picked.'
@@ -1496,6 +1528,7 @@ function Get-UWStartView($m) {
   $title = 'World of Warcraft Forever found'
   if ($m.Found.Count -gt 1) { $title = "$($m.Found.Count) World of Warcraft Forever folders found" }
   $v.Found = @{ Title = $title; Path = (Get-UWGameFolder $m.AddOns); Button = (New-UWButton 'Change' 'change') }
+  if ($m.Practice) { $v.Found.Title = 'Practice folder'; $v.Found.Button = $null }      # never another folder from here
   $v.Note = Get-UWUpdateNote
   $v.Step = Get-UWStepText $m
   $v.Primary = New-UWButton 'Next' 'next'
@@ -1584,7 +1617,8 @@ function Get-UWKept($m) {
 
 function Get-UWReadyView($m) {
   $v = New-UWView 'ready' "You're ready" 'Log in to WoW Forever. Your setup is waiting there.'
-  if (-not $m.Whole) { $v.Sub = 'Log in to WoW Forever. UW Guild is waiting there.' }
+  $look = $m.Whole -and (Get-UWPicksToSave $m).Layout -eq 'guild'      # someone who keeps theirs isn't asked again
+  if (-not $look) { $v.Sub = 'Log in to WoW Forever. UW Guild is waiting there.' }
   $v.Art = $true
   $new = @(Get-UWCatalog | Where-Object { $m.Whole -and $m.Picks[$_.Folder] -and (Test-UWHave $m.State $_.Folder) -and
       -not (Test-UWHave $m.First $_.Folder) })
@@ -1599,7 +1633,7 @@ function Get-UWReadyView($m) {
   $kept = @(Get-UWKept $m)
   if ($kept.Count -gt 0) { $v.Facts += @{ Label = 'Kept as yours'; Text = (Format-UWFirst (Join-UWNames $kept)) } }
   if ($m.SavedCopy) { $v.Facts += @{ Label = 'A copy of your files'; Text = $m.SavedCopy; Path = $true } }
-  if ($m.Whole -and $m.State.Reads) {
+  if ($look -and $m.State.Reads) {
     $v.Facts += @{ Label = 'Next, in the game'
       Text = "See the guild's look on your own screen, then keep it or put yours back." }
   }
@@ -1691,7 +1725,9 @@ function Get-UWStopView($m) {
     }
     'dev' {
       $v = New-UWView 'dev' 'This is a test copy' "UW Guild on this PC is a copy someone works on. Setup leaves it alone."
-      $v.Primary = New-UWButton 'Close' 'close'
+      $v.Note = "Practice uses a folder of its own. Your game isn't touched, and the folder is deleted when you close setup."
+      $v.Primary = New-UWButton 'Use a practice folder' 'practice'
+      $v.Quiet = New-UWButton 'Close' 'close'
     }
     'newer' {
       $v = New-UWView 'newer' 'Your UW Guild is newer' "It's newer than the one on the guild's site. Setup leaves it alone."
@@ -1712,7 +1748,20 @@ function Get-UWStopView($m) {
 }
 
 function Get-UWView($m) {
-  # The model -> the screen to draw.
+  # The model -> the screen to draw. In practice, every screen says so at the bottom.
+  $v = Get-UWScreen $m
+  if ($m.Practice) {
+    if ($v.Name -eq 'start') { $v.Note = "In practice, UW Guild doesn't update itself." }
+    if ($v.Name -eq 'ready') {
+      $v.Sub = "That was practice, so your game hasn't changed."
+      $v.Facts = @($v.Facts | Where-Object { $_.Label -ne 'Next, in the game' })
+    }
+    if ($v.Step -like 'Step *') { $v.Step = 'Practice, s' + $v.Step.Substring(1) } else { $v.Step = "Practice: your game isn't touched" }
+  }
+  return $v
+}
+
+function Get-UWScreen($m) {
   switch ($m.Screen) {
     'start' { return (Get-UWStartView $m) }
     'pick' { return (Get-UWPickView $m) }
@@ -1762,7 +1811,7 @@ function Get-UWXaml {
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Unbothered Warlords setup" WindowStyle="SingleBorderWindow" ResizeMode="CanMinimize"
-        WindowStartupLocation="CenterScreen" Background="#120d0b" Foreground="#f6ede1" FontSize="17"
+        WindowStartupLocation="CenterScreen" Background="#120d0b" Foreground="#f6ede1" FontSize="17" FontStretch="SemiCondensed"
         UseLayoutRounding="True" SnapsToDevicePixels="True">
   <Window.Resources>
     <SolidColorBrush x:Key="Ground" Color="#120d0b"/>
@@ -2178,7 +2227,7 @@ function Get-UWPicture([string]$name) {
 }
 
 function Get-UWFont([string]$family, [string]$fallback) {
-  # WPF takes the first of the list it can read, so a missing file means the fallback.
+  # WPF takes the first of the list it can read, so a missing file means the fallback. More than one name with ", ./#".
   if ($UWLookDir) {
     try {
       $base = New-Object Uri(([string]$UWLookDir).TrimEnd('\', '/') + '\')
@@ -2381,7 +2430,9 @@ function Add-UWFact($ui, $fact) {
     $t.Text = $fact.Text
     Set-UWName $t $fact.Label
   } else { $t = New-UWText $ui $fact.Text 'Fact' }
-  $t.Margin = New-Object Windows.Thickness(0, 0, 0, 20)
+  $inset = 0
+  if ($fact.Path) { $inset = -2 }                     # Windows draws a text box's words 2 to the right
+  $t.Margin = New-Object Windows.Thickness($inset, 0, 0, 20)
   [void]$ui.Parts.Facts.Children.Add($t)
 }
 
@@ -2419,6 +2470,7 @@ function Show-UWView($ui, $view) {
   $left = 40
   if ($ui.Narrow) { $left = 20 }
   $p.Page.Margin = New-Object Windows.Thickness($left, $top, $side, 16)
+  if (-not $ui.Narrow) { $p.Foot.Margin = New-Object Windows.Thickness($left, 20, $side, 20) }   # the buttons end where the cards do
 
   $ui.Window.Title = "$($view.Title) - Unbothered Warlords setup"
   $p.Heading.Text = $view.Title
@@ -2440,8 +2492,8 @@ function Show-UWView($ui, $view) {
   if ($view.Found) {
     $p.FoundTitle.Text = $view.Found.Title
     $p.FoundPath.Text = $view.Found.Path
-    $p.Change.Content = $view.Found.Button.Text
-    $p.Change.Tag = $view.Found.Button.Action
+    Set-UWShown $p.Change ([bool]$view.Found.Button)
+    if ($view.Found.Button) { $p.Change.Content = $view.Found.Button.Text; $p.Change.Tag = $view.Found.Button.Action }
   }
   if ($view.Side) {
     $p.SideTitle.Text = $view.Side.Title
@@ -2549,7 +2601,9 @@ function New-UWWindow($ui) {
     $found = $ui.Window.FindName($m.Groups[1].Value)         # names inside a template aren't found, nor needed
     if ($found) { $p[$m.Groups[1].Value] = $found }
   }
-  $ui.Window.FontFamily = Get-UWFont 'Barlow Semi Condensed' 'Segoe UI'
+  # WPF reads "Semi Condensed" in a name as a width of the family Barlow, and by the full name it drew no bold (seen on
+  # Windows, 24 Dec 2026). So the family first, with that width (FontStretch, on the window above).
+  $ui.Window.FontFamily = Get-UWFont 'Barlow, ./#Barlow Semi Condensed' 'Segoe UI'
   $p.Heading.FontFamily = Get-UWFont 'Cinzel' 'Georgia'
   $p.ArtPicture.Source = Get-UWPicture 'camp-side.jpg'
   $p.LayoutPicture.Source = Get-UWPicture 'layout.jpg'
@@ -2624,6 +2678,7 @@ if ($WINDOW_ON -and -not ($Text -or $Quiet -or $Remove -or $UseGuild -or $PutBac
     $UWLookDir = GetLook
     $script:HasWindow = $true
     $null = Show-UWWindow -AddOns $start -Opened $opened
+    try { SafeRemove $PRACTICE } catch { Log "practice folder: $($_.Exception.Message)" }
     exit 0
   } catch {
     Log "no window: $($_.Exception.Message)"

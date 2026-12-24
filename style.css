@@ -776,6 +776,7 @@ footer a { padding-block: .35rem; }
     border-color: var(--ember); background: var(--card-2); color: var(--gold); }
 }
 .os-panel > .steps { margin-top: 0; }
+.steps li p + p { margin-top: var(--s-2); }
 .os-panel > p + .steps { margin-top: var(--s-4); }
 
 /* Browsers without color-mix (Safari before 16.2, Chrome before 111: older phones). A mix that uses a var() can't fall back
