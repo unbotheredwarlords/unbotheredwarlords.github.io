@@ -914,6 +914,7 @@ function WritePicks([string]$addonsDir) {
 
 function Set-UWPicks([string]$AddOns, $Picks) {
   # off: only what the guild's set would add. An addon that was there before setup is never switched off for them.
+  # Quiet (Only UW Guild): none at all, and the ticks are kept for the next time setup opens.
   $before = ReadBefore $AddOns
   $had = @()
   if ($before) { $had = @($before.kit) }
@@ -921,7 +922,7 @@ function Set-UWPicks([string]$AddOns, $Picks) {
   $off = @()
   foreach ($f in @(KitFolders)) {
     $on[$f] = [bool]$Picks.Addons.$f
-    if (-not $on[$f] -and $f -notin $had) { $off += $f }
+    if (-not $on[$f] -and $f -notin $had -and -not $Picks.Quiet) { $off += $f }
   }
   $layout = "own"
   if ([string]$Picks.Layout -eq "guild") { $layout = "guild" }
@@ -1284,12 +1285,14 @@ function Get-UWWanted($m) {
 }
 
 function Get-UWPicksToSave($m) {
-  # What Set-UWPicks gets: @{ Addons = @{ <folder> = $true|$false }; Layout = 'guild'|'own' }
+  # What Set-UWPicks gets: @{ Addons = @{ <folder> = $true|$false }; Layout = 'guild'|'own'; Quiet = $true|$false }
+  # Quiet, for Only UW Guild: the game has nothing to offer, and the ticks of the last setup stay for the next one.
+  if (-not $m.Whole) { return @{ Addons = (Get-UWFirstPicks $m.State); Layout = 'own'; Quiet = $true } }
   $addons = @{}
   foreach ($a in Get-UWCatalog) { $addons[$a.Folder] = [bool]$m.Picks[$a.Folder] }
   $layout = 'own'
   if ($addons['EllesmereUI'] -and ([string]$m.State.Layout -ne 'own' -or $m.Layout -eq 'Guild')) { $layout = 'guild' }
-  return @{ Addons = $addons; Layout = $layout }
+  return @{ Addons = $addons; Layout = $layout; Quiet = $false }
 }
 
 function Set-UWSides($m, [string]$side) {
@@ -1391,7 +1394,8 @@ function Receive-UWAnswer($m, $answer) {
 }
 
 function Complete-UWInstall($m) {
-  if ($m.Whole) { Set-UWCall $m 'Set-UWPicks' 'saved' } else { $m.Screen = 'ready' }
+  # Only UW Guild has nothing to save, unless an earlier setup left picks the game could still offer.
+  if ($m.Whole -or $m.State.Picks) { Set-UWCall $m 'Set-UWPicks' 'saved' } else { $m.Screen = 'ready' }
 }
 
 function Step-UWModel($m, [string]$action, $value) {
@@ -1464,7 +1468,7 @@ function Get-UWWhenClosing($m, $done) {
   # The member closed the window while the engine worked, and that call ($done) has now finished. 'go on': finish what
   # they already asked for. 'stay': something went wrong while changing their PC, so show it. 'close': leave.
   if ($m.Screen -eq 'problem' -and $done -and $done.Changes) { return 'stay' }
-  if ($m.Call -and $m.Call.Name -eq 'Set-UWPicks') { return 'go on' }
+  if ($m.Call -and ($m.Call.Name -eq 'Set-UWPicks' -or $m.After -eq 'finished')) { return 'go on' }
   return 'close'
 }
 
@@ -2027,11 +2031,11 @@ function Get-UWXaml {
           <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
           <StackPanel x:Name="Picks" Grid.IsSharedSizeScope="True"/>
           <StackPanel x:Name="Side" Grid.Column="1" Margin="28,0,0,0">
-            <Border Background="{StaticResource Card}" CornerRadius="6" MinHeight="187" Margin="0,0,0,14">
+            <TextBlock x:Name="SideTitle" Style="{StaticResource Strong}"/>
+            <Border Background="{StaticResource Card}" CornerRadius="6" MinHeight="187" Margin="0,8,0,10">
               <Image x:Name="LayoutPicture" Stretch="Uniform"/>
             </Border>
-            <TextBlock x:Name="SideTitle" Style="{StaticResource Strong}"/>
-            <TextBlock x:Name="SideText" Style="{StaticResource Body}" Margin="0,4,0,0"/>
+            <TextBlock x:Name="SideText" Style="{StaticResource Body}"/>
           </StackPanel>
         </Grid>
         <StackPanel x:Name="Lists" Margin="0,26,0,0"/>

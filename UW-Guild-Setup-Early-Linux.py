@@ -1047,11 +1047,12 @@ def write_picks(addons: Path) -> None:
 
 def save_picks(addons: Path, picks: dict) -> None:
     # off: only what the guild's set would add. An addon that was there before setup is never switched off for them.
+    # Quiet (Only UW Guild): none at all, and the ticks are kept for the next time setup opens.
     had = (read_before(addons) or {"kit": []})["kit"]
     on = {f: bool(picks["Addons"].get(f)) for f in KIT_FOLDERS}
     write_state(state_file("picks", addons),
                 {"at": int(time.time()), "layout": "guild" if picks.get("Layout") == "guild" else "own",
-                 "off": [f for f in KIT_FOLDERS if not on[f] and f not in had], "addons": on})
+                 "off": [f for f in KIT_FOLDERS if not on[f] and f not in had and not picks.get("Quiet")], "addons": on})
     write_picks(addons)
 
 
@@ -1386,9 +1387,12 @@ def wanted(m: dict) -> list:
 
 
 def picks_to_save(m: dict) -> dict:
+    if not m["Whole"]:
+        # Only UW Guild: the game has nothing to offer, and the ticks of the last setup stay for the next one.
+        return {"Addons": first_picks(m["State"]), "Layout": "own", "Quiet": True}
     addons = {folder: bool(m["Picks"].get(folder)) for folder, _, _, _ in CATALOG}
     guild = addons["EllesmereUI"] and (m["State"].get("Layout") != "own" or m["Layout"] == "Guild")
-    return {"Addons": addons, "Layout": "guild" if guild else "own"}
+    return {"Addons": addons, "Layout": "guild" if guild else "own", "Quiet": False}
 
 
 def set_side(m: dict, id_: str, side: str) -> None:
@@ -1480,7 +1484,8 @@ def receive(m: dict, answer) -> None:
 
 
 def complete(m: dict) -> None:
-    if m["Whole"]:
+    # Only UW Guild has nothing to save, unless an earlier setup left picks the game could still offer.
+    if m["Whole"] or m["State"].get("Picks"):
         call(m, "save_picks", "saved")
     else:
         m["Screen"] = "ready"
@@ -1567,7 +1572,7 @@ def when_closing(m: dict, done: dict | None) -> str:
     already asked for. 'stay': something went wrong while changing their PC, so show it. 'close': leave."""
     if m["Screen"] == "problem" and done and done["Name"] in CHANGES:
         return "stay"
-    if m["Call"] and m["Call"]["Name"] == "save_picks":
+    if m["Call"] and (m["Call"]["Name"] == "save_picks" or m["After"] == "finished"):
         return "go on"
     return "close"
 
@@ -2159,13 +2164,13 @@ class Window:
             rows.pack_start(self.says(c, p["Name"] + ". " + p["Does"] + "." + (" " + p["Note"] + "." if p["Note"] else "")),
                             False, False, 0)
         side = self.vbox(4)
+        side.pack_start(self.label(v["Side"]["Title"], "strong"), False, False, 0)
         picture = self.panel("layout")
         picture.set_size_request(self.px(332), self.px(187))
         self.says(picture, v["Side"]["Picture"])
+        picture.set_margin_top(self.px(4))
+        picture.set_margin_bottom(self.px(6))
         side.pack_start(picture, False, False, 0)
-        title = self.label(v["Side"]["Title"], "strong")
-        title.set_margin_top(self.px(10))
-        side.pack_start(title, False, False, 0)
         side.pack_start(self.label(v["Side"]["Text"], "body"), False, False, 0)
         if self.narrow:
             box.pack_start(rows, False, False, 0)
