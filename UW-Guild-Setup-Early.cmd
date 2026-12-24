@@ -5,7 +5,7 @@ rem A batch file and a PowerShell script in one: cmd runs these lines, and Power
 set "UWSELF=%~f0"
 set "UWRUN=& ([ScriptBlock]::Create([IO.File]::ReadAllText($env:UWSELF)))"
 rem UWWINDOW=1 opens the setup in a window. Only the early setup has it on so far (scripts/build_site.py).
-set "UWWINDOW=0"
+set "UWWINDOW=1"
 if "%~1%UWWINDOW%"=="1" powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -WindowStyle Minimized -Command "%UWRUN%"
 if "%~1%UWWINDOW%"=="1" if "%errorlevel%"=="0" exit /b 0
 powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Normal -Command "%UWRUN% -Text %*"
@@ -103,7 +103,7 @@ $SCRIPT_COPY = Join-Path $StateDir "uw-update.ps1"
 $SAVED_DIR = Join-Path $StateDir "saved"
 $MENU = [IO.Path]::Combine([Environment]::GetFolderPath("Programs"), "UW Guild addon")
 $script:SavedCopy = ""
-$WINDOW_ON = $false                      # as UWWINDOW above: the Start menu runs this file without those lines
+$WINDOW_ON = $true                      # as UWWINDOW above: the Start menu runs this file without those lines
 $script:HasWindow = $false
 
 function Say([string]$text) { if (-not $Quiet) { Write-Host $text } }
