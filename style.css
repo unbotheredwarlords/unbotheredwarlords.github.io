@@ -744,7 +744,7 @@ footer a { padding-block: .35rem; }
 /* fixed, so pressing a picture's button never scrolls the page to the hidden radio */
 .sim-radio { position: fixed; top: 50%; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.sim-view { position: relative; aspect-ratio: 984 / 920; background: var(--bg-deep) url(img/sim/ground.webp) center / cover; }
+.sim-view { position: relative; aspect-ratio: 984 / 861; background: var(--bg-deep) url(img/sim/ground.webp) center / cover; }
 .sim-st { visibility: hidden; position: absolute; inset: 0; background: 0 0 / 100% 100% no-repeat; }
 .sim-st img { display: block; width: 100%; height: 100%; }
 .sim-hot { position: absolute; cursor: pointer; transition: background-color .15s ease; }
