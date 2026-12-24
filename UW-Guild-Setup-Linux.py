@@ -520,11 +520,13 @@ def drop_whole_copies(known: dict[str, set[str]]) -> None:
     """Copies made only because the site had no list to compare with. Now that there is one, those that hold nothing of
     yours go; a copy with even one file of yours stays."""
     for copy in saved_copies():
-        if copy.parent.name.endswith("-whole") and not own_files(copy, known):
-            try:
+        if not copy.parent.name.endswith("-whole"):
+            continue
+        try:
+            if not own_files(copy, known):
                 safe_remove(copy.parent)
-            except (Problem, OSError):
-                pass
+        except (Problem, OSError):      # one that can't be read stays
+            pass
 
 
 def swap_in(addons: Path, stage: Path) -> None:
