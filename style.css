@@ -443,7 +443,6 @@ footer a { padding-block: .35rem; }
    With large text on a short screen (200% text on a phone) a stuck bar would cover a fifth of it, so there it scrolls
    with the page (max-height in em follows the reader's text size). */
 .bar { position: sticky; top: 0; bottom: 0; z-index: 10; container-type: scroll-state; }
-.bar-static { position: static; }
 .bar-inner { display: flex; align-items: center; gap: .6rem; padding: .55rem max(1.25rem, calc((100% - 74rem) / 2 + 1.25rem));
   background: var(--bg) url("img/grain.png"); border-bottom: 1px solid transparent; box-shadow: 0 6px 18px color-mix(in srgb, var(--black) 0%, transparent);
   transition: box-shadow .3s ease, border-color .3s ease; }
@@ -555,12 +554,6 @@ footer a { padding-block: .35rem; }
 .note .path-icon { margin: 0; float: none; }
 .note p:first-child { font-weight: 700; }
 .note p + p { margin-top: var(--s-2); color: var(--muted); }
-/* Four short cards read better two by two with the icon beside the words than as four tall, mostly empty boxes. */
-@media (min-width: 46rem) {
-  .paths-wide { grid-template-columns: 1fr 1fr; }
-  .paths-wide .path { display: flex; gap: 1rem; align-items: flex-start; }
-  .paths-wide .path-icon { margin: 0; }
-}
 /* Large text on a phone (200% makes a 390px screen 12rem wide; a 320px phone is 20rem): the icon goes above the
    words instead of beside them, and the branch hugs the edge, so no word is squeezed into a sliver. */
 @media (max-width: 22rem) {
@@ -632,12 +625,12 @@ footer a { padding-block: .35rem; }
 #gf-guild:focus-visible ~ .guide-rail label[for="gf-guild"],
 #gf-addons:focus-visible ~ .guide-rail label[for="gf-addons"],
 #gf-settings:focus-visible ~ .guide-rail label[for="gf-settings"] { outline: 2px solid var(--ember); outline-offset: 2px; }
-#gf-play:checked ~ .guide-pages .guide-page:not(#play):not(:target):not(:has(:target)),
-#gf-level:checked ~ .guide-pages .guide-page:not(#level):not(:target):not(:has(:target)),
-#gf-items:checked ~ .guide-pages .guide-page:not(#items):not(:target):not(:has(:target)),
-#gf-guild:checked ~ .guide-pages .guide-page:not(#guild):not(:target):not(:has(:target)),
-#gf-addons:checked ~ .guide-pages .guide-page:not(#addons):not(:target):not(:has(:target)),
-#gf-settings:checked ~ .guide-pages .guide-page:not(#settings):not(:target):not(:has(:target)) { display: none; }
+#gf-play:checked ~ .guide-pages .guide-page:not(#play),
+#gf-level:checked ~ .guide-pages .guide-page:not(#level),
+#gf-items:checked ~ .guide-pages .guide-page:not(#items),
+#gf-guild:checked ~ .guide-pages .guide-page:not(#guild),
+#gf-addons:checked ~ .guide-pages .guide-page:not(#addons),
+#gf-settings:checked ~ .guide-pages .guide-page:not(#settings) { display: none; }
 #gf-play:checked ~ .guide-pages #play,
 #gf-level:checked ~ .guide-pages #level,
 #gf-items:checked ~ .guide-pages #items,
@@ -664,6 +657,10 @@ footer a { padding-block: .35rem; }
 .feature h3 a:hover { text-decoration: underline; }
 .feature p { color: var(--muted); }
 .feature:target { background: var(--card); box-shadow: inset 3px 0 0 var(--ember); }
+.more summary { width: fit-content; cursor: pointer; padding: .7rem 0; color: var(--gold); font-size: var(--fs-small); font-weight: 700; }
+.more summary:focus-visible { border-radius: var(--radius-sm); }
+.more .how { margin-top: 0; }
+@media print { .more::details-content { content-visibility: visible; block-size: auto; } }
 .how { display: grid; gap: .35rem; margin: .55rem 0 0; font-size: var(--fs-small); }
 .how > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .75rem; }
 .how dt { color: var(--ember-200); font-weight: 700; }
@@ -702,7 +699,6 @@ footer a { padding-block: .35rem; }
   border-radius: 50%; background: var(--card); border: 1px solid var(--line-hi); color: var(--text); }
 .shot-link:focus-visible, .zoom-hit:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
 /* A picture of the window on other pages (addon.html), centred in the reading column. */
-.shot-center { margin: 0 auto var(--s-6); max-width: 44rem; }
 /* ranks.html ends by pointing on: one line on the addon, the guide and the download. */
 .page-next { max-width: var(--measure); margin: var(--s-7) auto 0; padding-top: var(--s-6); border-top: 1px solid var(--line); }
 
@@ -729,9 +725,10 @@ footer a { padding-block: .35rem; }
 .sim-lead { margin: var(--s-6) auto var(--s-3); }
 .sim { max-width: 62rem; margin: 0 auto var(--s-6); border-radius: var(--radius); overflow: hidden;
   border: 1px solid var(--line-hi); box-shadow: 0 20px 50px var(--shade-2), 0 0 0 1px var(--glow-1); }
-.sim-radio { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* fixed, so pressing a picture's button never scrolls the page to the hidden radio */
+.sim-radio { position: fixed; top: 50%; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.sim-view { position: relative; aspect-ratio: 984 / 861; background: var(--bg-deep) url(img/sim/ground.webp) center / cover; }
+.sim-view { position: relative; aspect-ratio: 984 / 920; background: var(--bg-deep) url(img/sim/ground.webp) center / cover; }
 .sim-st { visibility: hidden; position: absolute; inset: 0; background: 0 0 / 100% 100% no-repeat; }
 .sim-st img { display: block; width: 100%; height: 100%; }
 .sim-hot { position: absolute; cursor: pointer; transition: background-color .15s ease; }
