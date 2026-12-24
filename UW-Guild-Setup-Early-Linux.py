@@ -1803,7 +1803,7 @@ def stop_view(m: dict) -> dict:
         v = new_view("problem", "That didn't work", m["Error"], Primary=button("Try again", "retry"), Quiet=close,
                      Note="Check that your internet works, then press Try again. Still stuck? Whisper an officer in the game.")
     v["Art"] = True
-    if screen in ("app", "dev", "newer", "halfway") and m["State"].get("HasUndo"):
+    if screen in ("app", "newer", "halfway") and m["State"].get("HasUndo"):      # never from a test copy: setup leaves it alone
         v["Second"] = UNDO_BUTTON
     return v
 

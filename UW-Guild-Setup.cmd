@@ -1741,7 +1741,7 @@ function Get-UWStopView($m) {
     }
   }
   $v.Art = $true
-  if ($m.Screen -in @('app', 'dev', 'newer', 'halfway') -and $m.State.HasUndo) {
+  if ($m.Screen -in @('app', 'newer', 'halfway') -and $m.State.HasUndo) {      # never from a test copy: setup leaves it alone
     $v.Second = New-UWButton 'Undo UW changes' 'undo'
   }
   return $v
