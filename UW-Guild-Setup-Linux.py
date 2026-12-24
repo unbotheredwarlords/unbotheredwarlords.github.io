@@ -1267,8 +1267,7 @@ CATALOG = (
     ("Attune", "Attune", "Raid attunements", True),
     ("Spoken", "Spoken", "Quests read aloud, 2.8 GB", False),
 )
-UPDATE_NOTE = "UW Guild updates itself while WoW is closed. Stop that in your app menu."
-WELCOME = ("Play with the guild's setup", "Our Guild Master's addons, look and layout. Take what you like.")
+WELCOME = ("Play with the guild's setup", "Our Guild Master's addons and look.")
 
 
 def join_names(names: list) -> str:
@@ -1357,7 +1356,8 @@ def first_picks(state: dict) -> dict:
 
 
 def choices(m: dict) -> list:
-    """The rows of "We found your own changes". Side is Keep until the member says otherwise."""
+    """What setup found of theirs: a layout, another addon for the same job, files they edited. Side is Keep until they
+    say otherwise."""
     rows = []
     if m["Whole"]:
         if m["State"].get("Layout") == "own" and m["Picks"].get("EllesmereUI"):
@@ -1391,23 +1391,13 @@ def picks_to_save(m: dict) -> dict:
     return {"Addons": addons, "Layout": "guild" if guild else "own"}
 
 
-def steps(m: dict) -> list:
-    """The screens this member goes through, for "Step 2 of 4"."""
-    out = ["start"]
-    if m["Whole"]:
-        out.append("pick")
-    if choices(m):
-        out.append("changes")
-    if wanted(m):
-        out.append("get")
-    return out
-
-
-def step_text(m: dict) -> str:
-    all_ = steps(m)
-    if m["Screen"] not in all_ or len(all_) < 2:
-        return ""
-    return "Step " + str(all_.index(m["Screen"]) + 1) + " of " + str(len(all_))
+def set_side(m: dict, id_: str, side: str) -> None:
+    if id_ == "layout":
+        m["Layout"] = side
+    elif id_ == "files":
+        m["Files"] = side
+    elif id_.startswith("addon:"):
+        m["Picks"][id_[6:]] = side == "Guild"
 
 
 def open_screen(state: dict) -> str:
@@ -1415,9 +1405,7 @@ def open_screen(state: dict) -> str:
     kind = state.get("Kind", "")
     if kind in ("app", "dev", "newer"):
         return kind
-    if state.get("Running"):
-        return "running"
-    return "halfway" if kind == "halfway" else "start"
+    return "running" if state.get("Running") else "start"
 
 
 # Engine function: what the window says meanwhile. The last three write to this PC, so a member who closes the window
@@ -1467,22 +1455,19 @@ def receive(m: dict, answer) -> None:
         m["SavedCopy"] = answer.get("SavedCopy") or m["SavedCopy"]
         # Whether the game reads what was picked depends on the copy that's there now, not the one from before.
         m["State"]["Reads"] = answer.get("Reads", m["State"].get("Reads"))
-        if m["Screen"] == "halfway" or (m["Screen"] == "running" and m["From"] == "halfway"):
+        if m["State"].get("Kind") == "halfway":
             call(m, "game_state", "finished")
-        elif m["Whole"]:
-            call(m, "save_picks", "saved")
         else:
-            m["Screen"] = "ready"
+            complete(m)
     elif after == "finished":
-        # The half-done setup is whole again: on to the addons.
-        m.update(State=answer, Picks=first_picks(answer), Whole=True, From="start", Screen="pick")
-    elif after == "saved":
-        if wanted(m):
-            m.update(PageOpened=False, Screen="get")
+        # A setup that had stopped halfway: only now can we see whether they had changed files of their own.
+        m["State"] = answer
+        if m["Result"]["Result"] == "kept":
+            m.update(First=answer, Screen="start")
         else:
-            m["Screen"] = "ready"
-    elif after == "got":
-        m.update(State=answer, Screen="ready")
+            complete(m)
+    elif after == "saved":
+        m["Screen"] = "ready"
     elif after == "undo":
         m.update(Undo=answer, Screen="undo")
     elif after == "undoing":
@@ -1494,23 +1479,11 @@ def receive(m: dict, answer) -> None:
         m.update(Undone=answer, Screen="undone")
 
 
-def start_install(m: dict) -> None:
-    if m["Screen"] != "running":
-        m["From"] = m["Screen"]
-    call(m, "game_state", "install")
-
-
-def step_next(m: dict) -> None:
-    """The primary button of the four steps."""
-    if m["Screen"] == "get":
-        call(m, "game_state", "got")
-        return
-    all_ = steps(m)
-    at = all_.index(m["Screen"]) + 1 if m["Screen"] in all_ else len(all_)
-    if at < len(all_) and all_[at] in ("pick", "changes"):
-        m["Screen"] = all_[at]
+def complete(m: dict) -> None:
+    if m["Whole"]:
+        call(m, "save_picks", "saved")
     else:
-        start_install(m)
+        m["Screen"] = "ready"
 
 
 def step(m: dict, action: str, value=None) -> None:
@@ -1538,25 +1511,28 @@ def step(m: dict, action: str, value=None) -> None:
         else:
             m["Screen"] = m["From"]
             call(m, *m["Retry"])
-    elif action in ("whole", "only"):
-        m["Whole"] = action == "whole"
+    elif action == "pick":
+        m["Screen"] = "pick"
+    elif action == "whole":
+        m.update(Whole=True, Picks=first_picks(m["State"]), Screen="start")
+    elif action == "only":
+        # Nothing but UW Guild. A tick on the list turns the rest on again.
+        m["Picks"].update({f: False for f, _, _, _ in CATALOG if not have(m["State"], f)})
+        m.update(Whole=False, Layout="Keep", Screen="start")
     elif action == "tick":
         m["Picks"][value["Folder"]] = bool(value["On"])
+        m["Whole"] = True
     elif action == "choose":
-        if value["Id"] == "layout":
-            m["Layout"] = value["Side"]
-        elif value["Id"] == "files":
-            m["Files"] = value["Side"]
-        elif value["Id"].startswith("addon:"):
-            m["Picks"][value["Id"][6:]] = value["Side"] == "Guild"
+        set_side(m, value["Id"], value["Side"])
+    elif action in ("guilds", "mine"):                       # everything of theirs at once
+        for r in choices(m):
+            set_side(m, r["Id"], "Guild" if action == "guilds" else "Keep")
     elif action == "next":
-        step_next(m)
+        if m["Screen"] != "running":
+            m["From"] = m["Screen"]
+        call(m, "game_state", "install")
     elif action == "back":
-        all_ = steps(m)
-        at = all_.index(m["Screen"]) if m["Screen"] in all_ else 0
-        m["Screen"] = all_[at - 1] if at > 0 else "start"
-    elif action == "skip":
-        m["Screen"] = "ready"
+        m["Screen"] = "start"
     elif action in ("page", "discord", "browse", "close"):
         m["Ask"] = action
         m["PageOpened"] = m["PageOpened"] or action == "page"
@@ -1601,6 +1577,7 @@ def button(text: str, action: str) -> dict:
 
 
 UNDO_BUTTON = button("Undo UW changes", "undo")
+ASKS_WHERE = "If CurseForge asks where the game is"
 
 
 def new_view(name: str, title: str, sub: str, **parts) -> dict:
@@ -1611,118 +1588,105 @@ def new_view(name: str, title: str, sub: str, **parts) -> dict:
 
 
 def start_view(m: dict) -> dict:
+    """The one screen most people see: what Install does, line by line, with every choice behind a link."""
     s = m["State"]
-    v = new_view("start", *WELCOME, Art=True)
+    files_stay = bool(s.get("Mine")) and m["Files"] != "Guild"
+    newest = bool(s.get("Latest")) and s["Latest"] == s.get("Version")
+    v = new_view("start", WELCOME[0], WELCOME[1] + " Here's what Install does.", Art=True, Primary=button("Install", "next"))
     if any(has != "missing" for has in (s.get("Addons") or {}).values()):
-        v["Sub"] = "Our Guild Master's addons, look and layout. What you already have stays yours."
-    if s.get("Kind") in ("ours", "changed") and (m["Opened"] == "again" or s.get("HasUndo")):
+        v["Sub"] = WELCOME[1] + " What you already have stays yours."
+    if s.get("Kind") == "halfway":
+        v.update(Title="Let's finish your setup", Primary=button("Finish setup", "next"),
+                 Sub="It stopped before it was done, so UW Guild isn't all there yet.")
+    elif s.get("Kind") in ("ours", "changed") and (m["Opened"] == "again" or s.get("HasUndo")):
         v["Title"] = "Change your setup"
         v["Sub"] = "UW Guild is on this PC. Update it, or change what you picked."
-        if s.get("Latest") and s["Latest"] == s.get("Version"):
+        if newest:
             v["Sub"] = "UW Guild is on this PC and up to date. You can change what you picked."
-    v["Options"] = [
-        {"Id": "whole", "Title": "The whole setup", "Text": "UW Guild plus the addons and layout you pick next.",
-         "On": m["Whole"]},
-        {"Id": "only", "Title": "Only UW Guild", "Text": "The guild's own addon. Nothing else changes.",
-         "On": not m["Whole"]}]
+        v["Primary"] = button("Save" if files_stay or (newest and m["Files"] != "Guild") else "Update", "next")
+
+    def card(title: str, text: str, link: dict | None = None) -> None:
+        v["Cards"].append({"Title": title, "Text": text, "Button": link})
+
+    text = "The guild's own addon. It updates itself while WoW is closed."
+    if m["Practice"]:
+        text = "The guild's own addon. In practice, it doesn't update itself."
+    card("UW Guild", "Yours stays as it is, so updates pause." if files_stay else text)
+    if m["Whole"] and picks_to_save(m)["Layout"] == "guild":
+        card("The guild's look", "You see it in the game before you keep it.")
+    names, choose = wanted(m), button("Choose", "pick")
+    if not m["Whole"]:
+        card("Only UW Guild", "No other addons. Your screen stays as it is.", choose)
+    elif not names:
+        card("No more addons", "You have all the ones you picked.", choose)
+    else:
+        card(count(len(names), "more addon", "more addons"),
+             "You get " + ("it" if len(names) == 1 else "them") + " next: " + join_some(names, 3) + ".", choose)
+    rows = choices(m)
+    if kept(m):
+        card("Yours stays", first_up(join_names(kept(m))) + ".", button("Use the guild's", "guilds"))
+    elif rows:
+        edited = any(r["Id"] == "files" for r in rows)
+        card("The guild's instead of yours",
+             "We save a copy of your files first." if edited else "Yours stays in the game beside it.",
+             button("Keep mine", "mine"))
+
     title = "World of Warcraft Forever found"
     if len(m["Found"]) > 1:
         title = str(len(m["Found"])) + " World of Warcraft Forever folders found"
     v["Found"] = {"Title": title, "Path": tidy(game_folder(m["AddOns"])), "Button": button("Change", "change")}
     if m["Practice"]:                                        # never another folder from here
         v["Found"].update(Title="Practice folder", Button=None)
-    v["Note"], v["Step"] = UPDATE_NOTE, step_text(m)
-    ahead = any(s in ("pick", "changes") for s in steps(m))
-    v["Primary"] = button("Next" if ahead else "Install", "next")
-    if s.get("HasUndo"):
-        v["Second"] = UNDO_BUTTON
+    # Said before anything is installed (docs/house-style.md, rule 9): how to stop what keeps running.
+    v["Second"] = UNDO_BUTTON if s.get("HasUndo") else None
+    v["Step"] = " ".join(([] if s.get("HasUndo") else ["To undo later, open setup again."])
+                         + ([] if files_stay else ["To stop updates, use your app menu."]))
     return v
 
 
 def pick_view(m: dict) -> dict:
-    v = new_view("pick", "Pick what you want", "It's all picked for you. Untick anything you don't want.",
-                 Step=step_text(m), Quiet=button("Back", "back"), Primary=button("Next", "next"), Esc="back")
+    v = new_view("pick", "Choose what goes in", "It's all picked for you. Untick anything you don't want.",
+                 Second=button("Only UW Guild", "only") if m["Whole"] else button("The whole setup", "whole"),
+                 Primary=button("Use these", "back"), Esc="back")
+    v["Choices"] = [r for r in choices(m) if not r["Id"].startswith("addon:")]      # those have a tick below
+    if any(r["Id"] == "files" for r in v["Choices"]):
+        v["Note"] = "If you pick the guild's, we save a copy of your files first."
     for folder, name, does, _ in CATALOG:
         other = twin(m["State"], folder)
         note = "Already yours" if have(m["State"], folder) else "You have " + other if other else ""
         v["Picks"].append({"Folder": folder, "Name": name, "Does": does, "Note": note, "On": bool(m["Picks"].get(folder))})
-    v["Side"] = {"Title": "The guild layout",
+    v["Side"] = {"Title": "The guild's look",
                  "Text": "This is where things sit on your screen. You'll see it in the game before you keep it.",
                  "Picture": "The guild's screen: health bars left and center, action bars at the bottom, map top right."}
     return v
 
 
-def changes_view(m: dict) -> dict:
-    return new_view("changes", "We found your own changes", "Yours stay, unless you pick the guild's.",
-                    Choices=choices(m), Step=step_text(m), Quiet=button("Back", "back"), Primary=button("Next", "next"),
-                    Note="If you pick the guild's, we save a copy of yours first. You can put it back any time.", Esc="back")
-
-
-def result_text(m: dict) -> str:
-    result = m["Result"].get("Result")
-    if result == "kept":
-        return "Yours stays as it is."
-    if result == "newer":
-        return "Yours is newer, so it stays."
-    return "Already the newest." if result == "current" and not m["Updated"] else "Installed."
-
-
-def get_view(m: dict) -> dict:
-    names_ = wanted(m)
-    v = new_view("get", "Now the other addons", "UW Guild is in. The other addons come from their own authors.",
-                 Step=step_text(m), Quiet=button("Skip for now", "skip"),
-                 Note="Our addon page has a link to each one. Install them, then come back here.")
-    open_ = button("Open the addon page", "page")
-    if m["SetPage"]:
-        v["Title"] = "One click for the rest"
-        v["Sub"] = "UW Guild is in. The other addons come from their own authors, through CurseForge."
-        open_ = button("Open CurseForge", "page")
-        v["Note"] = ("CurseForge opens on the guild's set. Press Install there, then come back here. "
-                     "It keeps them updated, and anything you unticked stays switched off.")
-    v["Cards"] = [
-        {"Mark": "tick", "Title": "UW Guild", "Text": result_text(m), "Now": False},
-        {"Mark": str(len(names_)), "Title": "Your other addon" if len(names_) == 1 else "Your other addons",
-         "Text": join_names(names_) + ".", "Now": True}]
-    # The CurseForge app doesn't look inside Wine by itself, and that folder is hard to find by hand.
-    v["Facts"] = [{"Label": "If CurseForge asks where the game is", "Text": game_folder(m["AddOns"]), "Path": True}]
-    v["Primary"] = open_
-    if m["PageOpened"]:
-        v.update(Quiet=None, Second=open_, Primary=button("Next", "next"))
-    return v
-
-
 def kept(m: dict) -> list:
-    """What stayed theirs, for the last screen."""
+    """What stays theirs."""
     out = []
     for r in choices(m):
         if r["Side"] == "Keep":
-            out.append({"layout": "your layout", "files": count(len(m["State"].get("Mine") or []), "file", "files")}
-                       .get(r["Id"], r["Title"]))
+            edited = count(len(m["State"].get("Mine") or []), "file you edited", "files you edited")
+            out.append({"layout": "your layout", "files": edited}.get(r["Id"], r["Title"]))
     return out
 
 
 def ready_view(m: dict) -> dict:
-    v = new_view("ready", "You're ready", "Log in to WoW Forever. Your setup is waiting there.", Art=True,
+    v = new_view("ready", "You're ready", "Log in to WoW Forever. Your setup is waiting there.",
                  Step="To undo later, open setup again.", Quiet=button("Our Discord", "discord"), Second=UNDO_BUTTON,
                  Primary=button("Done", "close"))
     look = m["Whole"] and picks_to_save(m)["Layout"] == "guild"      # someone who keeps theirs isn't asked again
     if not look:
         v["Sub"] = "Log in to WoW Forever. UW Guild is waiting there."
-    new = [f for f, _, _, _ in CATALOG if m["Whole"] and m["Picks"].get(f) and have(m["State"], f)
-           and not have(m["First"], f)]
-    added, facts = [], []
-    if m["Updated"] and m["First"].get("Kind") in ("none", "halfway"):
-        added.append("UW Guild")
-    elif m["Updated"]:
-        facts.append({"Label": "Updated", "Text": "UW Guild"})
+    facts = v["Facts"]
+    if m["Updated"]:
+        new = m["First"].get("Kind") in ("none", "halfway")
+        facts.append({"Label": "Added" if new else "Updated", "Text": "UW Guild"})
     elif m["Result"].get("Result") == "current":
         facts.append({"Label": "Already the newest", "Text": "UW Guild"})
-    if new:
-        added.append(count(len(new), "addon", "addons"))
-    if added:
-        facts.insert(0, {"Label": "Added", "Text": join_names(added)})
-    if wanted(m):
-        facts.append({"Label": "Still to get", "Text": join_names(wanted(m))})
+    left = wanted(m)
+    if left:
+        facts.append({"Label": "Still to get", "Text": join_names(left)})
     if kept(m):
         facts.append({"Label": "Kept as yours", "Text": first_up(join_names(kept(m)))})
     if m["SavedCopy"]:
@@ -1733,7 +1697,23 @@ def ready_view(m: dict) -> dict:
     if m["Result"].get("Result") and m["Result"].get("Updates") is False:
         facts.append({"Label": "Updates",
                       "Text": "This PC didn't accept the automatic check. Open setup again to update."})
-    v["Facts"] = facts
+    v["Art"] = not left
+    if left:
+        open_ = button("Open the addon page", "page")
+        v["Title"] = "Now the other addons"
+        v["Sub"] = "They come from their own authors. Our addon page has a link to each one."
+        if m["SetPage"]:
+            open_ = button("Open CurseForge", "page")
+            v["Title"] = "One click for the rest"
+            v["Sub"] = ("They come from their own authors. CurseForge opens on our set: press Install there, "
+                        "and it keeps them updated.")
+        # The CurseForge app doesn't look inside Wine by itself, and that folder is hard to find by hand.
+        facts.append({"Label": ASKS_WHERE, "Text": game_folder(m["AddOns"]), "Path": True})
+        # Opened once, the page's button steps back: there's nothing more to do here.
+        if m["PageOpened"]:
+            v["Quiet"] = button("Open it again", "page")
+        else:
+            v["Quiet"], v["Primary"] = v["Primary"], open_
     return v
 
 
@@ -1762,7 +1742,7 @@ def stop_view(m: dict) -> dict:
     """The screens where setup can't go on, or has nothing to do."""
     screen, close = m["Screen"], button("Close", "close")
     if screen == "opening":
-        v = new_view(screen, *WELCOME, Primary=button("Next", ""))
+        v = new_view(screen, *WELCOME, Primary=button("Install", ""))
     elif screen == "nofolder":
         v = new_view(screen, "Where is WoW Forever?", "We couldn't find it on this PC. Pick your World of Warcraft folder.",
                      Note="It's the folder with _forever_ inside. No game yet? Install it with the Battle.net app first.",
@@ -1775,13 +1755,6 @@ def stop_view(m: dict) -> dict:
                      Primary=button("Use this folder", "use"), Esc="back")
         v["Options"] = [{"Id": f, "Title": "Folder " + str(n), "Text": tidy(f), "On": f == m["Selected"]}
                         for n, f in enumerate(m["Found"], 1)]
-    elif screen == "halfway":
-        v = new_view(screen, "Let's finish your setup", "It stopped before it was done, so UW Guild isn't all there yet.",
-                     Note=UPDATE_NOTE, Primary=button("Finish setup", "next"))
-        v["Cards"] = [
-            {"Mark": "1", "Title": "Finish UW Guild", "Text": "Setup picks up where it stopped.", "Now": True},
-            {"Mark": "2", "Title": "Pick the rest", "Text": "Then you choose which of the guild's addons you want.",
-             "Now": False}]
     elif screen == "running":
         v = new_view(screen, "Close WoW first", "World of Warcraft Forever is open. Close the game, then press Try again.",
                      Note="If setup changes files while WoW runs, the game can load half an update.",
@@ -1803,22 +1776,21 @@ def stop_view(m: dict) -> dict:
         v = new_view("problem", "That didn't work", m["Error"], Primary=button("Try again", "retry"), Quiet=close,
                      Note="Check that your internet works, then press Try again. Still stuck? Whisper an officer in the game.")
     v["Art"] = True
-    if screen in ("app", "newer", "halfway") and m["State"].get("HasUndo"):      # never from a test copy: setup leaves it alone
+    if screen in ("app", "newer") and m["State"].get("HasUndo"):      # never from a test copy: setup leaves it alone
         v["Second"] = UNDO_BUTTON
     return v
 
 
 def view(m: dict) -> dict:
     """The model -> the screen to draw. In practice, every screen says so at the bottom."""
-    v = {"start": start_view, "pick": pick_view, "changes": changes_view, "get": get_view, "ready": ready_view,
+    v = {"start": start_view, "pick": pick_view, "ready": ready_view,
             "undo": undo_view, "undone": undone_view}.get(m["Screen"], stop_view)(m)
     if m["Practice"]:
-        if v["Name"] == "start":
-            v["Note"] = "In practice, UW Guild doesn't update itself."
         if v["Name"] == "ready":
-            v["Sub"] = "That was practice, so your game hasn't changed."
-            v["Facts"] = [f for f in v["Facts"] if f["Label"] != "Next, in the game"]
-        v["Step"] = "Practice, s" + v["Step"][1:] if v["Step"].startswith("Step ") else "Practice: your game isn't touched"
+            if not wanted(m):
+                v["Sub"] = "That was practice, so your game hasn't changed."
+            v["Facts"] = [f for f in v["Facts"] if f["Label"] not in ("Next, in the game", ASKS_WHERE)]
+        v["Step"] = "Practice: your game isn't touched"
     return v
 
 
@@ -1851,13 +1823,11 @@ window.uw { background-color: #120d0b; color: #f6ede1; font-family: "Barlow Semi
 .small { color: #cdbba6; font-size: 15@; }
 .sixteen { font-size: 16@; }
 .fact { font-size: 19@; }
-.number { color: #f08a48; font-weight: bold; font-size: 22@; }
 .heading { font-family: "Cinzel", serif; font-weight: bold; font-size: 30@; }
 .art { background: #1b1411 IMAGE_ART no-repeat center / cover; }
 .layout { background: #1b1411 IMAGE_LAYOUT no-repeat center / contain; border-radius: 6@; min-height: 187@; }
 .emblem { background: IMAGE_MARK no-repeat center / contain; min-width: 24@; min-height: 24@; }
 .card { background-color: #1b1411; border-radius: 8@; padding: 10@ 18@; }
-.card.now { background-color: #2a1f1a; }
 .act { border-radius: 6@; min-height: 44@; padding: 0 26@; font-weight: bold; background-color: #2a1f1a; }
 .act.go { background-color: #f08a48; color: #1a0f08; }
 .act.quiet { background-color: transparent; color: #cdbba6; font-weight: normal; padding: 0 14@; }
@@ -1878,8 +1848,8 @@ window.uw { background-color: #120d0b; color: #f6ede1; font-family: "Barlow Semi
 .tick { min-height: 42@; border-radius: 4@; }
 .box { min-width: 18@; min-height: 18@; border-radius: 4@; border: 2@ solid #7d6a5b; }
 .box label { color: transparent; font-size: 14@; font-weight: bold; }
-.tick:checked .box, .box.done { background-color: #f08a48; border-color: #f08a48; }
-.tick:checked .box label, .box.done label { color: #1a0f08; }
+.tick:checked .box { background-color: #f08a48; border-color: #f08a48; }
+.tick:checked .box label { color: #1a0f08; }
 .path { color: #f6ede1; }
 .path selection { background-color: #f08a48; color: #1a0f08; }
 .act:focus, .link:focus, .caption:focus, .option:focus, .side:focus, .tick:focus, .path:focus, .page:focus {
@@ -2016,6 +1986,8 @@ class Window:
             win.set_icon_name("applications-games")
 
         self.status = self.label("", "small")
+        self.status.set_ellipsize(self.Pango.EllipsizeMode.END)      # with set_lines: a long line never makes the window grow
+        self.status.set_lines(4)
         self.heading = self.label("", "heading")
         self.sub = self.label("", "large")
         self.page = self.vbox()
@@ -2111,8 +2083,8 @@ class Window:
 
         put(self.heading, 0)
         put(self.sub, 6)
-        for name, draw, above, gap in (("Options", self.options, 28, 10), ("Picks", self.picks, 18, 0),
-                                       ("Choices", self.choice, 20, 8), ("Cards", self.card, 28, 10),
+        for name, draw, above, gap in (("Options", self.options, 28, 10), ("Choices", self.choice, 20, 8),
+                                       ("Picks", self.picks, 18, 0), ("Cards", self.card, 18, 8),
                                        ("Lists", self.lines, 24, 10), ("Facts", self.fact, 30, 16)):
             if v[name]:
                 box = self.vbox(gap)
@@ -2157,15 +2129,13 @@ class Window:
             r.set_active(bool(o["On"]))
             if o["On"] or not self.first:
                 self.first = r
-            r.connect("toggled", lambda b, id_=o["Id"]: b.get_active() and (
-                self.act(id_) if id_ in ("whole", "only") else self.act("select", id_)))
+            r.connect("toggled", lambda b, id_=o["Id"]: b.get_active() and self.act("select", id_))
             box.pack_start(self.says(r, o["Title"] + ". " + o["Text"]), False, False, 0)
 
-    def tick_box(self, done: bool = False):
-        b = self.panel("box", *(["done"] if done else []))
+    def tick_box(self):
+        b = self.panel("box")
         b.set_valign(self.Gtk.Align.CENTER)
-        mark = self.Gtk.Label(label="\u2713")
-        b.pack_start(mark, True, True, 0)
+        b.pack_start(self.Gtk.Label(label="\u2713"), True, True, 0)
         return b
 
     def picks(self, box, v: dict) -> None:
@@ -2232,23 +2202,27 @@ class Window:
         row.pack_start(sides, False, False, 0)
         return self.in_card(row, 76 - 20)
 
-    def in_card(self, w, height: float = 0, now: bool = False):
-        card = self.panel("card", *(["now"] if now else []))
+    def in_card(self, w, height: float = 0):
+        card = self.panel("card")
         card.set_size_request(-1, self.px(height) if height else -1)
         card.pack_start(w, True, True, 0)
         return card
 
+    def link(self, spec: dict, says: str):
+        b = self.button("link")
+        b.set_label(spec["Text"])
+        b.uw_action = spec["Action"]
+        return self.says(b, says)
+
     def card(self, c: dict):
-        row = self.hbox(20)
-        if c["Mark"] == "tick":
-            mark = self.says(self.tick_box(done=True), c["Title"] + ": done")
-        else:
-            mark = self.label(c["Mark"], "number", wrap=False)
-            mark.set_xalign(0.5)
-            mark.set_size_request(self.px(22), -1)
-        row.pack_start(mark, False, False, 0)
+        """One line of what Install does, with its choice behind a link on the right."""
+        row = self.hbox(12)
         row.pack_start(self.pair(c["Title"], c["Text"]), True, True, 0)
-        return self.in_card(row, 92 - 20, c["Now"])
+        if c["Button"]:
+            b = self.link(c["Button"], c["Button"]["Text"] + ": " + c["Title"])
+            b.set_valign(self.Gtk.Align.CENTER)
+            row.pack_start(b, False, False, 0)
+        return self.in_card(row, 70 - 20)
 
     def lines(self, x: dict):
         b = self.vbox(6)
@@ -2275,11 +2249,9 @@ class Window:
         row.pack_start(b, True, True, 0)
         if not f["Button"]:
             return row
-        change = self.button("link")
-        change.set_label(f["Button"]["Text"])
-        change.uw_action = f["Button"]["Action"]
+        change = self.link(f["Button"], "Change the game folder")
         change.set_valign(self.Gtk.Align.END)
-        row.pack_start(self.says(change, "Change the game folder"), False, False, 0)
+        row.pack_start(change, False, False, 0)
         return row
 
     # What happens
@@ -2363,7 +2335,7 @@ class Window:
                 return
             step(self.model, "folder", path)
         # A tick or a choice only changes the footer: redrawing its row would take the keyboard focus away.
-        if action in ("whole", "only", "tick", "choose", "select"):
+        if action in ("tick", "choose", "select"):
             self.foot(view(self.model))
         else:
             self.now()

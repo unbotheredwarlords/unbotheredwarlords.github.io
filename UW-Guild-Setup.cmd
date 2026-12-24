@@ -1248,7 +1248,8 @@ function Get-UWMine($state) {
 }
 
 function Get-UWChoices($m) {
-  # The rows of "We found your own changes". Side is Keep until the member says otherwise.
+  # What setup found of theirs: a layout, another addon for the same job, files they edited. Side is Keep until they
+  # say otherwise.
   $rows = @()
   if ($m.Whole) {
     if ([string]$m.State.Layout -eq 'own' -and $m.Picks['EllesmereUI']) {
@@ -1291,20 +1292,15 @@ function Get-UWPicksToSave($m) {
   return @{ Addons = $addons; Layout = $layout }
 }
 
-function Get-UWSteps($m) {
-  # The screens this member goes through, for "Step 2 of 4".
-  $steps = @('start')
-  if ($m.Whole) { $steps += 'pick' }
-  if (@(Get-UWChoices $m).Count -gt 0) { $steps += 'changes' }
-  if (@(Get-UWWanted $m).Count -gt 0) { $steps += 'get' }
-  return $steps
+function Set-UWSides($m, [string]$side) {
+  # Everything of theirs at once: 'Keep' or 'Guild'.
+  foreach ($r in @(Get-UWChoices $m)) { Set-UWSide $m $r.Id $side }
 }
 
-function Get-UWStepText($m) {
-  $steps = @(Get-UWSteps $m)
-  $at = [array]::IndexOf($steps, [string]$m.Screen)
-  if ($at -lt 0 -or $steps.Count -lt 2) { return '' }
-  return "Step $($at + 1) of $($steps.Count)"
+function Set-UWSide($m, [string]$id, [string]$side) {
+  if ($id -eq 'layout') { $m.Layout = $side }
+  elseif ($id -eq 'files') { $m.Files = $side }
+  elseif ($id -like 'addon:*') { $m.Picks[$id.Substring(6)] = ($side -eq 'Guild') }
 }
 
 function Get-UWOpenScreen($state) {
@@ -1312,7 +1308,6 @@ function Get-UWOpenScreen($state) {
   $kind = [string]$state.Kind
   if ($kind -in @('app', 'dev', 'newer')) { return $kind }
   if ($state.Running) { return 'running' }
-  if ($kind -eq 'halfway') { return 'halfway' }
   return 'start'
 }
 
@@ -1376,22 +1371,16 @@ function Receive-UWAnswer($m, $answer) {
       if ($answer.SavedCopy) { $m.SavedCopy = [string]$answer.SavedCopy }
       # Whether the game reads what was picked depends on the copy that's there now, not the one from before.
       if ($null -ne $answer.Reads) { $m.State.Reads = [bool]$answer.Reads }
-      if ($m.Screen -eq 'halfway' -or ($m.Screen -eq 'running' -and $m.From -eq 'halfway')) {
-        Set-UWCall $m 'Get-UWState' 'finished'; return
-      }
-      if ($m.Whole) { Set-UWCall $m 'Set-UWPicks' 'saved'; return }
-      $m.Screen = 'ready'
+      if ([string]$m.State.Kind -eq 'halfway') { Set-UWCall $m 'Get-UWState' 'finished'; return }
+      Complete-UWInstall $m
     }
     'finished' {
-      # The half-done setup is whole again: on to the addons.
+      # A setup that had stopped halfway: only now can we see whether they had changed files of their own.
       $m.State = $answer
-      $m.Picks = Get-UWFirstPicks $answer
-      $m.Whole = $true; $m.From = 'start'; $m.Screen = 'pick'
+      if ([string]$m.Result.Result -eq 'kept') { $m.First = $answer; $m.Screen = 'start'; return }
+      Complete-UWInstall $m
     }
-    'saved' {
-      if (@(Get-UWWanted $m).Count -gt 0) { $m.PageOpened = $false; $m.Screen = 'get' } else { $m.Screen = 'ready' }
-    }
-    'got' { $m.State = $answer; $m.Screen = 'ready' }
+    'saved' { $m.Screen = 'ready' }
     'undo' { $m.Undo = $answer; $m.Screen = 'undo' }
     'undoing' {
       if ($answer.Running) { $m.Screen = 'running'; $m.Resume = 'undoing'; return }
@@ -1401,24 +1390,8 @@ function Receive-UWAnswer($m, $answer) {
   }
 }
 
-function Set-UWInstall($m) {
-  if ($m.Screen -ne 'running') { $m.From = $m.Screen }
-  Set-UWCall $m 'Get-UWState' 'install'
-}
-
-function Step-UWNext($m) {
-  # The primary button of the four steps.
-  $steps = @(Get-UWSteps $m)
-  switch ($m.Screen) {
-    'halfway' { Set-UWInstall $m }
-    'get' { Set-UWCall $m 'Get-UWState' 'got' }
-    default {
-      $at = [array]::IndexOf($steps, [string]$m.Screen)
-      $next = ''
-      if ($at -ge 0 -and $at + 1 -lt $steps.Count) { $next = $steps[$at + 1] }
-      if ($next -in @('pick', 'changes')) { $m.Screen = $next } else { Set-UWInstall $m }
-    }
-  }
+function Complete-UWInstall($m) {
+  if ($m.Whole) { Set-UWCall $m 'Set-UWPicks' 'saved' } else { $m.Screen = 'ready' }
 }
 
 function Step-UWModel($m, [string]$action, $value) {
@@ -1446,22 +1419,25 @@ function Step-UWModel($m, [string]$action, $value) {
       $m.Screen = $m.From
       Set-UWCall $m $m.Retry.Name $m.Retry.After
     }
-    'whole' { $m.Whole = $true }
-    'only' { $m.Whole = $false }
-    'tick' { $m.Picks[[string]$value.Folder] = [bool]$value.On }
-    'choose' {
-      $id = [string]$value.Id
-      if ($id -eq 'layout') { $m.Layout = [string]$value.Side }
-      elseif ($id -eq 'files') { $m.Files = [string]$value.Side }
-      elseif ($id -like 'addon:*') { $m.Picks[$id.Substring(6)] = ([string]$value.Side -eq 'Guild') }
+    'pick' { $m.Screen = 'pick' }
+    'whole' { $m.Whole = $true; $m.Picks = Get-UWFirstPicks $m.State; $m.Screen = 'start' }
+    'only' {
+      # Nothing but UW Guild. A tick on the list turns the rest on again.
+      foreach ($a in Get-UWCatalog) { if (-not (Test-UWHave $m.State $a.Folder)) { $m.Picks[$a.Folder] = $false } }
+      $m.Whole = $false; $m.Layout = 'Keep'; $m.Screen = 'start'
     }
-    'next' { Step-UWNext $m }
-    'back' {
-      $steps = @(Get-UWSteps $m)
-      $at = [array]::IndexOf($steps, [string]$m.Screen)
-      if ($at -gt 0) { $m.Screen = $steps[$at - 1] } else { $m.Screen = 'start' }
+    'tick' {
+      $m.Picks[[string]$value.Folder] = [bool]$value.On
+      $m.Whole = $true
     }
-    'skip' { $m.Screen = 'ready' }
+    'choose' { Set-UWSide $m ([string]$value.Id) ([string]$value.Side) }
+    'guilds' { Set-UWSides $m 'Guild' }
+    'mine' { Set-UWSides $m 'Keep' }
+    'next' {
+      if ($m.Screen -ne 'running') { $m.From = $m.Screen }
+      Set-UWCall $m 'Get-UWState' 'install'
+    }
+    'back' { $m.Screen = 'start' }
     'page' { $m.PageOpened = $true; $m.Ask = 'page' }
     'discord' { $m.Ask = 'discord' }
     'change' {
@@ -1503,131 +1479,107 @@ function New-UWView([string]$name, [string]$title, [string]$sub) {
   }
 }
 
-function Get-UWUpdateNote {
-  # Said before anything is installed (docs/house-style.md, rule 9): what keeps running, and how to stop it.
-  return 'UW Guild updates itself while WoW is closed. Stop that in the Start menu.'
-}
-
 function Get-UWStartView($m) {
-  $again = ([string]$m.State.Kind -in @('ours', 'changed')) -and ($m.Opened -eq 'again' -or $m.State.HasUndo)
-  $v = New-UWView 'start' "Play with the guild's setup" "Our Guild Master's addons, look and layout. Take what you like."
+  # The one screen most people see: what Install does, line by line, with every choice behind a link.
+  $kind = [string]$m.State.Kind
+  $filesStay = @(Get-UWMine $m.State).Count -gt 0 -and $m.Files -ne 'Guild'
+  $newest = $m.State.Latest -and [string]$m.State.Latest -eq [string]$m.State.Version
+  $v = New-UWView 'start' "Play with the guild's setup" "Our Guild Master's addons and look. Here's what Install does."
+  $v.Primary = New-UWButton 'Install' 'next'
   if ($m.State.Addons -and @(Get-UWCatalog | Where-Object { [string]$m.State.Addons[$_.Folder] -ne 'missing' }).Count -gt 0) {
-    $v.Sub = "Our Guild Master's addons, look and layout. What you already have stays yours."
+    $v.Sub = "Our Guild Master's addons and look. What you already have stays yours."
   }
-  if ($again) {
+  if ($kind -eq 'halfway') {
+    $v.Title = "Let's finish your setup"
+    $v.Sub = "It stopped before it was done, so UW Guild isn't all there yet."
+    $v.Primary = New-UWButton 'Finish setup' 'next'
+  } elseif ($kind -in @('ours', 'changed') -and ($m.Opened -eq 'again' -or $m.State.HasUndo)) {
     $v.Title = 'Change your setup'
     $v.Sub = 'UW Guild is on this PC. Update it, or change what you picked.'
-    if ($m.State.Latest -and [string]$m.State.Latest -eq [string]$m.State.Version) {
-      $v.Sub = 'UW Guild is on this PC and up to date. You can change what you picked.'
-    }
+    if ($newest) { $v.Sub = 'UW Guild is on this PC and up to date. You can change what you picked.' }
+    $v.Primary = New-UWButton 'Update' 'next'
+    if ($filesStay -or ($newest -and $m.Files -ne 'Guild')) { $v.Primary = New-UWButton 'Save' 'next' }
   }
   $v.Art = $true
-  $v.Options = @(
-    @{ Id = 'whole'; Title = 'The whole setup'; Text = 'UW Guild plus the addons and layout you pick next.'; On = [bool]$m.Whole },
-    @{ Id = 'only'; Title = 'Only UW Guild'; Text = "The guild's own addon. Nothing else changes."; On = (-not $m.Whole) })
+
+  $text = "The guild's own addon. It updates itself while WoW is closed."
+  if ($m.Practice) { $text = "The guild's own addon. In practice, it doesn't update itself." }
+  if ($filesStay) { $text = 'Yours stays as it is, so updates pause.' }
+  $v.Cards += @{ Title = 'UW Guild'; Text = $text; Button = $null }
+  if ($m.Whole -and (Get-UWPicksToSave $m).Layout -eq 'guild') {
+    $v.Cards += @{ Title = "The guild's look"; Text = 'You see it in the game before you keep it.'; Button = $null }
+  }
+  $names = @(Get-UWWanted $m | ForEach-Object { $_.Name })
+  $card = @{ Title = (Format-UWCount $names.Count 'more addon' 'more addons'); Button = (New-UWButton 'Choose' 'pick')
+    Text = "You get them next: $(Join-UWSome $names 3)." }
+  if ($names.Count -eq 1) { $card.Text = "You get it next: $($names[0])." }
+  if ($names.Count -eq 0) { $card.Title = 'No more addons'; $card.Text = 'You have all the ones you picked.' }
+  if (-not $m.Whole) { $card.Title = 'Only UW Guild'; $card.Text = 'No other addons. Your screen stays as it is.' }
+  $v.Cards += $card
+  $rows = @(Get-UWChoices $m)
+  $kept = @(Get-UWKept $m)
+  if ($kept.Count -gt 0) {
+    $v.Cards += @{ Title = 'Yours stays'; Text = "$(Format-UWFirst (Join-UWNames $kept))."
+      Button = (New-UWButton "Use the guild's" 'guilds') }
+  } elseif ($rows.Count -gt 0) {
+    $text = 'Yours stays in the game beside it.'
+    if (@($rows | Where-Object { $_.Id -eq 'files' }).Count -gt 0) { $text = 'We save a copy of your files first.' }
+    $v.Cards += @{ Title = "The guild's instead of yours"; Text = $text; Button = (New-UWButton 'Keep mine' 'mine') }
+  }
+
   $title = 'World of Warcraft Forever found'
   if ($m.Found.Count -gt 1) { $title = "$($m.Found.Count) World of Warcraft Forever folders found" }
   $v.Found = @{ Title = $title; Path = (Get-UWGameFolder $m.AddOns); Button = (New-UWButton 'Change' 'change') }
   if ($m.Practice) { $v.Found.Title = 'Practice folder'; $v.Found.Button = $null }      # never another folder from here
-  $v.Note = Get-UWUpdateNote
-  $v.Step = Get-UWStepText $m
-  $v.Primary = New-UWButton 'Next' 'next'
-  if (@(Get-UWSteps $m | Where-Object { $_ -in @('pick', 'changes') }).Count -eq 0) { $v.Primary = New-UWButton 'Install' 'next' }
-  if ($m.State.HasUndo) { $v.Second = New-UWButton 'Undo UW changes' 'undo' }
+  # Said before anything is installed (docs/house-style.md, rule 9): how to stop what keeps running.
+  $foot = @()
+  if ($m.State.HasUndo) { $v.Second = New-UWButton 'Undo UW changes' 'undo' } else { $foot += 'To undo later, open setup again.' }
+  if (-not $filesStay) { $foot += 'To stop updates, use the Start menu.' }
+  $v.Step = $foot -join ' '
   return $v
 }
 
 function Get-UWPickView($m) {
-  $v = New-UWView 'pick' 'Pick what you want' "It's all picked for you. Untick anything you don't want."
+  $v = New-UWView 'pick' 'Choose what goes in' "It's all picked for you. Untick anything you don't want."
+  $v.Choices = @(Get-UWChoices $m | Where-Object { $_.Id -notlike 'addon:*' })      # those have a tick below
+  if (@($v.Choices | Where-Object { $_.Id -eq 'files' }).Count -gt 0) {
+    $v.Note = "If you pick the guild's, we save a copy of your files first."
+  }
   foreach ($a in Get-UWCatalog) {
     $twin = Get-UWTwin $m.State $a.Folder
     $note = ''
     if (Test-UWHave $m.State $a.Folder) { $note = 'Already yours' } elseif ($twin) { $note = "You have $twin" }
     $v.Picks += @{ Folder = $a.Folder; Name = $a.Name; Does = $a.Does; Note = $note; On = [bool]$m.Picks[$a.Folder] }
   }
-  $v.Side = @{ Title = 'The guild layout'
+  $v.Side = @{ Title = "The guild's look"
     Text = "This is where things sit on your screen. You'll see it in the game before you keep it."
     Picture = "The guild's screen: health bars left and center, action bars at the bottom, map top right." }
-  $v.Step = Get-UWStepText $m
-  $v.Quiet = New-UWButton 'Back' 'back'
-  $v.Primary = New-UWButton 'Next' 'next'
+  $v.Second = New-UWButton 'Only UW Guild' 'only'
+  if (-not $m.Whole) { $v.Second = New-UWButton 'The whole setup' 'whole' }
+  $v.Primary = New-UWButton 'Use these' 'back'
   $v.Esc = 'back'
-  return $v
-}
-
-function Get-UWChangesView($m) {
-  $v = New-UWView 'changes' 'We found your own changes' "Yours stay, unless you pick the guild's."
-  $v.Choices = @(Get-UWChoices $m)
-  $v.Note = "If you pick the guild's, we save a copy of yours first. You can put it back any time."
-  $v.Step = Get-UWStepText $m
-  $v.Quiet = New-UWButton 'Back' 'back'
-  $v.Primary = New-UWButton 'Next' 'next'
-  $v.Esc = 'back'
-  return $v
-}
-
-function Get-UWResultText($m) {
-  switch ([string]$m.Result.Result) {
-    'kept' { return 'Yours stays as it is.' }
-    'newer' { return 'Yours is newer, so it stays.' }
-    'current' { if (-not $m.Updated) { return 'Already the newest.' } }
-  }
-  return 'Installed.'
-}
-
-function Get-UWGetView($m) {
-  $names = @(Get-UWWanted $m | ForEach-Object { $_.Name })
-  $v = New-UWView 'get' 'Now the other addons' 'UW Guild is in. The other addons come from their own authors.'
-  $open = New-UWButton 'Open the addon page' 'page'
-  $v.Note = 'Our addon page has a link to each one. Install them, then come back here.'
-  if ($m.SetPage) {
-    $v.Title = 'One click for the rest'
-    $v.Sub = 'UW Guild is in. The other addons come from their own authors, through CurseForge.'
-    $open = New-UWButton 'Open CurseForge' 'page'
-    $v.Note = "CurseForge opens on the guild's set. Press Install there, then come back here. " +
-      'It keeps them updated, and anything you unticked stays switched off.'
-  }
-  $title = 'Your other addons'
-  if ($names.Count -eq 1) { $title = 'Your other addon' }
-  $v.Cards = @(
-    @{ Mark = 'tick'; Title = 'UW Guild'; Text = (Get-UWResultText $m); Now = $false },
-    @{ Mark = [string]$names.Count; Title = $title; Text = "$(Join-UWNames $names)."; Now = $true })
-  $v.Step = Get-UWStepText $m
-  $v.Quiet = New-UWButton 'Skip for now' 'skip'
-  $v.Primary = $open
-  if ($m.PageOpened) {
-    $v.Quiet = $null
-    $v.Second = $open
-    $v.Primary = New-UWButton 'Next' 'next'
-  }
   return $v
 }
 
 function Get-UWKept($m) {
-  # What stayed theirs, for the last screen.
+  # What stays theirs.
   $kept = @()
   foreach ($r in @(Get-UWChoices $m)) {
     if ($r.Side -ne 'Keep') { continue }
     if ($r.Id -eq 'layout') { $kept += 'your layout' }
-    elseif ($r.Id -eq 'files') { $kept += (Format-UWCount @(Get-UWMine $m.State).Count 'file' 'files') }
+    elseif ($r.Id -eq 'files') { $kept += (Format-UWCount @(Get-UWMine $m.State).Count 'file you edited' 'files you edited') }
     else { $kept += $r.Title }
   }
   return $kept
 }
 
 function Get-UWReadyView($m) {
-  $v = New-UWView 'ready' "You're ready" 'Log in to WoW Forever. Your setup is waiting there.'
   $look = $m.Whole -and (Get-UWPicksToSave $m).Layout -eq 'guild'      # someone who keeps theirs isn't asked again
+  $v = New-UWView 'ready' "You're ready" 'Log in to WoW Forever. Your setup is waiting there.'
   if (-not $look) { $v.Sub = 'Log in to WoW Forever. UW Guild is waiting there.' }
-  $v.Art = $true
-  $new = @(Get-UWCatalog | Where-Object { $m.Whole -and $m.Picks[$_.Folder] -and (Test-UWHave $m.State $_.Folder) -and
-      -not (Test-UWHave $m.First $_.Folder) })
-  $added = @()
-  if ($m.Updated -and [string]$m.First.Kind -in @('none', 'halfway')) { $added += 'UW Guild' }
+  if ($m.Updated -and [string]$m.First.Kind -in @('none', 'halfway')) { $v.Facts += @{ Label = 'Added'; Text = 'UW Guild' } }
   elseif ($m.Updated) { $v.Facts += @{ Label = 'Updated'; Text = 'UW Guild' } }
   elseif ([string]$m.Result.Result -eq 'current') { $v.Facts += @{ Label = 'Already the newest'; Text = 'UW Guild' } }
-  if ($new.Count -gt 0) { $added += (Format-UWCount $new.Count 'addon' 'addons') }
-  if ($added.Count -gt 0) { $v.Facts = @(@{ Label = 'Added'; Text = (Join-UWNames $added) }) + @($v.Facts) }
   $left = @(Get-UWWanted $m | ForEach-Object { $_.Name })
   if ($left.Count -gt 0) { $v.Facts += @{ Label = 'Still to get'; Text = (Join-UWNames $left) } }
   $kept = @(Get-UWKept $m)
@@ -1641,9 +1593,22 @@ function Get-UWReadyView($m) {
     $v.Facts += @{ Label = 'Updates'; Text = "Windows didn't accept the automatic check. Open setup again to update." }
   }
   $v.Step = 'To undo later, open setup again.'
-  $v.Quiet = New-UWButton 'Our Discord' 'discord'
   $v.Second = New-UWButton 'Undo UW changes' 'undo'
   $v.Primary = New-UWButton 'Done' 'close'
+  $v.Quiet = New-UWButton 'Our Discord' 'discord'
+  $v.Art = ($left.Count -eq 0)
+  if ($left.Count -gt 0) {
+    $open = New-UWButton 'Open the addon page' 'page'
+    $v.Title = 'Now the other addons'
+    $v.Sub = 'They come from their own authors. Our addon page has a link to each one.'
+    if ($m.SetPage) {
+      $open = New-UWButton 'Open CurseForge' 'page'
+      $v.Title = 'One click for the rest'
+      $v.Sub = 'They come from their own authors. CurseForge opens on our set: press Install there, and it keeps them updated.'
+    }
+    # Opened once, the page's button steps back: there's nothing more to do here.
+    if ($m.PageOpened) { $v.Quiet = $open; $v.Quiet.Text = 'Open it again' } else { $v.Quiet = $v.Primary; $v.Primary = $open }
+  }
   return $v
 }
 
@@ -1681,8 +1646,8 @@ function Get-UWStopView($m) {
   $v = $null
   switch ($m.Screen) {
     'opening' {
-      $v = New-UWView 'opening' "Play with the guild's setup" "Our Guild Master's addons, look and layout. Take what you like."
-      $v.Primary = New-UWButton 'Next' ''
+      $v = New-UWView 'opening' "Play with the guild's setup" "Our Guild Master's addons and look."
+      $v.Primary = New-UWButton 'Install' ''
     }
     'nofolder' {
       $v = New-UWView 'nofolder' 'Where is WoW Forever?' "We couldn't find it on this PC. Pick your World of Warcraft folder."
@@ -1702,14 +1667,6 @@ function Get-UWStopView($m) {
       $v.Quiet = New-UWButton 'Back' 'back'
       $v.Primary = New-UWButton 'Use this folder' 'use'
       $v.Esc = 'back'
-    }
-    'halfway' {
-      $v = New-UWView 'halfway' "Let's finish your setup" "It stopped before it was done, so UW Guild isn't all there yet."
-      $v.Cards = @(
-        @{ Mark = '1'; Title = 'Finish UW Guild'; Text = 'Setup picks up where it stopped.'; Now = $true },
-        @{ Mark = '2'; Title = 'Pick the rest'; Text = "Then you choose which of the guild's addons you want."; Now = $false })
-      $v.Note = Get-UWUpdateNote
-      $v.Primary = New-UWButton 'Finish setup' 'next'
     }
     'running' {
       $v = New-UWView 'running' 'Close WoW first' 'World of Warcraft Forever is open. Close the game, then press Try again.'
@@ -1741,7 +1698,7 @@ function Get-UWStopView($m) {
     }
   }
   $v.Art = $true
-  if ($m.Screen -in @('app', 'newer', 'halfway') -and $m.State.HasUndo) {      # never from a test copy: setup leaves it alone
+  if ($m.Screen -in @('app', 'newer') -and $m.State.HasUndo) {      # never from a test copy: setup leaves it alone
     $v.Second = New-UWButton 'Undo UW changes' 'undo'
   }
   return $v
@@ -1751,12 +1708,11 @@ function Get-UWView($m) {
   # The model -> the screen to draw. In practice, every screen says so at the bottom.
   $v = Get-UWScreen $m
   if ($m.Practice) {
-    if ($v.Name -eq 'start') { $v.Note = "In practice, UW Guild doesn't update itself." }
     if ($v.Name -eq 'ready') {
-      $v.Sub = "That was practice, so your game hasn't changed."
+      if (@(Get-UWWanted $m).Count -eq 0) { $v.Sub = "That was practice, so your game hasn't changed." }
       $v.Facts = @($v.Facts | Where-Object { $_.Label -ne 'Next, in the game' })
     }
-    if ($v.Step -like 'Step *') { $v.Step = 'Practice, s' + $v.Step.Substring(1) } else { $v.Step = "Practice: your game isn't touched" }
+    $v.Step = "Practice: your game isn't touched"
   }
   return $v
 }
@@ -1765,8 +1721,6 @@ function Get-UWScreen($m) {
   switch ($m.Screen) {
     'start' { return (Get-UWStartView $m) }
     'pick' { return (Get-UWPickView $m) }
-    'changes' { return (Get-UWChangesView $m) }
-    'get' { return (Get-UWGetView $m) }
     'ready' { return (Get-UWReadyView $m) }
     'undo' { return (Get-UWUndoView $m) }
     'undone' { return (Get-UWUndoneView $m) }
@@ -1776,7 +1730,7 @@ function Get-UWScreen($m) {
 
 function Test-UWRedraw([string]$action) {
   # A tick or a choice only changes the footer: redrawing its row would take the keyboard focus away.
-  return ($action -notin @('whole', 'only', 'tick', 'choose', 'select'))
+  return ($action -notin @('tick', 'choose', 'select'))
 }
 
 function Get-UWFit([double]$workWidth, [double]$workHeight, [double]$textScale) {
@@ -1860,13 +1814,6 @@ function Get-UWXaml {
       <Setter Property="FontSize" Value="19"/>
       <Setter Property="LineHeight" Value="26"/>
     </Style>
-    <Style x:Key="Number" TargetType="TextBlock">
-      <Setter Property="Foreground" Value="{StaticResource Ember}"/>
-      <Setter Property="FontWeight" Value="Bold"/>
-      <Setter Property="FontSize" Value="22"/>
-      <Setter Property="HorizontalAlignment" Value="Center"/>
-      <Setter Property="VerticalAlignment" Value="Center"/>
-    </Style>
     <Style x:Key="Path" TargetType="TextBox">
       <Setter Property="Foreground" Value="{StaticResource Text}"/>
       <Setter Property="Background" Value="Transparent"/>
@@ -1913,6 +1860,7 @@ function Get-UWXaml {
     </Style>
     <Style x:Key="Link" TargetType="Button">
       <Setter Property="Foreground" Value="#ffa268"/>
+      <Setter Property="FontSize" Value="16"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
       <Setter Property="Template">
@@ -2064,12 +2012,14 @@ function Get-UWXaml {
                    TextWrapping="Wrap"/>
         <TextBlock x:Name="Sub" Style="{StaticResource Large}" Margin="0,8,0,0"/>
         <StackPanel x:Name="Options" Margin="0,30,0,0"/>
+        <StackPanel x:Name="Cards" Margin="0,18,0,0"/>
         <DockPanel x:Name="Found" Margin="0,16,0,0">
           <TextBlock x:Name="FoundTitle" DockPanel.Dock="Top" Style="{StaticResource Strong}" FontSize="16"/>
-          <Button x:Name="Change" DockPanel.Dock="Right" Style="{StaticResource Link}" FontSize="16" VerticalAlignment="Top"
+          <Button x:Name="Change" DockPanel.Dock="Right" Style="{StaticResource Link}" VerticalAlignment="Top"
                   AutomationProperties.Name="Change the game folder"/>
           <TextBlock x:Name="FoundPath" Style="{StaticResource Body}" FontSize="16"/>
         </DockPanel>
+        <StackPanel x:Name="Choices" Margin="0,22,0,0"/>
         <Grid x:Name="PickArea" Margin="0,20,0,0">
           <Grid.ColumnDefinitions>
             <ColumnDefinition x:Name="PickLeft" Width="520"/><ColumnDefinition Width="*"/>
@@ -2084,8 +2034,6 @@ function Get-UWXaml {
             <TextBlock x:Name="SideText" Style="{StaticResource Body}" Margin="0,4,0,0"/>
           </StackPanel>
         </Grid>
-        <StackPanel x:Name="Choices" Margin="0,22,0,0"/>
-        <StackPanel x:Name="Cards" Margin="0,30,0,0"/>
         <StackPanel x:Name="Lists" Margin="0,26,0,0"/>
         <StackPanel x:Name="Facts" Margin="0,34,0,0"/>
         <TextBlock x:Name="Note" Style="{StaticResource Body}" Margin="0,18,0,0" MaxWidth="640" HorizontalAlignment="Left"/>
@@ -2300,9 +2248,7 @@ function Add-UWOption($ui, $option) {
   $r.Tag = $option.Id
   $r.IsChecked = [bool]$option.On
   Set-UWName $r "$($option.Title). $($option.Text)"
-  $r.Add_Checked({
-      if ($this.Tag -in @('whole', 'only')) { Invoke-UWAction $UWUi $this.Tag $null } else { Invoke-UWAction $UWUi 'select' $this.Tag }
-    })
+  $r.Add_Checked({ Invoke-UWAction $UWUi 'select' $this.Tag })
   [void]$ui.Parts.Options.Children.Add($r)
 }
 
@@ -2368,43 +2314,37 @@ function Add-UWChoice($ui, $row) {
   $d = New-Object Windows.Controls.DockPanel
   [void]$d.Children.Add($box)
   [void]$d.Children.Add((New-UWPair $ui $row.Title $row.Text 'CardTitle'))
-  [void]$ui.Parts.Choices.Children.Add((New-UWCard $ui $d $false 76 8))
+  [void]$ui.Parts.Choices.Children.Add((New-UWCard $ui $d 76 8))
 }
 
-function New-UWCard($ui, $child, [bool]$now, [double]$height, [double]$gap) {
+function New-UWCard($ui, $child, [double]$height, [double]$gap) {
   $c = New-Object Windows.Controls.Border
   $c.CornerRadius = New-Object Windows.CornerRadius(8)
   $c.Padding = New-Object Windows.Thickness(18, 10, 18, 10)
   $c.Margin = New-Object Windows.Thickness(0, 0, 0, $gap)
   $c.MinHeight = $height
   $c.Background = $ui.Window.FindResource('Card')
-  if ($now) { $c.Background = $ui.Window.FindResource('CardOn') }
   $c.Child = $child
   return $c
 }
 
 function Add-UWCard($ui, $card) {
+  # One line of what Install does, with its choice behind a link on the right.
   $d = New-Object Windows.Controls.DockPanel
-  $mark = $null
-  $gap = 20
-  if ($card.Mark -eq 'tick') {
-    # A tick box nobody can press: the same orange tick as on the list.
-    $mark = New-Object Windows.Controls.CheckBox
-    $mark.Style = $ui.Window.FindResource('Tick')
-    $mark.IsChecked = $true
-    $mark.IsHitTestVisible = $false
-    $mark.Focusable = $false
-    Set-UWName $mark "$($card.Title): done"
-    $gap = 8                                                    # the style keeps 12 after its box
-  } else {
-    $mark = New-UWText $ui $card.Mark 'Number'
-    $mark.MinWidth = 22
+  if ($card.Button) {
+    $b = New-Object Windows.Controls.Button
+    $b.Style = $ui.Window.FindResource('Link')
+    $b.VerticalAlignment = 'Center'
+    $b.Margin = New-Object Windows.Thickness(12, 0, 0, 0)
+    $b.Content = $card.Button.Text
+    $b.Tag = $card.Button.Action
+    Set-UWName $b "$($card.Button.Text): $($card.Title)"
+    $b.Add_Click({ Invoke-UWAction $UWUi $this.Tag $null })
+    [Windows.Controls.DockPanel]::SetDock($b, 'Right')
+    [void]$d.Children.Add($b)
   }
-  $mark.Margin = New-Object Windows.Thickness(0, 0, $gap, 0)
-  [Windows.Controls.DockPanel]::SetDock($mark, 'Left')
-  [void]$d.Children.Add($mark)
   [void]$d.Children.Add((New-UWPair $ui $card.Title $card.Text 'CardTitle'))
-  [void]$ui.Parts.Cards.Children.Add((New-UWCard $ui $d ([bool]$card.Now) 92 10))
+  [void]$ui.Parts.Cards.Children.Add((New-UWCard $ui $d 70 8))
 }
 
 function Add-UWList($ui, $list) {
@@ -2415,7 +2355,7 @@ function Add-UWList($ui, $list) {
     $t.Margin = New-Object Windows.Thickness(0, 6, 0, 0)
     [void]$s.Children.Add($t)
   }
-  [void]$ui.Parts.Lists.Children.Add((New-UWCard $ui $s $false 0 10))
+  [void]$ui.Parts.Lists.Children.Add((New-UWCard $ui $s 0 10))
 }
 
 function Add-UWFact($ui, $fact) {
