@@ -404,6 +404,11 @@ footer p + p { margin-top: .4rem; }
 .way:hover { transform: translateY(-2px); border-color: var(--line-hi);
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--gold) 18%, transparent), 0 12px 28px var(--shade-1), 0 0 0 1px var(--glow-1); }
 .way h3 { font-size: var(--fs-h3); margin-bottom: var(--s-4); }
+.way h2 { font: 700 var(--fs-h3)/1.25 var(--sans); letter-spacing: .005em; text-align: left; margin: 0 0 var(--s-4); }
+.join-after { margin-top: var(--s-6); }
+.join-after h2 { font-size: var(--fs-h3); text-align: left; margin-bottom: var(--s-2); }
+.join-after > * + h2 { margin-top: var(--s-5); }
+.join-after ul { margin: 0; padding-left: 1.2rem; display: grid; gap: var(--s-2); }
 .way ol { list-style: none; padding: 0; margin: 0; counter-reset: step; display: grid; gap: var(--s-4);
   grid-template-columns: minmax(0, 1fr); }
 .way li { counter-increment: step; position: relative; padding-left: 2.75rem; min-height: 1.9rem; color: var(--muted);
@@ -412,13 +417,22 @@ footer p + p { margin-top: .4rem; }
   display: grid; place-items: center; font: 900 .95rem/1 var(--display); color: var(--ember-ink);
   background: radial-gradient(circle at 35% 30%, var(--ember-100), var(--ember) 60%, var(--ember-700));
   box-shadow: 0 0 12px var(--glow-2); transition: transform .2s ease, box-shadow .2s ease; }
+.way ul { margin: var(--s-3) 0; padding-left: 1.2rem; display: grid; gap: var(--s-2); }   /* facts, not steps: dots, no numbers */
+.way ul li { padding-left: 0; min-height: 0; }
+.way ul li::before { content: none; }
+/* privacy.html: plain facts, so a page title and full-strength text */
+.page-keeps h1 { font-size: var(--fs-title); text-wrap: balance; }
+.page-keeps .lead { margin-inline: auto; }
+.page-keeps .way li { color: var(--text); }
+.page-keeps .way p + p { margin-top: var(--s-3); }
+.page-keeps .join-after p { margin-bottom: var(--s-2); }
 .way li:hover::before { transform: scale(1.08); box-shadow: 0 0 18px var(--glow-3); }
 @media (max-width: 45.99rem) {   /* phones and large text: a slimmer card edge and number, so a word fits its line */
   .way { padding: 1.2rem min(1rem, 4.5vw); }
-  .way li { padding-left: 2.2rem; min-height: 1.6rem; }
+  .way ol li { padding-left: 2.2rem; min-height: 1.6rem; }
   .way li::before { width: 1.6rem; height: 1.6rem; font-size: .85rem; top: .1rem; }
 }
-@media (max-width: 22rem) { .way { padding-inline: min(1rem, 3.5vw); } .way li { padding-left: min(1.9rem, 17vw); }
+@media (max-width: 22rem) { .way { padding-inline: min(1rem, 3.5vw); } .way ol li { padding-left: min(1.9rem, 17vw); }
   /* at 200% text a command also takes the room under its number, so its longest word is whole */
   .way li .cmd { --out: min(0px, 22vw - 3.8rem); margin-left: var(--out); max-width: calc(100% - var(--out)); } }
 /* A jump to #join, #in-game or #discord lands below the sticky bar. */
@@ -502,6 +516,9 @@ footer a { padding-block: .35rem; }
 .foot-nav { margin-bottom: var(--s-4); padding-bottom: var(--s-4); border-bottom: 1px solid var(--line); }
 .foot-nav ul { justify-content: center; }
 .foot-nav li a { color: var(--muted); }
+@media (max-width: 30rem) {   /* six words on one line of a 360 px phone */
+  .foot-nav li a { padding-inline: .42rem; }
+  .foot-nav li a[aria-current="page"], .foot-nav li a:hover { background-size: calc(100% - .84rem) 2px; background-position-x: .42rem; } }
 
 /* Icons: one family, drawn from scripts/site_icons.py (Lucide), gold on the tile; the stylesheet gives the size. */
 .icon { display: block; width: 1.5rem; height: 1.5rem; }
