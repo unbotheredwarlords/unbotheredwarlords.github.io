@@ -16,8 +16,7 @@ exit /b %errorlevel%
 #     new UW_Guild folder in (the old one comes back if anything fails);
 #   - registers a task for this Windows user (no admin) that checks once an hour, and installs an update only while
 #     WoW Forever is closed, so the game never loads half an update.
-#   - names the guild kit's main addons missing from AddOns, and opens their CurseForge pages in your browser only if
-#     you press O (fixed https addresses written below, never one from the network).
+#   - names the guild kit's main addons missing from AddOns, with our addon page's address. It never opens a web page.
 # It never touches WTF (your settings and progress), never downgrades, never downloads or runs any program, and
 # never updates itself: a new version of this setup is a new download. Its own files live in
 # %LOCALAPPDATA%\UW-Guild (copy of this script, settings, log). Remove it with the Start menu's
@@ -56,17 +55,14 @@ $MAX_UNPACKED = 60MB
 # the zip's SHA-256, so a push to the site repo without that key can't reach any install (red team, 8 Nov 2026).
 # Made 8 Nov 2026 on the officer PC (scripts/New-SiteKey.ps1, 3072-bit). Empty would mean hash checks only, and no task.
 $PUBKEY = "<RSAKeyValue><Modulus>vKrTz422+MtsdZWaacw7a9rs22gmMvEOKfyaUnFdWLeoJJL2RaKEiOAvAIfu5l08HZADSBEd3m/tdIPqOYalv9NVo6ThuqOSVJgbHvK5PHCTmIbCIxt6q3miXHsL0OL8wAL8rEOwXUaux5tnyiehij7ZZXhycVh0AkBNGRVaUnc+C5eS15Ku7kbDrX9a9RTvWUeoUF4kxboAVQQ7hnRx+ArqZNMnFDnKbwJrTYwoa1se42hr+4mbZoONzoYauHPleqAI102ysNb/TllJwO7G0hlHCU6j0PoW5Vt1yHjK2u5h01xf+O/tJ7y4gbdSX7pyo1muRUwEKf1+i04TfocVMVYWCM2fiaRj5CZezNl88QxceyCyvXCDClavTWYHmjWx6Ces/V/B1ejfRBJL4xQaeKVCablvnT7JaQCtRnJDuRWmZbrHodSnXO7EVj/SRtOa2fNko6xCjuR7Fz6IRZAThGE91vLRmGp9ybwfUzBvTiuPpm8RhG1dlU+vTrOJSEPx</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>"
-# The kit's Everyone addons (ns.KIT, UW_Guild/Core.lua; bot/uwbot/layout.py), by AddOns folder: what each is for, and
-# its CurseForge page. The only addresses this setup ever opens, and only on a key press (coordinator, 16 Nov 2026: a
-# narrow exception to "no Start-Process", hardening's to sign off). The rest of the kit is /uw kit's in game, so a
-# newcomer isn't swamped.
-$KIT_PAGES = [ordered]@{
-  "EllesmereUI"           = @("the whole interface", "https://www.curseforge.com/wow/addons/ellesmereui")
-  "OpenMap"               = @("world map", "https://www.curseforge.com/wow/addons/openmap")
-  "ForeverDungeonJournal" = @("dungeon and raid journal", "https://www.curseforge.com/wow/addons/dungeonjournal")
-  "DialogueUI"            = @("quest text", "https://www.curseforge.com/wow/addons/dialogueui")
+# The kit's Everyone addons (ns.KIT), by AddOns folder: name and what it's for. Only listed, never opened (Louis, 24 Dec
+# 2026, on four pages opening at once: "so clunky"). The rest of the kit is /uw kit's in game, so a newcomer isn't swamped.
+$KIT = [ordered]@{
+  "EllesmereUI"           = @("EllesmereUI", "the whole interface")
+  "OpenMap"               = @("OpenMap", "world map")
+  "ForeverDungeonJournal" = @("Forever Dungeon Journal", "dungeon and raid journal")
+  "DialogueUI"            = @("DialogueUI", "quest text")
 }
-$script:KitMissing = @()
 $VERSION_RX = '^(\d{4})\.(\d{2})\.(\d{2})(?:\.(\d{4}))?-([0-9a-f]{7})$'
 
 if ($TestRun) {
@@ -99,47 +95,15 @@ function Done([int]$code) {
   # Success closes by itself (one click in all: the download); a problem waits, so it can be read.
   if (-not $Quiet) {
     Write-Host ""
-    if ($code -eq 0 -and $script:KitMissing.Count -gt 0) { OfferKitPages }
-    elseif ($code -eq 0) { Write-Host "This window closes in 20 seconds."; Start-Sleep -Seconds 20 }
+    if ($code -eq 0) { Write-Host "This window closes in 20 seconds."; Start-Sleep -Seconds 20 }
     else { Read-Host "Press Enter to close" | Out-Null }
   }
   exit $code
 }
 
-# The same 20 seconds, but a press of O in them opens the missing addons' pages. No key needed: it closes anyway.
-# Hardening's conditions (16 Nov 2026): keys typed before the line shows are drained first, so only a press after it
-# counts (O or o, read without echo); one press opens each missing page once, at most the three; a page that won't open
-# prints its address instead. Never with -Quiet or under the task (Done skips all of this there).
-function OfferKitPages {
-  try { while ([Console]::KeyAvailable) { [void][Console]::ReadKey($true) } } catch { Start-Sleep -Seconds 20; return }
-  Write-Host "Press O in the next 20 seconds to open these pages. This window closes by itself."
-  $until = [DateTime]::UtcNow.AddSeconds(20)
-  while ([DateTime]::UtcNow -lt $until) {
-    $key = $null
-    try { if ([Console]::KeyAvailable) { $key = [Console]::ReadKey($true) } } catch { Start-Sleep -Seconds 20; return }
-    if ($key -and $key.Key -eq [ConsoleKey]::O) {
-      $opened = @{}
-      $any = $false
-      foreach ($name in @($script:KitMissing | Select-Object -First 4)) {
-        if ($opened.ContainsKey($name) -or -not $KIT_PAGES.Contains($name)) { continue }
-        $opened[$name] = $true
-        $page = $KIT_PAGES[$name][1]
-        try {
-          if ($page -match '^https://www\.curseforge\.com/wow/addons/[a-z0-9-]+$') { Start-Process -FilePath $page }
-          $any = $true
-        } catch { Write-Host ("Couldn't open it: " + $page) }
-      }
-      if ($any) { Write-Host "Opened. On each page, pick the Forever file." }
-      Start-Sleep -Seconds 5
-      return
-    }
-    Start-Sleep -Milliseconds 200
-  }
-}
-
 function MissingKit([string]$addonsDir) {
   $out = @()
-  foreach ($name in $KIT_PAGES.Keys) {
+  foreach ($name in $KIT.Keys) {
     $has = Test-Path -LiteralPath (Join-Path $addonsDir $name) -PathType Container
     if (-not $has -and $name -eq "OpenMap") {
       $has = Test-Path -LiteralPath (Join-Path $addonsDir "Leatrix_Maps") -PathType Container
@@ -585,11 +549,14 @@ if ($result -eq "updated" -and -not $Quiet) {
 }
 if (-not $Quiet -and $result -ne "newer") {
   # No @() around it: MissingKit returns ,$out, so @() would make one item of every name (24 Dec 2026).
-  $script:KitMissing = MissingKit $dir
-  if ($script:KitMissing.Count -gt 0) {
+  $missing = MissingKit $dir
+  if ($missing.Count -gt 0) {
     Say ""
-    Say "Also recommended for the guild's kit:"
-    foreach ($name in $script:KitMissing) { Say ("  " + $name + ", " + $KIT_PAGES[$name][0] + ": " + $KIT_PAGES[$name][1]) }
+    $done = ""
+    if ($result -eq "updated") { $done = "UW Guild is installed. " }
+    Say ($done + "The guild also uses these, and you don't have them yet:")
+    foreach ($name in $missing) { Say ("  " + $KIT[$name][0] + ": " + $KIT[$name][1]) }
+    Say "Get them here: https://unbotheredwarlords.github.io/addon"
   }
 }
 # Last on every path a person sees (Louis 22 Nov: all roads lead to Discord, never required).

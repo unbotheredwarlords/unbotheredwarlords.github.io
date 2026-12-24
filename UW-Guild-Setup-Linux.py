@@ -12,7 +12,7 @@
 #     anything fails);
 #   - turns on a systemd timer for your user (no sudo) that checks once an hour, and installs an update only while
 #     WoW Forever is closed, so the game never loads half an update;
-#   - lists the guild kit's main addons missing from AddOns, with their CurseForge pages.
+#   - lists the guild kit's main addons missing from AddOns, with our addon page's address. It never opens a web page.
 # It never touches WTF (your settings and progress), never downgrades, never downloads or runs any program, and never
 # updates itself: a new version of this setup is a new download. Its own files live in ~/.local/share/uw-guild (copy of
 # this script, settings, log). Remove it with your app menu's "Stop UW Guild addon automatic updates", or run this file
@@ -91,19 +91,18 @@ def log(text: str) -> None:
         pass
 
 
-# The kit's Everyone addons (ns.KIT; the Windows setup's $KIT_PAGES), by AddOns folder. Here they are only listed:
-# most terminals open an address on a click, and the setup starts no browser.
-KIT_PAGES = {
-    "EllesmereUI": ("the whole interface", "https://www.curseforge.com/wow/addons/ellesmereui"),
-    "OpenMap": ("world map", "https://www.curseforge.com/wow/addons/openmap"),
-    "ForeverDungeonJournal": ("dungeon and raid journal", "https://www.curseforge.com/wow/addons/dungeonjournal"),
-    "DialogueUI": ("quest text", "https://www.curseforge.com/wow/addons/dialogueui"),
+# The kit's Everyone addons (ns.KIT; the Windows setup's $KIT), by AddOns folder: name and what it's for. Only listed.
+KIT = {
+    "EllesmereUI": ("EllesmereUI", "the whole interface"),
+    "OpenMap": ("OpenMap", "world map"),
+    "ForeverDungeonJournal": ("Forever Dungeon Journal", "dungeon and raid journal"),
+    "DialogueUI": ("DialogueUI", "quest text"),
 }
 
 
 def missing_kit(addons: Path) -> list[str]:
     out = []
-    for name in KIT_PAGES:
+    for name in KIT:
         if (addons / name).is_dir():
             continue
         if name == "OpenMap" and (addons / "Leatrix_Maps").is_dir():
@@ -756,9 +755,11 @@ def main(argv: list[str] | None = None) -> None:
         missing = missing_kit(addons)
         if missing:
             say()
-            say("Also recommended for the guild's kit (pick the Forever file on each page):")
+            installed = "UW Guild is installed. " if result == "updated" else ""
+            say(installed + "The guild also uses these, and you don't have them yet:")
             for name in missing:
-                say("  " + name + ", " + KIT_PAGES[name][0] + ": " + KIT_PAGES[name][1])
+                say("  " + KIT[name][0] + ": " + KIT[name][1])
+            say("Get them here: https://unbotheredwarlords.github.io/addon")
     # Last on every path a person sees (Louis 22 Nov: all roads lead to Discord; 23 Nov: raids need it).
     if not args.quiet:
         say()
