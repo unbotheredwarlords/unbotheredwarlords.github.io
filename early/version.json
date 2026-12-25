@@ -1,15 +1,15 @@
 {
-  "version": "2026.12.25.0527-c2b634b",
-  "released": "2026-12-25T05:27Z",
-  "addon_commit": "c2b634b",
-  "site_commit": "8feedc7",
+  "version": "2026.12.25.0552-79db29f",
+  "released": "2026-12-25T05:52Z",
+  "addon_commit": "79db29f",
+  "site_commit": "1b9c10b",
   "zip": "UW_Guild.zip",
-  "zip_bytes": 1203979,
-  "zip_sha256": "dd5cf043d6a304b72d053e87690697c9055f6ef7adbbc81678b667ddcb940283",
-  "files": "3f24e8b2e7b4b8ee",
+  "zip_bytes": 1204343,
+  "zip_sha256": "4aed14e24e9498528cd1cf87ddb33dea3a16148294e85be1d77ccbd46548793c",
+  "files": "2e753f4f498b1fe7",
   "interface": [
     16001
   ],
-  "known_sha256": "7566af85acf04180284cf5926bc175a263a73715fd85222310539099fac64d19",
+  "known_sha256": "0b79054babbd7d7a20ca52233f505976e483fd91454d62454b93a66300b7395d",
   "look_sha256": "fac41b72cd84b3cad60d55da5622f5af4773fed0e8aa4d1e53abcd516acdedfe"
 }
