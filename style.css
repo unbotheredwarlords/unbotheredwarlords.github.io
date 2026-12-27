@@ -769,6 +769,11 @@ footer a { padding-block: .35rem; }
 @media (max-width: 45.99rem) {
   .sim-tabs, .sim-acts { display: flex; }
 }
+/* On an upright phone the picture stays on screen while its buttons, listed under it, are pressed. */
+@media (max-width: 45.99rem) and (orientation: portrait) {
+  .sim { overflow: clip; }
+  .sim-view { position: sticky; top: 0; z-index: 1; }
+}
 /* Another computer? Mac, Linux and Windows by hand as tabs, with no script: a tab is a link to its panel, and the
    panel the address points at (:target) is the one shown; with none, the first. The hero's links land on the same
    panels. */
