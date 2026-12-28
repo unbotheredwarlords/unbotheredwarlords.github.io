@@ -55,25 +55,25 @@
       <li>In WoW: <strong>Esc &gt; Macros &gt; New</strong>. Type a name, pick the question mark icon, press <strong>Okay</strong>.</li>
       <li>Click the big empty box, press <strong>Ctrl+V</strong> (Mac: Cmd+V), then <strong>Save</strong>. Drag the icon to your bar.</li>
     </ol>
-    <p class="mac-how mac-phone">WoW isn't on your phone. On the computer you play on, go to <strong>unbotheredwarlords.github.io/macros</strong>.</p>
+    <p class="mac-how mac-phone">These are easiest to copy on the computer you play on. Open <strong>unbotheredwarlords.github.io/macros</strong> there.</p>
     <h3 class="mac-more">Start here</h3>
     <p class="mac-how mac-keys">The boxes show the key we'd give each one. Any key works.</p>
     <ul class="mac-list">
       <li class="mac mac-easy">
-        <kbd class="mac-key">1</kbd><div class="mac-what"><h3>Easy Strike</h3><p>Wrath (Alt: Starfire). Cat: Claw (Alt: Shred), and Pounce in Stealth (Alt: Ravage). Bear: Maul.<span class="mac-fixed">Fixed 28 Dec. Copied it before? Copy it again.</span></p></div>
+        <kbd class="mac-key">1</kbd><div class="mac-what"><h3>Easy Strike</h3><p>This casts Wrath, Claw in Cat Form, Pounce from Prowl, or Maul in Bear Form. Hold Alt for Starfire, Shred or Ravage.<span class="mac-fixed">Fixed 28 Dec. Copied it before? Copy it again.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Strike">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /startattack [bonusbar:1,nostealth][bonusbar:3]
 /cast [bonusbar:3] Maul; [stealth,mod:alt,known:6785] Ravage; [stealth,known:9005] Pounce; [bonusbar:1,mod:alt] Shred; [bonusbar:1] Claw; [mod:alt] Starfire; Wrath</code></pre><p>Shred requires standing behind your target; Maul replaces your next white swing, so watch your Bear rage.</p></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">2</kbd><div class="mac-what"><h3>Easy Heal <span class="mac-from">level 4</span></h3><p>Rejuvenation on a friend or you, Moonfire on a foe. Alt: Healing Touch on you. Cat Rake, Bear Swipe. <span class="muted">Moonfire and Rejuvenation are learned at level 4.</span></p></div>
+        <kbd class="mac-key">2</kbd><div class="mac-what"><h3>Easy Heal <span class="mac-from">level 4</span></h3><p>This casts Rejuvenation on a friend, Moonfire on an enemy, Rake in Cat Form, or Swipe in Bear Form. Hold Alt to heal yourself. <span class="muted">Moonfire and Rejuvenation are learned at level 4.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Heal">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /use [bonusbar:3,mod:alt,known:16979]Feral Charge (Bear);[bonusbar:3]Swipe;[bonusbar:1,mod:alt]Ferocious Bite;[bonusbar:1]Rake;[mod:alt,@player]Healing Touch;[harm,nodead]Moonfire;[@mouseover,help,nodead][help,nodead][@player]Rejuvenation</code></pre><p>In Cat, Alt is Ferocious Bite. In Bear, Alt is Feral Charge: it leaps you at your target.</p></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">3</kbd><div class="mac-what"><h3>Easy Cleanse <span class="mac-from">level 24</span></h3><p>Remove Curse on a friend or you. <span class="muted">Remove Curse is learned at level 24.</span></p></div>
+        <kbd class="mac-key">3</kbd><div class="mac-what"><h3>Easy Cleanse <span class="mac-from">level 24</span></h3><p>This removes a curse from a friend, or from you. <span class="muted">Remove Curse is learned at level 24.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Cleanse">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [nomod,@mouseover,help,nodead][nomod,help][nomod,@player] Remove Curse
@@ -81,7 +81,7 @@
 /cast [known:2893,@mouseover,help,nodead][known:2893,help][known:2893,@player] Abolish Poison; [@mouseover,help,nodead][help][@player] Cure Poison</code></pre></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">Q</kbd><div class="mac-what"><h3>Bash <span class="mac-from">level 14</span></h3><p>Shifts to Bear if not in it, then Bashes your focus (Alt), mouseover, or target. <span class="muted">Bash is learned at level 14; Dire Bear Form at 40 takes Bear Form's place, so the macro names both.</span></p></div>
+        <kbd class="mac-key">Q</kbd><div class="mac-what"><h3>Bash <span class="mac-from">level 14</span></h3><p>This shifts you into Bear Form if needed and Bashes the enemy under your mouse, or your target. Hold Alt to Bash your focus. <span class="muted">Bash is learned at level 14; Dire Bear Form at 40 takes Bear Form's place, so the macro names both.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Bash">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Bash
 /cast [nobonusbar:3,known:9634] !Dire Bear Form; [nobonusbar:3] !Bear Form
@@ -89,7 +89,7 @@
 /cast [mod:alt,@focus,harm,nodead][@mouseover,harm,nodead][harm,nodead] Bash</code></pre><p>From another form the first press only shifts: press again. Without Furor, wait for rage. A stun, not an interrupt. Idea from <a href="https://us.forums.blizzard.com/en/wow/t/totally-pawesome-druid-macros-tested-in-beta-and-ready-for-classic/255251">Bleu on the Blizzard forums</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Druid/Macros">almarsguides.com</a>, <a href="https://www.skill-capped.com/wowarticles/forever/guides/feral-druid-pvp-guide/macros/">skill-capped.com</a>.</p></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">E</kbd><div class="mac-what"><h3>Easy Save</h3><p>Barkskin. Before Barkskin at 44: Nature's Swiftness and Healing Touch on a friend or you.</p></div>
+        <kbd class="mac-key">E</kbd><div class="mac-what"><h3>Easy Save</h3><p>This casts Barkskin. Before level 44, it casts Nature's Swiftness and Healing Touch on a friend or you instead.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Save">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /stopcasting [nomod,known:22812]
@@ -102,14 +102,14 @@
     <h3 class="mac-more">Leveling</h3>
     <ul class="mac-list">
       <li class="mac">
-        <div class="mac-what"><h3>Healing Touch</h3><p>Leaves your form and Healing Touches your mouseover, friendly target, or you; Alt for you.</p></div>
+        <div class="mac-what"><h3>Healing Touch</h3><p>This casts Healing Touch on the friend under your mouse, your friendly target, or you. It leaves your form first. Hold Alt to heal yourself.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Healing Touch">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Healing Touch
 /cancelform
 /cast [mod:alt,@player][@mouseover,help,nodead][help,nodead][@targettarget,help,nodead][@player] Healing Touch</code></pre><p>Going back into a form costs mana. It casts your highest rank; write Healing Touch(Rank 4) for a cheaper one. Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Druid/Macros">almarsguides.com</a>, <a href="https://www.briankoponen.com/world-warcraft-classic-druid-macros/">briankoponen.com</a>, <a href="https://us.forums.blizzard.com/en/wow/t/totally-pawesome-druid-macros-tested-in-beta-and-ready-for-classic/255251">Bleu on the Blizzard forums</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Maul <span class="mac-from">level 10</span></h3><p>Queues Maul as a rage dump and starts attacking; hold Alt to cancel a queued Maul.</p></div>
+        <div class="mac-what"><h3>Maul <span class="mac-from">level 10</span></h3><p>This queues Maul to spend rage and starts attacking. Hold Alt to cancel a queued Maul.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Maul">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Maul
 /stopcasting [mod:alt]
@@ -117,21 +117,21 @@
 /cast [nomod] Maul</code></pre><p>Spamming Maul at low rage starves your Bear bar. Without enough rage when the swing lands, it stays a plain hit. Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Druid/Macros">almarsguides.com</a>, <a href="https://us.forums.blizzard.com/en/wow/t/totally-pawesome-druid-macros-tested-in-beta-and-ready-for-classic/255251">Bleu on the Blizzard forums</a>, <a href="https://www.warcrafttavern.com/wow-classic/guides/druid-macros/">warcrafttavern.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Opener <span class="mac-from">level 24</span></h3><p>In Prowl it Pounces, Alt for Ravage; out of it, Rake, Alt for Shred. Starts swings after.<span class="mac-fixed">Fixed 28 Dec. Copied it before? Copy it again.</span></p></div>
+        <div class="mac-what"><h3>Opener <span class="mac-from">level 24</span></h3><p>In Prowl this Pounces, or Ravages with Alt. Out of Prowl it uses Rake, or Shred with Alt, and starts attacking.<span class="mac-fixed">Fixed 28 Dec. Copied it before? Copy it again.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Opener">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /startattack [nostealth]
 /cast [mod:alt,stealth,known:6785] Ravage; [mod:alt] Shred; [stealth,known:9005] Pounce; Rake</code></pre><p>Ravage and Shred work only from behind the target; from the front the Alt press fails. Idea from <a href="https://icy-veins.com/wow-classic/classic-guide-to-druids-best-macros">icy-veins.com</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Druid/Macros">almarsguides.com</a>, <a href="https://us.forums.blizzard.com/en/wow/t/totally-pawesome-druid-macros-tested-in-beta-and-ready-for-classic/255251">Bleu on the Blizzard forums</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Rejuvenation <span class="mac-from">level 4</span></h3><p>Leaves your form and Rejuvenates your mouseover, friendly target, or you; Alt for you.</p></div>
+        <div class="mac-what"><h3>Rejuvenation <span class="mac-from">level 4</span></h3><p>This casts Rejuvenation on the friend under your mouse, your friendly target, or you. It leaves your form first. Hold Alt to heal yourself.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Rejuvenation">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Rejuvenation
 /cancelform
 /cast [mod:alt,@player][@mouseover,help,nodead][help,nodead][@targettarget,help,nodead][@player] Rejuvenation</code></pre><p>A second Rejuvenation on the same person replaces the first; it doesn't stack. Idea from <a href="https://www.briankoponen.com/world-warcraft-classic-druid-macros/">briankoponen.com</a>, <a href="https://us.forums.blizzard.com/en/wow/t/totally-pawesome-druid-macros-tested-in-beta-and-ready-for-classic/255251">Bleu on the Blizzard forums</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Powershift <span class="mac-from">level 20</span></h3><p>Leaves Cat Form and forces Cat Form back on, to break roots and slows.</p></div>
+        <div class="mac-what"><h3>Powershift <span class="mac-from">level 20</span></h3><p>This leaves Cat Form and goes straight back into it, which breaks roots and slows.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Powershift">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Cat Form
 /cancelform
@@ -139,14 +139,14 @@
 /startattack [combat,harm,nodead]</code></pre><p>Press off the global cooldown with mana to spare; pressing mid-GCD still drops form until your next tap. Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Druid/Macros">almarsguides.com</a>, <a href="https://us.forums.blizzard.com/en/wow/t/totally-pawesome-druid-macros-tested-in-beta-and-ready-for-classic/255251">Bleu on the Blizzard forums</a>, <a href="https://icy-veins.com/wow-classic/classic-guide-to-druids-best-macros">icy-veins.com</a>, <a href="https://www.warcrafttavern.com/wow-classic/guides/druid-macros/">warcrafttavern.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Prowl <span class="mac-from">level 20</span></h3><p>Shifts to Cat Form if not in it and Prowls; pressing it again never drops stealth.</p></div>
+        <div class="mac-what"><h3>Prowl <span class="mac-from">level 20</span></h3><p>This shifts you into Cat Form if needed and Prowls. Pressing it again never takes you out of Prowl.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Prowl">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Prowl
 /cast [nobonusbar:1] !Cat Form
 /cast !Prowl</code></pre><p>From another form the first press only shifts; press again to prowl. Prowl can't start in combat. Idea from <a href="https://icy-veins.com/wow-classic/classic-guide-to-druids-best-macros">icy-veins.com</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Druid/Macros">almarsguides.com</a>, <a href="https://warcraft.wiki.gg/wiki/Useful_macros_for_druids">warcraft.wiki.gg</a> (CC BY-SA 4.0), <a href="https://camelot.allakhazam.com/wiki/Druid_macros_(WoW)">allakhazam.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Travel <span class="mac-from">level 16</span></h3><p>Aquatic Form in water, Travel Form outdoors, Cat Form indoors; pressing again keeps it.<span class="mac-fixed">Fixed 28 Dec. Copied it before? Copy it again.</span></p></div>
+        <div class="mac-what"><h3>Travel <span class="mac-from">level 16</span></h3><p>This takes Aquatic Form in water, Travel Form outdoors and Cat Form indoors. Pressing it again keeps the form.<span class="mac-fixed">Fixed 28 Dec. Copied it before? Copy it again.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Travel">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [swimming] !Aquatic Form; [outdoors,known:783] !Travel Form; !Cat Form</code></pre><p>It doesn't change form by itself when you reach water or go inside; press it again there. Idea from <a href="https://icy-veins.com/wow-classic/classic-guide-to-druids-best-macros">icy-veins.com</a>, <a href="https://www.briankoponen.com/world-warcraft-classic-druid-macros/">briankoponen.com</a>, <a href="https://warcraft.wiki.gg/wiki/Useful_macros_for_druids">warcraft.wiki.gg</a> (CC BY-SA 4.0).</p></details>
@@ -162,14 +162,14 @@
     <h3 class="mac-more">Dungeons and raids</h3>
     <ul class="mac-list">
       <li class="mac">
-        <div class="mac-what"><h3>Feral Charge <span class="mac-from">level 20</span></h3><p>Shifts to Bear if not in it, then charges your focus (Alt), mouseover, or target. <span class="muted">Feral Charge (Bear) is a Feral talent.</span></p></div>
+        <div class="mac-what"><h3>Feral Charge <span class="mac-from">level 20</span></h3><p>This shifts you into Bear Form if needed and charges the enemy under your mouse, or your target. Hold Alt to charge your focus. <span class="muted">Feral Charge (Bear) is a Feral talent.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Feral Charge">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Feral Charge (Bear)
 /cast [nobonusbar:3,known:9634] !Dire Bear Form; [nobonusbar:3] !Bear Form
 /cast [mod:alt,@focus,harm,nodead][@mouseover,harm,nodead][harm,nodead] Feral Charge (Bear)</code></pre><p>From another form the first press only shifts: press again. Needs 8 to 25 yards and some rage (Furor gives 10). Idea from <a href="https://us.forums.blizzard.com/en/wow/t/totally-pawesome-druid-macros-tested-in-beta-and-ready-for-classic/255251">Bleu on the Blizzard forums</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Druid/Macros">almarsguides.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Innervate <span class="mac-from">level 40</span></h3><p>Leaves your form and Innervates your mouseover, friendly target, or you; Alt for you. <span class="muted">Innervate is learned at level 40.</span></p></div>
+        <div class="mac-what"><h3>Innervate <span class="mac-from">level 40</span></h3><p>This casts Innervate on the friend under your mouse, your friendly target, or you, out of any form. Hold Alt to cast it on yourself. <span class="muted">Innervate is learned at level 40.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Innervate">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Innervate
 /cancelform
@@ -191,12 +191,12 @@
       <li>In WoW: <strong>Esc &gt; Macros &gt; New</strong>. Type a name, pick the question mark icon, press <strong>Okay</strong>.</li>
       <li>Click the big empty box, press <strong>Ctrl+V</strong> (Mac: Cmd+V), then <strong>Save</strong>. Drag the icon to your bar.</li>
     </ol>
-    <p class="mac-how mac-phone">WoW isn't on your phone. On the computer you play on, go to <strong>unbotheredwarlords.github.io/macros</strong>.</p>
+    <p class="mac-how mac-phone">These are easiest to copy on the computer you play on. Open <strong>unbotheredwarlords.github.io/macros</strong> there.</p>
     <h3 class="mac-more">Start here</h3>
     <p class="mac-how mac-keys">The boxes show the key we'd give each one. Any key works.</p>
     <ul class="mac-list">
       <li class="mac mac-easy">
-        <kbd class="mac-key">1</kbd><div class="mac-what"><h3>Easy Shot</h3><p>Sends your pet; Arcane Shot, or two Summon Hawks then Arcane Shot. Alt: Bestial Wrath, Aimed Shot.</p></div>
+        <kbd class="mac-key">1</kbd><div class="mac-what"><h3>Easy Shot</h3><p>This sends your pet in and fires Arcane Shot, after two hawks once you know Summon Hawk. Hold Alt for Bestial Wrath and Aimed Shot.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Shot">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /petattack [harm,nodead]
@@ -206,7 +206,7 @@
 /cast !Auto Shot</code></pre></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">2</kbd><div class="mac-what"><h3>Easy Melee</h3><p>Raptor Strike and Mongoose Bite up close. Alt: Hunter's Mark.</p></div>
+        <kbd class="mac-key">2</kbd><div class="mac-what"><h3>Easy Melee</h3><p>This uses Raptor Strike and Mongoose Bite up close. Hold Alt for Hunter's Mark.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Melee">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [mod:alt] Hunter's Mark
@@ -216,13 +216,13 @@
 /cast Mongoose Bite</code></pre></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">3</kbd><div class="mac-what"><h3>Pet <span class="mac-from">level 10</span></h3><p>Revives your pet if dead, calls it if away, mends it otherwise; Alt forces Revive Pet. <span class="muted">Call Pet and Revive Pet are learned at level 10, Mend Pet at 12.</span></p></div>
+        <kbd class="mac-key">3</kbd><div class="mac-what"><h3>Pet <span class="mac-from">level 10</span></h3><p>This revives your pet if it's dead, calls it if it's away, and otherwise heals it with Mend Pet. Hold Alt to revive it anyway. <span class="muted">Call Pet and Revive Pet are learned at level 10, Mend Pet at 12.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Pet">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [mod:alt][@pet,dead] Revive Pet; [nopet] Call Pet; Mend Pet</code></pre><p>Mend Pet is channelled: moving or casting stops it. Idea from <a href="https://warcraft.wiki.gg/wiki/Useful_macros_for_hunters">warcraft.wiki.gg</a> (CC BY-SA 4.0), <a href="https://www.zockify.com/classic/hunter/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">Q</kbd><div class="mac-what"><h3>Easy Control <span class="mac-from">level 8</span></h3><p>Scatter Shot (or Concussive Shot), mouseover first. Alt: pet back and Freezing Trap. <span class="muted">Concussive Shot is learned at level 8, Freezing Trap at 20; Scatter Shot is a talent.</span></p></div>
+        <kbd class="mac-key">Q</kbd><div class="mac-what"><h3>Easy Control <span class="mac-from">level 8</span></h3><p>This casts Scatter Shot or Concussive Shot at the enemy under your mouse or target. Hold Alt to call your pet back and set a Freezing Trap. <span class="muted">Concussive Shot is learned at level 8, Freezing Trap at 20; Scatter Shot is a talent.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Control">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /stopcasting
@@ -231,7 +231,7 @@
 /use [mod:alt]Freezing Trap;[known:19503,@mouseover,harm,nodead][known:19503]Scatter Shot;[@mouseover,harm,nodead][]Concussive Shot</code></pre></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">E</kbd><div class="mac-what"><h3>Feign Death <span class="mac-from">level 30</span></h3><p>Stops casts and attacks, and in combat dismounts and Feign Deaths. <span class="muted">Feign Death is learned at level 30.</span></p></div>
+        <kbd class="mac-key">E</kbd><div class="mac-what"><h3>Feign Death <span class="mac-from">level 30</span></h3><p>This stops your casts and attacks. In combat it also dismounts you and casts Feign Death. <span class="muted">Feign Death is learned at level 30.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Feign Death">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Feign Death
 /stopcasting
@@ -243,7 +243,7 @@
     <h3 class="mac-more">Leveling</h3>
     <ul class="mac-list">
       <li class="mac">
-        <div class="mac-what"><h3>Auto Shot</h3><p>Starts Auto Shot, and keeps you attacking so it fires once you walk into range.</p></div>
+        <div class="mac-what"><h3>Auto Shot</h3><p>This starts Auto Shot and keeps you attacking, so it fires once you're in range.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Auto Shot">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Auto Shot
 /targetenemy [noexists][help]
@@ -251,20 +251,20 @@
 /startattack</code></pre><p>With no target it picks the nearest enemy. It won't fire while you move: stand still for half a second. Idea from <a href="https://us.forums.blizzard.com/en/wow/t/hunter-auto-shot-macro-help-wow-classic/187106">BradLuck on the Blizzard forums</a>, <a href="https://ioiooi.github.io/notes/gaming/wow-macros-hunter.html">ioiooi.github.io</a>, <a href="https://warcrafttavern.com/wow-classic/guides/hunter-macros-tips">warcrafttavern.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Pet attack <span class="mac-from">level 10</span></h3><p>Sends your pet at the enemy under your mouse or your target; Growl autocasts only when you're solo.</p></div>
+        <div class="mac-what"><h3>Pet attack <span class="mac-from">level 10</span></h3><p>This sends your pet at the enemy under your mouse, or your target. Its Growl is on only when you play alone.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Pet attack">Copy</button>
         <details><summary>See the text</summary><pre><code>/petattack [@mouseover,harm,nodead][harm,nodead]
 /petautocaston [nogroup] Growl
 /petautocastoff [group] Growl</code></pre><p>It sets Growl when pressed, not when you join a group: press it once after joining. Mouseover Cast skips pet commands. Idea from <a href="https://www.briankoponen.com/world-warcraft-classic-hunter-macros/">briankoponen.com</a>, <a href="https://warcraft.wiki.gg/wiki/Useful_macros_for_hunters">warcraft.wiki.gg</a> (CC BY-SA 4.0).</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Pet back <span class="mac-from">level 10</span></h3><p>Calls your pet back and sets it to Passive: it won't fight until you send it in.</p></div>
+        <div class="mac-what"><h3>Pet back <span class="mac-from">level 10</span></h3><p>This calls your pet back and sets it to Passive, so it won't fight until you send it in.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Pet back">Copy</button>
         <details><summary>See the text</summary><pre><code>/petfollow
 /petpassive</code></pre><p>It doesn't make the pet faster; it walks back at its own speed. Idea from <a href="https://www.icy-veins.com/wow-classic/classic-guide-to-hunters-best-macros">icy-veins.com</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Hunter/Macros">almarsguides.com</a>, <a href="https://warcrafttavern.com/wow-classic/guides/hunter-macros-tips">warcrafttavern.com</a>, <a href="https://www.zockify.com/classic/hunter/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Arcane Shot <span class="mac-from">level 6</span></h3><p>Fires Arcane Shot and keeps Auto Shot going on the same press. <span class="muted">Arcane Shot at level 6.</span></p></div>
+        <div class="mac-what"><h3>Arcane Shot <span class="mac-from">level 6</span></h3><p>This fires Arcane Shot and keeps Auto Shot going, on the same press. <span class="muted">Arcane Shot at level 6.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Arcane Shot">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /targetenemy [noexists][help]
@@ -272,14 +272,14 @@
 /cast !Auto Shot</code></pre><p>With no target it picks the nearest enemy. Out of range both fail: open with the Auto Shot macro. Idea from <a href="https://warcrafttavern.com/wow-classic/guides/hunter-macros-tips">warcrafttavern.com</a>, <a href="https://us.forums.blizzard.com/en/wow/t/hunter-macros-classic/306685">Zizx on the Blizzard forums</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Mark and pet <span class="mac-from">level 6</span></h3><p>Marks your target and sends your pet in on the same press.</p></div>
+        <div class="mac-what"><h3>Mark and pet <span class="mac-from">level 6</span></h3><p>This puts Hunter's Mark on your target and sends your pet in, on the same press.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Mark and pet">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Hunter's Mark
 /cast Hunter's Mark
 /petattack</code></pre><p>In a group the pet goes in at once: wait for the tank, or use Hunter's Mark alone. Idea from <a href="https://www.icy-veins.com/wow-classic/classic-guide-to-hunters-best-macros">icy-veins.com</a>, <a href="https://warcraft.wiki.gg/wiki/Useful_macros_for_hunters">warcraft.wiki.gg</a> (CC BY-SA 4.0).</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Melee</h3><p>Starts melee and uses Raptor Strike, or Mongoose Bite after you dodge.</p></div>
+        <div class="mac-what"><h3>Melee</h3><p>This starts melee and uses Raptor Strike, or Mongoose Bite after you dodge.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Melee">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /stopcasting
@@ -298,7 +298,7 @@
     <h3 class="mac-more">Dungeons and raids</h3>
     <ul class="mac-list">
       <li class="mac">
-        <div class="mac-what"><h3>Freezing Trap <span class="mac-from">level 20</span></h3><p>Stops casts and attacks, calls your pet back, then traps. <span class="muted">Freezing Trap at level 20.</span></p></div>
+        <div class="mac-what"><h3>Freezing Trap <span class="mac-from">level 20</span></h3><p>This stops your casts and attacks, calls your pet back, then lays a Freezing Trap. <span class="muted">Freezing Trap at level 20.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Freezing Trap">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Freezing Trap
 /stopcasting
@@ -307,7 +307,7 @@
 /cast Freezing Trap</code></pre><p>Forever allows one Fire and one Ice trap out. Idea from <a href="https://www.icy-veins.com/wow-classic/classic-guide-to-hunters-best-macros">icy-veins.com</a>, <a href="https://warcrafttavern.com/wow-classic/guides/hunter-macros-tips">warcrafttavern.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Scatter Shot <span class="mac-from">level 30</span></h3><p>Stops casting, attacks and your pet, then Scatter Shots your mouseover or target. <span class="muted">Scatter Shot is a Marksmanship talent.</span></p></div>
+        <div class="mac-what"><h3>Scatter Shot <span class="mac-from">level 30</span></h3><p>This stops your casts, attacks and pet, then Scatter Shots the enemy under your mouse or target. <span class="muted">Scatter Shot is a Marksmanship talent.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Scatter Shot">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Scatter Shot
 /stopcasting
@@ -316,13 +316,13 @@
 /cast [@mouseover,harm,nodead][harm,nodead] Scatter Shot</code></pre><p>Any damage over time already on the enemy (like Serpent Sting) still breaks Scatter Shot. Idea from <a href="https://www.icy-veins.com/wow-classic/classic-guide-to-hunters-best-macros">icy-veins.com</a>, <a href="https://us.forums.blizzard.com/en/wow/t/hunter-macros-classic/306685">Zizx on the Blizzard forums</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Volley <span class="mac-from">level 40</span></h3><p>Volley lands where your mouse points, in one press. <span class="muted">Volley at level 40.</span></p></div>
+        <div class="mac-what"><h3>Volley <span class="mac-from">level 40</span></h3><p>This drops Volley where your mouse points, in one press. <span class="muted">Volley at level 40.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Volley">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [@cursor] Volley</code></pre><p>Aim at the ground: with the mouse on the sky or out of range nothing is cast. Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Hunter/Macros">almarsguides.com</a>, <a href="https://warcrafttavern.com/wow-classic/guides/hunter-macros-tips">warcrafttavern.com</a>, <a href="https://www.zockify.com/classic/hunter/macros/">zockify.com</a>, <a href="https://us.forums.blizzard.com/en/wow/t/hunter-macros-classic/306685">Zizx on the Blizzard forums</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Flare <span class="mac-from">level 32</span></h3><p>Flare lands where your mouse points, revealing stealthed enemies there. <span class="muted">Flare at level 32.</span></p></div>
+        <div class="mac-what"><h3>Flare <span class="mac-from">level 32</span></h3><p>This drops a Flare where your mouse points, which shows stealthed enemies there. <span class="muted">Flare at level 32.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Flare">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [@cursor] Flare</code></pre><p>Aim at the ground: with the mouse on the sky or out of range nothing is cast. Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Hunter/Macros">almarsguides.com</a>, <a href="https://warcrafttavern.com/wow-classic/guides/hunter-macros-tips">warcrafttavern.com</a>, <a href="https://www.zockify.com/classic/hunter/macros/">zockify.com</a>.</p></details>
@@ -343,7 +343,7 @@
       <li>In WoW: <strong>Esc &gt; Macros &gt; New</strong>. Type a name, pick the question mark icon, press <strong>Okay</strong>.</li>
       <li>Click the big empty box, press <strong>Ctrl+V</strong> (Mac: Cmd+V), then <strong>Save</strong>. Drag the icon to your bar.</li>
     </ol>
-    <p class="mac-how mac-phone">WoW isn't on your phone. On the computer you play on, go to <strong>unbotheredwarlords.github.io/macros</strong>.</p>
+    <p class="mac-how mac-phone">These are easiest to copy on the computer you play on. Open <strong>unbotheredwarlords.github.io/macros</strong> there.</p>
     <h3 class="mac-more">Start here</h3>
     <p class="mac-how mac-keys">The boxes show the key we'd give each one. Any key works.</p>
     <ul class="mac-list">
@@ -466,12 +466,12 @@
       <li>In WoW: <strong>Esc &gt; Macros &gt; New</strong>. Type a name, pick the question mark icon, press <strong>Okay</strong>.</li>
       <li>Click the big empty box, press <strong>Ctrl+V</strong> (Mac: Cmd+V), then <strong>Save</strong>. Drag the icon to your bar.</li>
     </ol>
-    <p class="mac-how mac-phone">WoW isn't on your phone. On the computer you play on, go to <strong>unbotheredwarlords.github.io/macros</strong>.</p>
+    <p class="mac-how mac-phone">These are easiest to copy on the computer you play on. Open <strong>unbotheredwarlords.github.io/macros</strong> there.</p>
     <h3 class="mac-more">Start here</h3>
     <p class="mac-how mac-keys">The boxes show the key we'd give each one. Any key works.</p>
     <ul class="mac-list">
       <li class="mac mac-easy">
-        <kbd class="mac-key">1</kbd><div class="mac-what"><h3>Easy Strike</h3><p>Targets an enemy, attacks, puts up your Seal and judges it twice. Alt: Consecration.</p></div>
+        <kbd class="mac-key">1</kbd><div class="mac-what"><h3>Easy Strike</h3><p>This targets an enemy, attacks, and uses your Seal, then Judgement on each of the next two presses. Hold Alt for Consecration.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Strike">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /targetenemy [noharm]
@@ -481,7 +481,7 @@
 /castsequence [nomod,noknown:20375] reset=25 Seal of Righteousness,Judgement,Judgement</code></pre><p>The sequence waits while Judgement cools down.</p></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">2</kbd><div class="mac-what"><h3>Easy Heal</h3><p>Flash of Light (Holy Light before 20) on a friend or you.</p></div>
+        <kbd class="mac-key">2</kbd><div class="mac-what"><h3>Easy Heal</h3><p>This casts Flash of Light on a friend or you, or Holy Light before level 20.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Heal">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [nomod,known:19750,@mouseover,help,nodead][nomod,known:19750,help,nodead][nomod,known:19750] Flash of Light
@@ -490,20 +490,20 @@
 /cast [@mouseover,help,nodead][help,nodead][@player] Holy Light</code></pre></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">3</kbd><div class="mac-what"><h3>Easy Bless <span class="mac-from">level 8</span></h3><p>Cleanse or Purify a friend; with none, Blessing of Freedom. <span class="muted">Purify is learned at level 8, Blessing of Freedom at 18, Cleanse at 42.</span><span class="mac-fixed">Fixed 28 Dec. Copied it before? Copy it again.</span></p></div>
+        <kbd class="mac-key">3</kbd><div class="mac-what"><h3>Easy Bless <span class="mac-from">level 8</span></h3><p>This casts Cleanse on a friend, or Purify before level 42. With no friend picked, it casts Blessing of Freedom. <span class="muted">Purify is learned at level 8, Blessing of Freedom at 18, Cleanse at 42.</span><span class="mac-fixed">Fixed 28 Dec. Copied it before? Copy it again.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Bless">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /use [known:4987,@mouseover,help,nodead][known:4987,help]Cleanse;[@mouseover,help,nodead][help]Purify;Blessing of Freedom</code></pre></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">Q</kbd><div class="mac-what"><h3>Hammer <span class="mac-from">level 8</span></h3><p>Stops your cast and stuns your focus (Alt), the enemy under your mouse, or your target. <span class="muted">Hammer of Justice is learned at level 8.</span></p></div>
+        <kbd class="mac-key">Q</kbd><div class="mac-what"><h3>Hammer <span class="mac-from">level 8</span></h3><p>This stops your cast and stuns the enemy under your mouse, or your target, with Hammer of Justice. Hold Alt to stun your focus. <span class="muted">Hammer of Justice is learned at level 8.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Hammer">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Hammer of Justice
 /stopcasting
 /cast [mod:alt,@focus,harm,nodead][@mouseover,harm,nodead][harm,nodead] Hammer of Justice</code></pre><p>Without a focus, Alt stuns your mouseover or target instead. Set one: right-click an enemy's portrait, Set Focus. Idea from <a href="https://icy-veins.com/wow-classic/classic-guide-to-paladins-best-macros">icy-veins.com</a>, <a href="https://warcraft.wiki.gg/wiki/Useful_macros_for_paladins">warcraft.wiki.gg</a> (CC BY-SA 4.0).</p></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">E</kbd><div class="mac-what"><h3>Easy Bubble <span class="mac-from">level 6</span></h3><p>Stops your cast for Divine Shield (Divine Protection before 34). Alt: cancels it early.</p></div>
+        <kbd class="mac-key">E</kbd><div class="mac-what"><h3>Easy Bubble <span class="mac-from">level 6</span></h3><p>This stops your cast and casts Divine Shield, or Divine Protection before level 34. Hold Alt to cancel it early.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Bubble">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /stopcasting
@@ -515,19 +515,19 @@
     <h3 class="mac-more">Leveling</h3>
     <ul class="mac-list">
       <li class="mac">
-        <div class="mac-what"><h3>Flash of Light <span class="mac-from">level 20</span></h3><p>Flash of Light on the friend under your mouse, your friendly target, or you; Alt for yourself.</p></div>
+        <div class="mac-what"><h3>Flash of Light <span class="mac-from">level 20</span></h3><p>This casts Flash of Light on the friend under your mouse, your friendly target, or you. Hold Alt to heal yourself.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Flash of Light">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [mod:alt,@player][@mouseover,help,nodead][help,nodead][@targettarget,help,nodead][@player] Flash of Light</code></pre><p>Idea from <a href="https://us.forums.blizzard.com/en/wow/t/paladin-here-are-some-nice-macros-to-keep-an-eye-on-in-classic/178643">Conkatonk on the Blizzard forums</a>, <a href="https://warcraft.wiki.gg/wiki/Useful_macros_for_paladins">warcraft.wiki.gg</a> (CC BY-SA 4.0).</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Holy Light</h3><p>Holy Light on the friend under your mouse, your friendly target, or you; Alt for yourself.</p></div>
+        <div class="mac-what"><h3>Holy Light</h3><p>This casts Holy Light on the friend under your mouse, your friendly target, or you. Hold Alt to heal yourself.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Holy Light">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [mod:alt,@player][@mouseover,help,nodead][help,nodead][@targettarget,help,nodead][@player] Holy Light</code></pre><p>It casts your highest rank. For a cheaper heal, copy it and write Holy Light(Rank 4). Idea from <a href="https://icy-veins.com/wow-classic/classic-guide-to-paladins-best-macros">icy-veins.com</a>, <a href="https://us.forums.blizzard.com/en/wow/t/paladin-here-are-some-nice-macros-to-keep-an-eye-on-in-classic/178643">Conkatonk on the Blizzard forums</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Seal and judge <span class="mac-from">level 4</span></h3><p>First press puts up Seal of Righteousness, the next two judge it; then it starts over.</p></div>
+        <div class="mac-what"><h3>Seal and judge <span class="mac-from">level 4</span></h3><p>The first press puts up Seal of Righteousness, and the next two use Judgement. Then it starts over.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Seal and judge">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /castsequence reset=30 Seal of Righteousness, Judgement, Judgement</code></pre><p>It waits while Judgement cools down. Neither spell starts your swings: use the Attack macro in Every class. Idea from <a href="https://us.forums.blizzard.com/en/wow/t/paladin-here-are-some-nice-macros-to-keep-an-eye-on-in-classic/178643">Conkatonk on the Blizzard forums</a>, <a href="https://briankoponen.com/world-warcraft-classic-paladin-macros">briankoponen.com</a>.</p></details>
@@ -543,7 +543,7 @@
     <h3 class="mac-more">Dungeons and raids</h3>
     <ul class="mac-list">
       <li class="mac">
-        <div class="mac-what"><h3>Bubble off <span class="mac-from">level 10</span></h3><p>Ends your Divine Shield or Blessing of Protection early.</p></div>
+        <div class="mac-what"><h3>Bubble off <span class="mac-from">level 10</span></h3><p>This ends your Divine Shield or Blessing of Protection early.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Bubble off">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Divine Shield
 /cancelaura Divine Shield
@@ -565,12 +565,12 @@
       <li>In WoW: <strong>Esc &gt; Macros &gt; New</strong>. Type a name, pick the question mark icon, press <strong>Okay</strong>.</li>
       <li>Click the big empty box, press <strong>Ctrl+V</strong> (Mac: Cmd+V), then <strong>Save</strong>. Drag the icon to your bar.</li>
     </ol>
-    <p class="mac-how mac-phone">WoW isn't on your phone. On the computer you play on, go to <strong>unbotheredwarlords.github.io/macros</strong>.</p>
+    <p class="mac-how mac-phone">These are easiest to copy on the computer you play on. Open <strong>unbotheredwarlords.github.io/macros</strong> there.</p>
     <h3 class="mac-more">Start here</h3>
     <p class="mac-how mac-keys">The boxes show the key we'd give each one. Any key works.</p>
     <ul class="mac-list">
       <li class="mac mac-easy">
-        <kbd class="mac-key">1</kbd><div class="mac-what"><h3>Easy Cast</h3><p>Smite an enemy (Mind Flay once known); Flash Heal a friend (Lesser Heal before 20). Alt: on you.</p></div>
+        <kbd class="mac-key">1</kbd><div class="mac-what"><h3>Easy Cast</h3><p>This casts Smite on an enemy, or Mind Flay once you know it, and Flash Heal on a friend. Hold Alt to heal yourself. <span class="muted">Flash Heal is learned at level 20; before then a friend gets Lesser Heal.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Cast">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Smite
 /cast [known:2061,mod:alt,@player][known:2061,help,nodead] Flash Heal; [mod:alt,@player][help,nodead] Lesser Heal
@@ -578,7 +578,7 @@
 /cast [known:15407,harm,nodead] Mind Flay; [harm,nodead] Smite</code></pre><p>Shadowform blocks every heal, so on a friend it does nothing until you leave it.</p></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">2</kbd><div class="mac-what"><h3>Easy Heal <span class="mac-from">level 8</span></h3><p>Renew on a friend or you; your wand on an enemy. <span class="muted">Renew is learned at level 8.</span><span class="mac-fixed">Fixed 28 Dec. Copied it before? Copy it again.</span></p></div>
+        <kbd class="mac-key">2</kbd><div class="mac-what"><h3>Easy Heal <span class="mac-from">level 8</span></h3><p>This casts Renew on a friend or you, or shoots your wand at an enemy. <span class="muted">Renew is learned at level 8.</span><span class="mac-fixed">Fixed 28 Dec. Copied it before? Copy it again.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Heal">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [nomod,@mouseover,help,nodead][nomod,help,nodead] Renew; [nomod,harm,nodead] !Shoot; [nomod,@player] Renew
@@ -587,7 +587,7 @@
 /cast [@mouseover,help,nodead][help,nodead][@player] Greater Heal</code></pre><p>Shadowform blocks every heal, so on a friend it does nothing until you leave it.</p></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">3</kbd><div class="mac-what"><h3>Easy Cleanse <span class="mac-from">level 4</span></h3><p>Dispel Magic on a friend or you; Shadow Word: Pain on an enemy. <span class="muted">Shadow Word: Pain is learned at level 4, Dispel Magic at 18.</span></p></div>
+        <kbd class="mac-key">3</kbd><div class="mac-what"><h3>Easy Cleanse <span class="mac-from">level 4</span></h3><p>This dispels magic from a friend or you, and casts Shadow Word: Pain on an enemy. <span class="muted">Shadow Word: Pain is learned at level 4, Dispel Magic at 18.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Cleanse">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [nomod,@mouseover,help,nodead][nomod,help,nodead] Dispel Magic; [nomod,harm,nodead] Shadow Word: Pain; [nomod,@player] Dispel Magic
@@ -595,14 +595,14 @@
 /cast [@mouseover,help,nodead][help,nodead][@player] Abolish Disease</code></pre></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">Q</kbd><div class="mac-what"><h3>Easy Control <span class="mac-from">level 8</span></h3><p>Stops your cast for Silence, mouseover first (Fade before you have it). Alt: Psychic Scream. <span class="muted">Fade is learned at level 8, Psychic Scream at 14; Silence is a Shadow talent.</span></p></div>
+        <kbd class="mac-key">Q</kbd><div class="mac-what"><h3>Easy Control <span class="mac-from">level 8</span></h3><p>This stops your cast and Silences the enemy under your mouse or target. Without Silence it casts Fade. Hold Alt for Psychic Scream. <span class="muted">Fade is learned at level 8, Psychic Scream at 14; Silence is a Shadow talent.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Control">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /stopcasting
 /cast [mod:alt] Psychic Scream; [known:15487,@mouseover,harm,nodead][known:15487,harm,nodead] Silence; Fade</code></pre></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">E</kbd><div class="mac-what"><h3>PW Shield <span class="mac-from">level 6</span></h3><p>Shields the friend under your mouse, your friendly target, or you; Alt for yourself. <span class="muted">Power Word: Shield is learned at level 6.</span></p></div>
+        <kbd class="mac-key">E</kbd><div class="mac-what"><h3>PW Shield <span class="mac-from">level 6</span></h3><p>This shields the friend under your mouse, your friendly target, or you. Hold Alt to shield yourself. <span class="muted">Power Word: Shield is learned at level 6.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy PW Shield">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [mod:alt,@player][@mouseover,help,nodead][help,nodead][@player] Power Word: Shield</code></pre><p>Weakened Soul blocks a second shield on the same person for 15 seconds; the press then does nothing. Idea from <a href="https://icy-veins.com/wow-classic/classic-guide-to-priests-best-addons-and-macros">icy-veins.com</a>, <a href="https://warcraft.wiki.gg/wiki/Useful_macros_for_priests">warcraft.wiki.gg</a> (CC BY-SA 4.0).</p></details>
@@ -611,19 +611,19 @@
     <h3 class="mac-more">Leveling</h3>
     <ul class="mac-list">
       <li class="mac">
-        <div class="mac-what"><h3>Flash Heal <span class="mac-from">level 20</span></h3><p>Flash Heals the friend under your mouse, your friendly target, or you; Alt for yourself.</p></div>
+        <div class="mac-what"><h3>Flash Heal <span class="mac-from">level 20</span></h3><p>This casts Flash Heal on the friend under your mouse, your friendly target, or you. Hold Alt to heal yourself.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Flash Heal">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [mod:alt,@player][@mouseover,help,nodead][help,nodead][@targettarget,help,nodead][@player] Flash Heal</code></pre><p>With no one under the mouse and an enemy targeted, it heals whoever that enemy hits. That may not be who you meant. Idea from <a href="https://icy-veins.com/wow-classic/classic-guide-to-priests-best-addons-and-macros">icy-veins.com</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Priest/Macros">almarsguides.com</a>, <a href="https://www.zockify.com/classic/priest/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Wand</h3><p>Starts your wand, safe to press again while it's shooting. <span class="muted">Needs a wand.</span></p></div>
+        <div class="mac-what"><h3>Wand</h3><p>This starts your wand. Pressing it again while it shoots won't stop it. <span class="muted">Needs a wand.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Wand">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast !Shoot</code></pre><p>Out of range the press is refused and not kept; press again in range. On Forever it also won't fire while you move. Idea from <a href="https://icy-veins.com/wow-classic/classic-guide-to-priests-best-addons-and-macros">icy-veins.com</a>, <a href="https://www.zockify.com/classic/priest/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Mind Flay <span class="mac-from">level 20</span></h3><p>Mind Flay, safe to press again while it's still channelling. <span class="muted">Mind Flay is a Shadow talent.</span></p></div>
+        <div class="mac-what"><h3>Mind Flay <span class="mac-from">level 20</span></h3><p>This casts Mind Flay. Pressing it again while it channels won't cut it short. <span class="muted">Mind Flay is a Shadow talent.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Mind Flay">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [nochanneling:Mind Flay] Mind Flay</code></pre><p>Idea from <a href="https://www.zockify.com/classic/priest/macros/">zockify.com</a>, <a href="https://warcraft.wiki.gg/wiki/Useful_macros_for_priests">warcraft.wiki.gg</a> (CC BY-SA 4.0).</p></details>
@@ -639,7 +639,7 @@
     <h3 class="mac-more">Dungeons and raids</h3>
     <ul class="mac-list">
       <li class="mac">
-        <div class="mac-what"><h3>Silence <span class="mac-from">level 30</span></h3><p>Stops your cast and Silences the enemy under your mouse, else your target. <span class="muted">Silence is a Shadow talent.</span></p></div>
+        <div class="mac-what"><h3>Silence <span class="mac-from">level 30</span></h3><p>This stops your cast and Silences the enemy under your mouse, or your target. <span class="muted">Silence is a Shadow talent.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Silence">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Silence
 /stopcasting
@@ -661,12 +661,12 @@
       <li>In WoW: <strong>Esc &gt; Macros &gt; New</strong>. Type a name, pick the question mark icon, press <strong>Okay</strong>.</li>
       <li>Click the big empty box, press <strong>Ctrl+V</strong> (Mac: Cmd+V), then <strong>Save</strong>. Drag the icon to your bar.</li>
     </ol>
-    <p class="mac-how mac-phone">WoW isn't on your phone. On the computer you play on, go to <strong>unbotheredwarlords.github.io/macros</strong>.</p>
+    <p class="mac-how mac-phone">These are easiest to copy on the computer you play on. Open <strong>unbotheredwarlords.github.io/macros</strong> there.</p>
     <h3 class="mac-more">Start here</h3>
     <p class="mac-how mac-keys">The boxes show the key we'd give each one. Any key works.</p>
     <ul class="mac-list">
       <li class="mac mac-easy">
-        <kbd class="mac-key">1</kbd><div class="mac-what"><h3>Easy Strike</h3><p>Stealth: Cheap Shot (Sinister Strike before 26), Alt Ambush. Else Riposte, Shank, Sinister Strike.</p></div>
+        <kbd class="mac-key">1</kbd><div class="mac-what"><h3>Easy Strike</h3><p>This uses Riposte, Shank or Sinister Strike. From Stealth it opens with Cheap Shot once you know it, or Ambush with Alt.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Strike">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /targetenemy [noexists][dead][help]
@@ -678,19 +678,19 @@
 /cast [known:16511] Hemorrhage; Sinister Strike</code></pre><p>With no target it picks the nearest enemy, which can start a fight.</p></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">2</kbd><div class="mac-what"><h3>Easy Finish</h3><p>Garrote from Stealth; otherwise Eviscerate. Alt: Slice and Dice.</p></div>
+        <kbd class="mac-key">2</kbd><div class="mac-what"><h3>Easy Finish</h3><p>This uses Garrote from Stealth, and Eviscerate otherwise. Hold Alt for Slice and Dice.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Finish">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [stealth] Garrote; [mod:alt] Slice and Dice; Eviscerate</code></pre></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">3</kbd><div class="mac-what"><h3>Easy Stealth</h3><p>Stealth, then Pick Pocket (Alt: Sap). In combat: Evasion (Alt: Blade Flurry).<span class="mac-fixed">Fixed 28 Dec. Copied it before? Copy it again.</span></p></div>
+        <kbd class="mac-key">3</kbd><div class="mac-what"><h3>Easy Stealth</h3><p>Out of combat this stealths you, then picks a pocket, or Saps with Alt. In combat it casts Evasion, or Blade Flurry with Alt.<span class="mac-fixed">Fixed 28 Dec. Copied it before? Copy it again.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Stealth">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [mod:alt,combat,known:13877] Blade Flurry; [nostealth,nocombat] !Stealth; [stealth,mod:alt] Sap; [stealth] Pick Pocket; [nomod,nostealth,combat,harm,nodead] Evasion</code></pre></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">Q</kbd><div class="mac-what"><h3>Easy Kick <span class="mac-from">level 6</span></h3><p>Kicks the enemy under your mouse, or your target, and keeps attacking. Alt: stops and Gouges. <span class="muted">Gouge is learned at level 6, Kick at 12.</span></p></div>
+        <kbd class="mac-key">Q</kbd><div class="mac-what"><h3>Easy Kick <span class="mac-from">level 6</span></h3><p>This Kicks the enemy under your mouse, or your target, and keeps attacking. Hold Alt to stop attacking and Gouge. <span class="muted">Gouge is learned at level 6, Kick at 12.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Kick">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Kick
 /startattack [nomod]
@@ -698,7 +698,7 @@
 /cast [mod:alt] Gouge; [@mouseover,harm,nodead][harm,nodead] Kick</code></pre></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">E</kbd><div class="mac-what"><h3>Vanish <span class="mac-from">level 22</span></h3><p>Stops your swings and Vanishes in combat; out of combat it just stealths you. <span class="muted">Vanish is learned at level 22; before then the key only stealths you.</span></p></div>
+        <kbd class="mac-key">E</kbd><div class="mac-what"><h3>Vanish <span class="mac-from">level 22</span></h3><p>This stops your attacks and casts Vanish in combat. Out of combat it just puts you in Stealth. <span class="muted">Vanish is learned at level 22; before then the key only stealths you.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Vanish">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Vanish
 /stopattack
@@ -708,14 +708,14 @@
     <h3 class="mac-more">Leveling</h3>
     <ul class="mac-list">
       <li class="mac">
-        <div class="mac-what"><h3>Cheap Shot <span class="mac-from">level 26</span></h3><p>Out of stealth it stealths you; in stealth it opens with Cheap Shot. <span class="muted">Cheap Shot at level 26.</span></p></div>
+        <div class="mac-what"><h3>Cheap Shot <span class="mac-from">level 26</span></h3><p>In Stealth this opens with Cheap Shot. Out of Stealth it puts you in Stealth first. <span class="muted">Cheap Shot at level 26.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Cheap Shot">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Cheap Shot
 /cast [stealth] Cheap Shot
 /cast [nostealth] Stealth</code></pre><p>It can't move you behind or into range; the opener fails until you're there. Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Rogue/Macros">almarsguides.com</a>, <a href="https://www.briankoponen.com/world-warcraft-classic-rogue-macros/">briankoponen.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Sinister Strike</h3><p>Starts attacking and uses Riposte when it lights up, Sinister Strike when it doesn't.</p></div>
+        <div class="mac-what"><h3>Sinister Strike</h3><p>This starts attacking and uses Riposte when it lights up, or Sinister Strike when it doesn't.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Sinister Strike">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Sinister Strike
 /startattack
@@ -723,27 +723,27 @@
 /cast Sinister Strike</code></pre><p>Without the Riposte talent the Riposte line just does nothing. Idea from <a href="https://www.zockify.com/classic/rogue/macros/">zockify.com</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Rogue/Macros">almarsguides.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Ambush <span class="mac-from">level 18</span></h3><p>Out of stealth it stealths you; in stealth it opens with Ambush.</p></div>
+        <div class="mac-what"><h3>Ambush <span class="mac-from">level 18</span></h3><p>In Stealth this opens with Ambush. Out of Stealth it puts you in Stealth first.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Ambush">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Ambush
 /cast [stealth] Ambush
 /cast [nostealth] Stealth</code></pre><p>Ambush needs a dagger and to be behind the target; it fails until both are true. Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Rogue/Macros">almarsguides.com</a>, <a href="https://www.briankoponen.com/world-warcraft-classic-rogue-macros/">briankoponen.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Stealth</h3><p>Stealths, and never drops you out of it when pressed again.</p></div>
+        <div class="mac-what"><h3>Stealth</h3><p>This puts you in Stealth, and pressing it again never takes you out.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Stealth">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Stealth
 /cast [nostealth] Stealth</code></pre><p>Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Rogue/Macros">almarsguides.com</a>, <a href="https://www.zockify.com/classic/rogue/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Pick Pocket <span class="mac-from">level 4</span></h3><p>Picks your target's pocket, then opens with Cheap Shot, on one press.</p></div>
+        <div class="mac-what"><h3>Pick Pocket <span class="mac-from">level 4</span></h3><p>This picks your target's pocket, then opens with Cheap Shot, on one press.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Pick Pocket">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Cheap Shot
 /cast Pick Pocket
 /cast Cheap Shot</code></pre><p>Pick Pocket works only on humanoids; on other enemies the press just opens. Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Rogue/Macros">almarsguides.com</a>, <a href="https://www.zockify.com/classic/rogue/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Ranged</h3><p>Throws or shoots with whatever ranged weapon you wear, leaving stealth first.</p></div>
+        <div class="mac-what"><h3>Ranged</h3><p>This leaves Stealth and throws or shoots with the ranged weapon you wear.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Ranged">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cancelaura Stealth
@@ -760,21 +760,21 @@
     <h3 class="mac-more">Dungeons and raids</h3>
     <ul class="mac-list">
       <li class="mac">
-        <div class="mac-what"><h3>Blind <span class="mac-from">level 34</span></h3><p>Blinds your mouseover or target, stopping auto-attack if you Blind your current target. <span class="muted">Blind uses Blinding Powder.</span></p></div>
+        <div class="mac-what"><h3>Blind <span class="mac-from">level 34</span></h3><p>This Blinds the enemy under your mouse, or your target. If that's your target, it also stops your attacks. <span class="muted">Blind uses Blinding Powder.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Blind">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Blind
 /cast [@mouseover,harm,nodead][harm,nodead] Blind
 /stopattack [@mouseover,noexists][@mouseover,dead][@mouseover,help]</code></pre><p>Any damage breaks Blind, including your own poisons and bleeds. Idea from <a href="https://icy-veins.com/wow-classic/classic-guide-to-rogues-best-macros">icy-veins.com</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Rogue/Macros">almarsguides.com</a>, <a href="https://www.zockify.com/classic/rogue/macros/">zockify.com</a>, <a href="https://us.forums.blizzard.com/en/wow/t/rogues-here-are-some-nice-macros-to-keep-an-eye-on-for-classic/178642">Conkatonk on the Blizzard forums</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Sap <span class="mac-from">level 10</span></h3><p>Out of stealth it stealths you; in stealth it Saps your target.</p></div>
+        <div class="mac-what"><h3>Sap <span class="mac-from">level 10</span></h3><p>In Stealth this Saps your target. Out of Stealth it puts you in Stealth first.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Sap">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Sap
 /cast [stealth] Sap
 /cast [nostealth] Stealth</code></pre><p>Sap fails on an enemy already in combat; mark it and Sap before anyone pulls. Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Rogue/Macros">almarsguides.com</a>, <a href="https://www.zockify.com/classic/rogue/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Gouge <span class="mac-from">level 6</span></h3><p>Gouges your mouseover or target, stopping auto-attack if you Gouge your current target.</p></div>
+        <div class="mac-what"><h3>Gouge <span class="mac-from">level 6</span></h3><p>This Gouges the enemy under your mouse, or your target. If that's your target, it also stops your attacks.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Gouge">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Gouge
 /cast [@mouseover,harm,nodead][harm,nodead] Gouge
@@ -796,18 +796,18 @@
       <li>In WoW: <strong>Esc &gt; Macros &gt; New</strong>. Type a name, pick the question mark icon, press <strong>Okay</strong>.</li>
       <li>Click the big empty box, press <strong>Ctrl+V</strong> (Mac: Cmd+V), then <strong>Save</strong>. Drag the icon to your bar.</li>
     </ol>
-    <p class="mac-how mac-phone">WoW isn't on your phone. On the computer you play on, go to <strong>unbotheredwarlords.github.io/macros</strong>.</p>
+    <p class="mac-how mac-phone">These are easiest to copy on the computer you play on. Open <strong>unbotheredwarlords.github.io/macros</strong> there.</p>
     <h3 class="mac-more">Start here</h3>
     <p class="mac-how mac-keys">The boxes show the key we'd give each one. Any key works.</p>
     <ul class="mac-list">
       <li class="mac mac-easy">
-        <kbd class="mac-key">1</kbd><div class="mac-what"><h3>Bolt or Heal</h3><p>Healing Wave on a friend you target, Alt on you; else Lightning Bolt.</p></div>
+        <kbd class="mac-key">1</kbd><div class="mac-what"><h3>Bolt or Heal</h3><p>This casts Healing Wave on a friend you target, or Lightning Bolt on an enemy. Hold Alt to heal yourself.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Bolt or Heal">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Lightning Bolt
 /cast [mod:alt,@player][help,nodead] Healing Wave; [harm,nodead] Lightning Bolt</code></pre><p>Idea from <a href="https://warcraft.wiki.gg/wiki/Useful_macros_for_shamans">warcraft.wiki.gg</a> (CC BY-SA 4.0), <a href="https://icy-veins.com/wow-classic/classic-guide-to-shamans-best-macros">icy-veins.com</a>.</p></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">2</kbd><div class="mac-what"><h3>Easy Storm <span class="mac-from">level 10</span></h3><p>Stormstrike (Flame Shock before you have it). Alt: Lightning Mastery, then Chain Lightning. <span class="muted">Flame Shock is learned at level 10, Chain Lightning at 32; Stormstrike is an Enhancement talent.</span></p></div>
+        <kbd class="mac-key">2</kbd><div class="mac-what"><h3>Easy Storm <span class="mac-from">level 10</span></h3><p>This casts Stormstrike, or Flame Shock before you know it. Hold Alt for Lightning Mastery, then Chain Lightning. <span class="muted">Flame Shock is learned at level 10, Chain Lightning at 32; Stormstrike is an Enhancement talent.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Storm">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [mod:alt,known:16166] Lightning Mastery
@@ -817,20 +817,20 @@
 /cast [known:17364] Stormstrike; Flame Shock</code></pre><p>Shocks share one cooldown: Flame Shock here holds back Earth Shock on Q for 6 seconds.</p></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">3</kbd><div class="mac-what"><h3>Easy Chain <span class="mac-from">level 32</span></h3><p>Chain Heal on a friendly target; Chain Lightning on an enemy. Alt: Windfury Weapon (or Rockbiter). <span class="muted">Chain Lightning is learned at level 32, Chain Heal at 40. Alt works from level 1.</span></p></div>
+        <kbd class="mac-key">3</kbd><div class="mac-what"><h3>Easy Chain <span class="mac-from">level 32</span></h3><p>This casts Chain Heal on a friendly target, or Chain Lightning on an enemy. Hold Alt for Windfury Weapon, or Rockbiter before it. <span class="muted">Chain Lightning is learned at level 32, Chain Heal at 40. Alt works from level 1.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Chain">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Chain Lightning
 /cast [mod:alt,known:8232] Windfury Weapon; [mod:alt] Rockbiter Weapon; [help,nodead] Chain Heal; [harm,nodead] Chain Lightning</code></pre></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">Q</kbd><div class="mac-what"><h3>Earth Shock <span class="mac-from">level 4</span></h3><p>Stops your cast and Earth Shocks the enemy under your mouse, or your target.</p></div>
+        <kbd class="mac-key">Q</kbd><div class="mac-what"><h3>Earth Shock <span class="mac-from">level 4</span></h3><p>This stops your cast and Earth Shocks the enemy under your mouse, or your target.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Earth Shock">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Earth Shock
 /stopcasting
 /cast [@mouseover,harm,nodead][harm,nodead] Earth Shock</code></pre><p>Shocks share one cooldown: a Flame Shock just before leaves no interrupt. Every rank interrupts; Rank 1 costs less mana. Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Shaman/Macros">almarsguides.com</a>, <a href="https://www.zockify.com/classic/shaman/macros/">zockify.com</a>, <a href="https://icy-veins.com/wow-classic/classic-guide-to-shamans-best-macros">icy-veins.com</a>.</p></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">E</kbd><div class="mac-what"><h3>Easy Save</h3><p>Nature's Swiftness and a heal on the friend under your mouse, or your target. Alt: Grounding Totem.<span class="mac-fixed">Fixed 28 Dec. Copied it before? Copy it again.</span></p></div>
+        <kbd class="mac-key">E</kbd><div class="mac-what"><h3>Easy Save</h3><p>This casts Nature's Swiftness and a heal on the friend under your mouse, or your target. Hold Alt for Grounding Totem.<span class="mac-fixed">Fixed 28 Dec. Copied it before? Copy it again.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Save">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /stopcasting [mod:alt]
@@ -841,19 +841,19 @@
     <h3 class="mac-more">Leveling</h3>
     <ul class="mac-list">
       <li class="mac">
-        <div class="mac-what"><h3>Healing Wave</h3><p>Healing Wave on the friend under your mouse, your friendly target, or you; Alt for yourself.</p></div>
+        <div class="mac-what"><h3>Healing Wave</h3><p>This casts Healing Wave on the friend under your mouse, your friendly target, or you. Hold Alt to heal yourself.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Healing Wave">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [mod:alt,@player][@mouseover,help,nodead][help,nodead][@targettarget,help,nodead][@player] Healing Wave</code></pre><p>It casts your highest rank. For a cheaper heal write Healing Wave(Rank 4); for a faster one swap in Lesser Healing Wave. Idea from <a href="https://warcraft.wiki.gg/wiki/Useful_macros_for_shamans">warcraft.wiki.gg</a> (CC BY-SA 4.0), <a href="https://www.zockify.com/classic/shaman/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Imbue <span class="mac-from">level 10</span></h3><p>Windfury Weapon on your weapon; Alt for Flametongue Weapon. <span class="muted">Flametongue comes at level 10 and Windfury at 30; before 30, write Rockbiter Weapon in Windfury's place.</span></p></div>
+        <div class="mac-what"><h3>Imbue <span class="mac-from">level 10</span></h3><p>This puts Windfury Weapon on your weapon. Hold Alt for Flametongue Weapon. <span class="muted">Flametongue comes at level 10 and Windfury at 30; before 30, write Rockbiter Weapon in Windfury's place.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Imbue">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [mod:alt] Flametongue Weapon; Windfury Weapon</code></pre><p>Main hand only. Windfury Weapon and a Windfury Totem don't work together: with the totem up, use Alt. Idea from <a href="https://warcraft.wiki.gg/wiki/Useful_macros_for_shamans">warcraft.wiki.gg</a> (CC BY-SA 4.0), <a href="https://www.zockify.com/classic/shaman/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Stormstrike <span class="mac-from">level 25</span></h3><p>Stormstrikes and starts your swings, so you keep attacking while it cools down. <span class="muted">Stormstrike is an Enhancement talent; on Forever it costs 8% of your base mana.</span></p></div>
+        <div class="mac-what"><h3>Stormstrike <span class="mac-from">level 25</span></h3><p>This casts Stormstrike and starts your swings, so you keep attacking while it cools down. <span class="muted">Stormstrike is an Enhancement talent; on Forever it costs 8% of your base mana.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Stormstrike">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Stormstrike
 /cast Stormstrike
@@ -870,13 +870,13 @@
     <h3 class="mac-more">Dungeons and raids</h3>
     <ul class="mac-list">
       <li class="mac">
-        <div class="mac-what"><h3>Chain Heal <span class="mac-from">level 40</span></h3><p>Chain Heal from the friend under your mouse, your friendly target, or you; Alt starts on you. <span class="muted">Chain Heal is learned at level 40.</span></p></div>
+        <div class="mac-what"><h3>Chain Heal <span class="mac-from">level 40</span></h3><p>This casts Chain Heal, starting on the friend under your mouse, your friendly target, or you. Hold Alt to start it on yourself. <span class="muted">Chain Heal is learned at level 40.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Chain Heal">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [mod:alt,@player][@mouseover,help,nodead][help,nodead][@targettarget,help,nodead][@player] Chain Heal</code></pre><p>The jumps pick their own targets; the press only picks the first. Idea from <a href="https://icy-veins.com/wow-classic/classic-guide-to-shamans-best-macros">icy-veins.com</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Shaman/Macros">almarsguides.com</a>, <a href="https://warcraft.wiki.gg/wiki/Useful_macros_for_shamans">warcraft.wiki.gg</a> (CC BY-SA 4.0), <a href="https://www.zockify.com/classic/shaman/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Burst <span class="mac-from">level 32</span></h3><p>Lightning Mastery, then Chain Lightning; the next press Earth Shocks. <span class="muted">Lightning Mastery is an Elemental talent; Chain Lightning is learned at level 32.</span></p></div>
+        <div class="mac-what"><h3>Burst <span class="mac-from">level 32</span></h3><p>This casts Lightning Mastery, then Chain Lightning. The next press uses Earth Shock. <span class="muted">Lightning Mastery is an Elemental talent; Chain Lightning is learned at level 32.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Burst">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Lightning Mastery
 /cast Lightning Mastery
@@ -898,19 +898,19 @@
       <li>In WoW: <strong>Esc &gt; Macros &gt; New</strong>. Type a name, pick the question mark icon, press <strong>Okay</strong>.</li>
       <li>Click the big empty box, press <strong>Ctrl+V</strong> (Mac: Cmd+V), then <strong>Save</strong>. Drag the icon to your bar.</li>
     </ol>
-    <p class="mac-how mac-phone">WoW isn't on your phone. On the computer you play on, go to <strong>unbotheredwarlords.github.io/macros</strong>.</p>
+    <p class="mac-how mac-phone">These are easiest to copy on the computer you play on. Open <strong>unbotheredwarlords.github.io/macros</strong> there.</p>
     <h3 class="mac-more">Start here</h3>
     <p class="mac-how mac-keys">The boxes show the key we'd give each one. Any key works.</p>
     <ul class="mac-list">
       <li class="mac mac-easy">
-        <kbd class="mac-key">1</kbd><div class="mac-what"><h3>Easy Bolt</h3><p>Sends your pet; Shadow Bolt. Alt: Shadowburn (before it, Life Tap: health for mana).</p></div>
+        <kbd class="mac-key">1</kbd><div class="mac-what"><h3>Easy Bolt</h3><p>This sends your pet in and casts Shadow Bolt. Hold Alt for Shadowburn, or Life Tap (health for mana) before you know it.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Bolt">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /petattack [harm,nodead]
 /cast [mod:alt,known:17877] Shadowburn; [mod:alt] Life Tap; Shadow Bolt</code></pre></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">2</kbd><div class="mac-what"><h3>Easy DoTs</h3><p>Sends your pet; each press the next of Corruption, Bane of Agony, Immolate. <span class="muted">Before level 8 the key casts only Immolate; from 8 it takes turns with all three.</span></p></div>
+        <kbd class="mac-key">2</kbd><div class="mac-what"><h3>Easy DoTs</h3><p>Each press sends your pet in and casts the next of Corruption, Bane of Agony and Immolate. <span class="muted">Before level 8 the key casts only Immolate; from 8 it takes turns with all three.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy DoTs">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /petattack [nomod,harm,nodead]
@@ -921,20 +921,20 @@
 /cast [@cursor] Rain of Fire</code></pre></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">3</kbd><div class="mac-what"><h3>Easy Drain <span class="mac-from">level 10</span></h3><p>Drain Life on an enemy (Drain Soul before you have it), never cut short. Alt: Drain Soul. <span class="muted">Drain Soul is learned at level 10, Drain Life at 14.</span></p></div>
+        <kbd class="mac-key">3</kbd><div class="mac-what"><h3>Easy Drain <span class="mac-from">level 10</span></h3><p>This casts Drain Life on an enemy, or Drain Soul before you know it, and never cuts it short. Hold Alt for Drain Soul. <span class="muted">Drain Soul is learned at level 10, Drain Life at 14.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Drain">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip [known:689] Drain Life; Drain Soul
 /stopmacro [channeling]
 /cast [mod:alt,harm,nodead] Drain Soul; [known:689,harm,nodead] Drain Life; [harm,nodead] Drain Soul</code></pre></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">Q</kbd><div class="mac-what"><h3>Pet ability</h3><p>Spell Lock, Seduction or Fire Shield (groupmate, else you). Alt: Sacrifice (kills your Voidwalker).<span class="mac-fixed">Fixed 28 Dec. Copied it before? Copy it again.</span></p></div>
+        <kbd class="mac-key">Q</kbd><div class="mac-what"><h3>Pet ability</h3><p>This uses your pet's skill: Spell Lock, Seduction, or Fire Shield on a groupmate or you. Hold Alt to Sacrifice your Voidwalker.<span class="mac-fixed">Fixed 28 Dec. Copied it before? Copy it again.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Pet ability">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [pet:Felhunter,@mouseover,harm,nodead][pet:Felhunter,harm] Spell Lock; [pet:Succubus/Incubus,@mouseover,harm,nodead][pet:Succubus/Incubus,harm] Seduction; [pet:Voidwalker,mod:alt] Sacrifice; [pet:Imp,party][pet:Imp,@player] Fire Shield</code></pre><p>The demon needs range to the enemy, not to you. Seduction breaks on any damage, your own DoTs included. Idea from <a href="https://icy-veins.com/wow-classic/classic-guide-to-warlocks-best-macros">icy-veins.com</a>, <a href="https://docs.google.com/document/d/1PmAPvVda-340ryYPuhdQ9rBTlHsh2WkMPm84F7TMEsg">Dive and Anilusion</a>.</p></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">E</kbd><div class="mac-what"><h3>Easy Panic <span class="mac-from">level 8</span></h3><p>Fear, mouseover first. Alt: Death Coil (your wand before you have it). <span class="muted">Fear is learned at level 8, Death Coil at 42.</span></p></div>
+        <kbd class="mac-key">E</kbd><div class="mac-what"><h3>Easy Panic <span class="mac-from">level 8</span></h3><p>This casts Fear on the enemy under your mouse, or your target. Hold Alt for Death Coil, or your wand before you know it. <span class="muted">Fear is learned at level 8, Death Coil at 42.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Panic">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Fear
 /cast [mod:alt,known:6789] Death Coil; [mod:alt] !Shoot; [@mouseover,harm,nodead][harm,nodead] Fear</code></pre></details>
@@ -943,43 +943,43 @@
     <h3 class="mac-more">Leveling</h3>
     <ul class="mac-list">
       <li class="mac">
-        <div class="mac-what"><h3>Fear <span class="mac-from">level 8</span></h3><p>Fears your focus (Alt), the enemy under your mouse, or your target, without changing targets.</p></div>
+        <div class="mac-what"><h3>Fear <span class="mac-from">level 8</span></h3><p>This Fears the enemy under your mouse, or your target, without changing your target. Hold Alt to Fear your focus.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Fear">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Fear
 /cast [mod:alt,@focus,harm,nodead][@mouseover,harm,nodead][harm,nodead] Fear</code></pre><p>Alt needs a focus (right-click a portrait, Set Focus). A feared enemy can run into others; damage can end Fear early. Idea from <a href="https://www.zockify.com/classic/warlock/macros/">zockify.com</a>, <a href="https://docs.google.com/document/d/1PmAPvVda-340ryYPuhdQ9rBTlHsh2WkMPm84F7TMEsg">Dive and Anilusion</a>, <a href="https://warcraft.wiki.gg/wiki/Useful_macros_for_warlocks">warcraft.wiki.gg</a> (CC BY-SA 4.0).</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Pet attack</h3><p>Sends your demon at the enemy under your mouse, or your target.</p></div>
+        <div class="mac-what"><h3>Pet attack</h3><p>This sends your demon at the enemy under your mouse, or your target.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Pet attack">Copy</button>
         <details><summary>See the text</summary><pre><code>/petattack [@mouseover,harm,nodead][harm,nodead]</code></pre><p>In a group, right-click Torment on the pet bar to stop its autocast: it taunts enemies off the tank. Idea from <a href="https://www.briankoponen.com/world-warcraft-classic-warlock-macros/">briankoponen.com</a>, <a href="https://docs.google.com/document/d/1PmAPvVda-340ryYPuhdQ9rBTlHsh2WkMPm84F7TMEsg">Dive and Anilusion</a>, <a href="https://icy-veins.com/wow-classic/classic-guide-to-warlocks-best-macros">icy-veins.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Pet back</h3><p>Calls your demon back to you and stops it attacking anything.</p></div>
+        <div class="mac-what"><h3>Pet back</h3><p>This calls your demon back to you and stops it attacking anything.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Pet back">Copy</button>
         <details><summary>See the text</summary><pre><code>/petfollow
 /petpassive</code></pre><p>It leaves the demon on passive: it won't defend you until you send it in or set it to Defensive. Idea from <a href="https://icy-veins.com/wow-classic/classic-guide-to-warlocks-best-macros">icy-veins.com</a>, <a href="https://www.briankoponen.com/world-warcraft-classic-warlock-macros/">briankoponen.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Wand</h3><p>Starts your wand, safe to press again while it's shooting. <span class="muted">Needs a wand.</span></p></div>
+        <div class="mac-what"><h3>Wand</h3><p>This starts your wand. Pressing it again while it shoots won't stop it. <span class="muted">Needs a wand.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Wand">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast !Shoot</code></pre><p>Out of range the press is refused and not kept; press again in range. On Forever it also won't fire while you move. Idea from <a href="https://icy-veins.com/wow-classic/classic-guide-to-warlocks-best-macros">icy-veins.com</a>, <a href="https://www.zockify.com/classic/warlock/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>DoTs</h3><p>Bane of Agony, Corruption, then Immolate, one per press; a new target starts over.</p></div>
+        <div class="mac-what"><h3>DoTs</h3><p>This casts Bane of Agony, then Corruption, then Immolate, one each press. A new target starts it over.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy DoTs">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /stopmacro [noharm][dead]
 /castsequence reset=target Bane of Agony, Corruption, Immolate</code></pre><p>Only at a live enemy you target. It can't see resists or DoTs already up; past Immolate it starts all three again. Idea from <a href="https://www.briankoponen.com/world-warcraft-classic-warlock-macros/">briankoponen.com</a>, <a href="https://www.zockify.com/classic/warlock/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Drain Life <span class="mac-from">level 14</span></h3><p>Drain Life, safe to press again while it's still channelling.</p></div>
+        <div class="mac-what"><h3>Drain Life <span class="mac-from">level 14</span></h3><p>This casts Drain Life. Pressing it again while it channels won't cut it short.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Drain Life">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [nochanneling:Drain Life] Drain Life</code></pre><p>Idea from <a href="https://icy-veins.com/wow-classic/classic-guide-to-warlocks-best-macros">icy-veins.com</a>, <a href="https://docs.google.com/document/d/1PmAPvVda-340ryYPuhdQ9rBTlHsh2WkMPm84F7TMEsg">Dive and Anilusion</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Drain Soul <span class="mac-from">level 10</span></h3><p>Rank 1 Drain Soul for a Soul Shard, safe to press again while it's channelling.</p></div>
+        <div class="mac-what"><h3>Drain Soul <span class="mac-from">level 10</span></h3><p>This casts Drain Soul at rank 1 to get a Soul Shard. Pressing it again while it channels won't cut it short.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Drain Soul">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [nochanneling:Drain Soul] Drain Soul(Rank 1)</code></pre><p>Let it channel: the longer it runs, the surer the shard. Idea from <a href="https://docs.google.com/document/d/1PmAPvVda-340ryYPuhdQ9rBTlHsh2WkMPm84F7TMEsg">Dive and Anilusion</a>, <a href="https://www.zockify.com/classic/warlock/macros/">zockify.com</a>.</p></details>
@@ -995,7 +995,7 @@
     <h3 class="mac-more">Dungeons and raids</h3>
     <ul class="mac-list">
       <li class="mac">
-        <div class="mac-what"><h3>Rain of Fire <span class="mac-from">level 20</span></h3><p>Rain of Fire lands where your mouse points, in one press. <span class="muted">Rain of Fire is learned at level 20.</span></p></div>
+        <div class="mac-what"><h3>Rain of Fire <span class="mac-from">level 20</span></h3><p>This drops Rain of Fire where your mouse points, in one press. <span class="muted">Rain of Fire is learned at level 20.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Rain of Fire">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [@cursor] Rain of Fire</code></pre><p>Aim at the ground: on the sky nothing is cast. To reveal a stealthed rogue cheaply, write Rain of Fire(Rank 1). Idea from <a href="https://www.zockify.com/classic/warlock/macros/">zockify.com</a>, <a href="https://docs.google.com/document/d/1PmAPvVda-340ryYPuhdQ9rBTlHsh2WkMPm84F7TMEsg">Dive and Anilusion</a>.</p></details>
@@ -1016,12 +1016,12 @@
       <li>In WoW: <strong>Esc &gt; Macros &gt; New</strong>. Type a name, pick the question mark icon, press <strong>Okay</strong>.</li>
       <li>Click the big empty box, press <strong>Ctrl+V</strong> (Mac: Cmd+V), then <strong>Save</strong>. Drag the icon to your bar.</li>
     </ol>
-    <p class="mac-how mac-phone">WoW isn't on your phone. On the computer you play on, go to <strong>unbotheredwarlords.github.io/macros</strong>.</p>
+    <p class="mac-how mac-phone">These are easiest to copy on the computer you play on. Open <strong>unbotheredwarlords.github.io/macros</strong> there.</p>
     <h3 class="mac-more">Start here</h3>
     <p class="mac-how mac-keys">The boxes show the key we'd give each one. Any key works.</p>
     <ul class="mac-list">
       <li class="mac mac-easy">
-        <kbd class="mac-key">1</kbd><div class="mac-what"><h3>Easy Attack</h3><p>Mortal Strike, Bloodthirst or Shield Slam once learned, else Sunder Armor. Alt: Charge, Intercept. <span class="muted">Sunder Armor is learned at level 10; until then the key is Heroic Strike.</span></p></div>
+        <kbd class="mac-key">1</kbd><div class="mac-what"><h3>Easy Attack</h3><p>This uses Mortal Strike, Bloodthirst or Shield Slam once you know one, or else Sunder Armor. Hold Alt to Charge or Intercept. <span class="muted">Sunder Armor is learned at level 10; until then the key is Heroic Strike.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Attack">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /targetenemy [nomod,noharm][nomod,dead]
@@ -1029,7 +1029,7 @@
 /cast [mod:alt,nocombat] Charge; [mod:alt] Intercept; [known:12294] Mortal Strike; [known:23881] Bloodthirst; [known:23922] Shield Slam; [known:7386] Sunder Armor; Heroic Strike</code></pre><p>With no target it picks the nearest enemy. Charge needs Battle Stance, Intercept Berserker; F (Charge) swaps for you.</p></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">2</kbd><div class="mac-what"><h3>Easy Combo <span class="mac-from">level 10</span></h3><p>Execute, Overpower, Revenge or Sunder Armor, whichever your stance allows. Alt: Hamstring. <span class="muted">Hamstring is learned at level 8, Sunder Armor at 10, Overpower at 12, Revenge at 14, Execute at 24.</span></p></div>
+        <kbd class="mac-key">2</kbd><div class="mac-what"><h3>Easy Combo <span class="mac-from">level 10</span></h3><p>This uses Execute, Overpower, Revenge or Sunder Armor, whichever your stance allows. Hold Alt for Hamstring. <span class="muted">Hamstring is learned at level 8, Sunder Armor at 10, Overpower at 12, Revenge at 14, Execute at 24.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Combo">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /startattack
@@ -1041,20 +1041,20 @@
 /cast Sunder Armor</code></pre></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">3</kbd><div class="mac-what"><h3>Easy AoE <span class="mac-from">level 6</span></h3><p>Thunder Clap; Whirlwind in Berserker. Alt: Cleave.</p></div>
+        <kbd class="mac-key">3</kbd><div class="mac-what"><h3>Easy AoE <span class="mac-from">level 6</span></h3><p>This casts Thunder Clap, or Whirlwind in Berserker Stance. Hold Alt for Cleave.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy AoE">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /startattack
 /cast [mod:alt] Cleave; [stance:3] Whirlwind; Thunder Clap</code></pre><p>Cleave replaces your next white swing like Heroic Strike; use Alt only with spare rage.</p></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">Q</kbd><div class="mac-what"><h3>Interrupt <span class="mac-from">level 12</span></h3><p>Shield Bash with a shield on. Without one: Berserker Stance, then Pummel. Mouseover first. <span class="muted">Shield Bash is learned at level 12, Pummel at 38.</span><span class="mac-fixed">Fixed 28 Dec. Copied it before? Copy it again.</span></p></div>
+        <kbd class="mac-key">Q</kbd><div class="mac-what"><h3>Interrupt <span class="mac-from">level 12</span></h3><p>With a shield, this Shield Bashes the enemy under your mouse, or your target. Without one, it takes Berserker Stance, then Pummels. <span class="muted">Shield Bash is learned at level 12, Pummel at 38.</span><span class="mac-fixed">Fixed 28 Dec. Copied it before? Copy it again.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Interrupt">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [equipped:Shields,stance:1/2,@mouseover,harm,nodead][equipped:Shields,stance:1/2] Shield Bash; [stance:1/2,known:6552] Berserker Stance; [@mouseover,harm,nodead][] Pummel</code></pre><p>Without a shield the first press may only swap stance; press again to Pummel. Idea from <a href="https://camelot.allakhazam.com/wiki/Warrior_macros_(WoW)">allakhazam.com</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Warrior/Macros">almarsguides.com</a>, <a href="https://ioiooi.github.io/notes/gaming/wow-macros-warrior.html">ioiooi.github.io</a>.</p></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">E</kbd><div class="mac-what"><h3>Easy Survive <span class="mac-from">level 10</span></h3><p>Defensive Stance, then Last Stand (or Shield Wall). Alt: Berserker Stance, then Berserker Rage. <span class="muted">Defensive Stance is learned at level 10, Shield Wall at 28, Berserker Stance at 30; Last Stand is a talent.</span></p></div>
+        <kbd class="mac-key">E</kbd><div class="mac-what"><h3>Easy Survive <span class="mac-from">level 10</span></h3><p>This takes Defensive Stance, then casts Last Stand, or Shield Wall without it. Hold Alt for Berserker Stance, then Berserker Rage. <span class="muted">Defensive Stance is learned at level 10, Shield Wall at 28, Berserker Stance at 30; Last Stand is a talent.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Survive">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [mod:alt,stance:3] Berserker Rage; [mod:alt] Berserker Stance
@@ -1065,13 +1065,13 @@
     <h3 class="mac-more">Leveling</h3>
     <ul class="mac-list">
       <li class="mac">
-        <div class="mac-what"><h3>Charge <span class="mac-from">level 4</span></h3><p>Charge out of combat, Intercept in combat; swaps to the stance each one needs. <span class="muted">Berserker Stance and Intercept come at level 30; until then the combat half does nothing.</span></p></div>
+        <div class="mac-what"><h3>Charge <span class="mac-from">level 4</span></h3><p>Out of combat this Charges, and in combat it Intercepts. It takes the stance each one needs first. <span class="muted">Berserker Stance and Intercept come at level 30; until then the combat half does nothing.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Charge">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [nocombat,stance:1] Charge; [combat,stance:3] Intercept; [nocombat] Battle Stance; Berserker Stance</code></pre><p>In the wrong stance the press only swaps; press again to charge. Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Warrior/Macros">almarsguides.com</a>, <a href="https://camelot.allakhazam.com/wiki/Warrior_macros_(WoW)">allakhazam.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Heroic Strike</h3><p>Situational rage dump (50+ rage): queues Heroic Strike; Alt cancels a queued swing.</p></div>
+        <div class="mac-what"><h3>Heroic Strike</h3><p>This queues Heroic Strike to spend rage, best at 50 rage or more. Hold Alt to cancel a queued swing.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Heroic Strike">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /stopcasting [mod:alt]
@@ -1081,7 +1081,7 @@
 /cast [nomod] Heroic Strike</code></pre><p>With no target it picks the nearest enemy. At low rage it starves Sunder, Overpower and Mortal Strike. Idea from <a href="https://ioiooi.github.io/notes/gaming/wow-macros-warrior.html">ioiooi.github.io</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Warrior/Macros">almarsguides.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Sunder Armor <span class="mac-from">level 10</span></h3><p>Sunders your target and starts attacking, picking the nearest enemy if you have none.</p></div>
+        <div class="mac-what"><h3>Sunder Armor <span class="mac-from">level 10</span></h3><p>This Sunders your target and starts attacking. With no target, it picks the nearest enemy.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Sunder Armor">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cleartarget [dead][help]
@@ -1090,7 +1090,7 @@
 /startattack</code></pre><p>Idea from <a href="https://ioiooi.github.io/notes/gaming/wow-macros-warrior.html">ioiooi.github.io</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Warrior/Macros">almarsguides.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Overpower <span class="mac-from">level 12</span></h3><p>Swaps to Battle Stance if needed and Overpowers after your target dodges.</p></div>
+        <div class="mac-what"><h3>Overpower <span class="mac-from">level 12</span></h3><p>This takes Battle Stance if needed and uses Overpower after your target dodges.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Overpower">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Overpower
 /startattack
@@ -1098,13 +1098,13 @@
 /cast Overpower</code></pre><p>It can't tell you the dodge happened; press it when the button lights up. Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Warrior/Macros">almarsguides.com</a>, <a href="https://ioiooi.github.io/notes/gaming/wow-macros-warrior.html">ioiooi.github.io</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Stance <span class="mac-from">level 10</span></h3><p>Swaps Battle and Defensive Stance on one key; Alt goes to Berserker Stance. <span class="muted">Defensive Stance comes at level 10 and Berserker Stance at 30; until then the swap does nothing.</span></p></div>
+        <div class="mac-what"><h3>Stance <span class="mac-from">level 10</span></h3><p>This swaps between Battle and Defensive Stance on one key. Hold Alt for Berserker Stance. <span class="muted">Defensive Stance comes at level 10 and Berserker Stance at 30; until then the swap does nothing.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Stance">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [mod:alt] Berserker Stance; [stance:1] Defensive Stance; Battle Stance</code></pre><p>Stances share a short cooldown, so a fast second press may do nothing. Idea from <a href="https://us.forums.blizzard.com/en/wow/t/warrior-stance-macro-question/325533">Nawww on the Blizzard forums</a>, <a href="https://ioiooi.github.io/notes/gaming/wow-macros-warrior.html">ioiooi.github.io</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Hamstring <span class="mac-from">level 8</span></h3><p>Hamstrings your target and keeps you attacking; leaves Defensive Stance if you're in it.</p></div>
+        <div class="mac-what"><h3>Hamstring <span class="mac-from">level 8</span></h3><p>This Hamstrings your target and keeps you attacking. It leaves Defensive Stance first if you're in it.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Hamstring">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Hamstring
 /startattack
@@ -1112,7 +1112,7 @@
 /cast Hamstring</code></pre><p>In Defensive Stance the press only swaps; press again to hamstring. Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Warrior/Macros">almarsguides.com</a>, <a href="https://ioiooi.github.io/notes/gaming/wow-macros-warrior.html">ioiooi.github.io</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Ranged</h3><p>Throws or shoots with the ranged weapon you wear, then starts your swings for when they reach you.</p></div>
+        <div class="mac-what"><h3>Ranged</h3><p>This throws or shoots with the ranged weapon you wear. Then it starts your swings for when the enemy reaches you.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Ranged">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [worn:Thrown] Throw; [worn:Bows] Shoot Bow; [worn:Guns] Shoot Gun; [worn:Crossbows] Shoot Crossbow
@@ -1129,21 +1129,21 @@
     <h3 class="mac-more">Dungeons and raids</h3>
     <ul class="mac-list">
       <li class="mac">
-        <div class="mac-what"><h3>Taunt <span class="mac-from">level 10</span></h3><p>Taunts the enemy under your mouse, or your target, from Defensive Stance.</p></div>
+        <div class="mac-what"><h3>Taunt <span class="mac-from">level 10</span></h3><p>This takes Defensive Stance if needed and Taunts the enemy under your mouse, or your target.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Taunt">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Taunt
 /cast [nostance:2] Defensive Stance
 /cast [@mouseover,harm,nodead][harm,nodead] Taunt</code></pre><p>In the wrong stance the press only swaps; press again to taunt. Idea from <a href="https://ioiooi.github.io/notes/gaming/wow-macros-warrior.html">ioiooi.github.io</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Warrior/Macros">almarsguides.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Berserker Rage <span class="mac-from">level 30</span></h3><p>Swaps to Berserker Stance if needed and uses Berserker Rage.</p></div>
+        <div class="mac-what"><h3>Berserker Rage <span class="mac-from">level 30</span></h3><p>This takes Berserker Stance if needed and uses Berserker Rage.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Berserker Rage">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Berserker Rage
 /cast [nostance:3] Berserker Stance
 /cast Berserker Rage</code></pre><p>In the wrong stance the press only swaps; press again for the rage. Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Warrior/Macros">almarsguides.com</a>, <a href="https://ioiooi.github.io/notes/gaming/wow-macros-warrior.html">ioiooi.github.io</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Shield Wall <span class="mac-from">level 28</span></h3><p>Shield Wall; from another stance, the first press swaps to Defensive Stance. <span class="muted">Needs a shield on.</span></p></div>
+        <div class="mac-what"><h3>Shield Wall <span class="mac-from">level 28</span></h3><p>This casts Shield Wall. From another stance, the first press takes Defensive Stance. <span class="muted">Needs a shield on.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Shield Wall">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Shield Wall
 /cast [stance:2] Shield Wall; Defensive Stance</code></pre><p>It can't put a shield on for you; equip one first. Idea from <a href="https://icy-veins.com/wow-classic/classic-guide-to-warriors-best-macros">icy-veins.com</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Warrior/Macros">almarsguides.com</a>, <a href="https://ioiooi.github.io/notes/gaming/wow-macros-warrior.html">ioiooi.github.io</a>.</p></details>
@@ -1164,7 +1164,7 @@
       <li>In WoW: <strong>Esc &gt; Macros &gt; New</strong>. Type a name, pick the question mark icon, press <strong>Okay</strong>.</li>
       <li>Click the big empty box, press <strong>Ctrl+V</strong> (Mac: Cmd+V), then <strong>Save</strong>. Drag the icon to your bar.</li>
     </ol>
-    <p class="mac-how mac-phone">WoW isn't on your phone. On the computer you play on, go to <strong>unbotheredwarlords.github.io/macros</strong>.</p>
+    <p class="mac-how mac-phone">These are easiest to copy on the computer you play on. Open <strong>unbotheredwarlords.github.io/macros</strong> there.</p>
     <ul class="mac-list">
       <li class="mac">
         <div class="mac-what"><h3>Bandage</h3><p>Bandages the friend under your mouse, else your friendly target, else you. Alt: yourself.</p></div>
@@ -1181,7 +1181,7 @@
       <li>In WoW: <strong>Esc &gt; Macros &gt; New</strong>. Type a name, pick the question mark icon, press <strong>Okay</strong>.</li>
       <li>Click the big empty box, press <strong>Ctrl+V</strong> (Mac: Cmd+V), then <strong>Save</strong>. Drag the icon to your bar.</li>
     </ol>
-    <p class="mac-how mac-phone">WoW isn't on your phone. On the computer you play on, go to <strong>unbotheredwarlords.github.io/macros</strong>.</p>
+    <p class="mac-how mac-phone">These are easiest to copy on the computer you play on. Open <strong>unbotheredwarlords.github.io/macros</strong> there.</p>
     <ul class="mac-list">
       <li class="mac">
         <div class="mac-what"><h3>Fish</h3><p>Casts your line; with Alt held, puts a Shiny Bauble on your pole instead.</p></div>
@@ -1200,7 +1200,7 @@
       <li>In WoW: <strong>Esc &gt; Macros &gt; New</strong>. Type a name, pick the question mark icon, press <strong>Okay</strong>.</li>
       <li>Click the big empty box, press <strong>Ctrl+V</strong> (Mac: Cmd+V), then <strong>Save</strong>. Drag the icon to your bar.</li>
     </ol>
-    <p class="mac-how mac-phone">WoW isn't on your phone. On the computer you play on, go to <strong>unbotheredwarlords.github.io/macros</strong>.</p>
+    <p class="mac-how mac-phone">These are easiest to copy on the computer you play on. Open <strong>unbotheredwarlords.github.io/macros</strong> there.</p>
     <ul class="mac-list">
       <li class="mac">
         <div class="mac-what"><h3>Herbs or Ore</h3><p>Tracks herbs on your minimap; with Alt held, tracks ore instead.</p></div>
@@ -1217,7 +1217,7 @@
       <li>In WoW: <strong>Esc &gt; Macros &gt; New</strong>. Type a name, pick the question mark icon, press <strong>Okay</strong>.</li>
       <li>Click the big empty box, press <strong>Ctrl+V</strong> (Mac: Cmd+V), then <strong>Save</strong>. Drag the icon to your bar.</li>
     </ol>
-    <p class="mac-how mac-phone">WoW isn't on your phone. On the computer you play on, go to <strong>unbotheredwarlords.github.io/macros</strong>.</p>
+    <p class="mac-how mac-phone">These are easiest to copy on the computer you play on. Open <strong>unbotheredwarlords.github.io/macros</strong> there.</p>
     <ul class="mac-list">
       <li class="mac">
         <div class="mac-what"><h3>Ore or Herbs</h3><p>Tracks ore on your minimap; with Alt held, tracks herbs instead.</p></div>
