@@ -1,0 +1,48 @@
+/* The macros page (scripts/site_macros.py). One class shows at a time: the one the address names (/macros#mage). */
+.mac-class { display: none; max-width: 52rem; margin: 0 auto; scroll-margin-top: 100vh; }   /* the page stays at its top */
+.mac-class:target { display: block; }
+.section:has(.mac-class:target) > h1, .section:has(.mac-class:target) > .mac-pick { position: absolute; left: -999rem; }
+.page-macros .section { padding-top: var(--s-6); }
+.page-macros .mac-class h2 { margin: 0 0 var(--s-2); font-size: var(--fs-h2-sm); text-align: left; }
+.mac-how { color: var(--muted); font-size: var(--fs-small); margin-bottom: var(--s-3); }
+.mac-how strong { color: var(--text); }
+.mac-more { margin: var(--s-6) 0 var(--s-3); }
+.mac-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.mac { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-4); align-items: center;
+  padding: var(--s-2) 0; border-bottom: 1px solid var(--line); }
+.mac-easy { grid-template-columns: 2.5rem minmax(0, 1fr) auto; }
+.mac-key { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; font: 700 var(--fs-h3)/1 var(--sans);
+  color: var(--gold); border: 1px solid var(--line-hi); border-radius: var(--radius-sm); }
+.mac h3 { font-size: var(--fs-body); }
+.mac-what p { font-size: var(--fs-small); line-height: 1.4; }
+.mac-fixed { display: block; color: var(--gold); }
+.mac-copy { min-width: 6.5rem; min-height: 2.75rem; padding: 0 var(--s-4); font: 700 var(--fs-small)/1.2 var(--sans); cursor: pointer;
+  color: var(--ember-ink); background: var(--ember); border: 1px solid var(--ember); border-radius: var(--radius-sm); }
+.mac-copy:hover { background: var(--ember-hover); }
+.mac-copy.done { color: var(--ember-100); background: transparent; }
+.mac details { grid-column: 1 / -1; font-size: var(--fs-label); }
+.mac-easy details { grid-column: 2 / -1; }
+.mac summary { width: fit-content; min-height: 1.5rem; color: var(--muted); cursor: pointer; }
+.mac details p { margin-top: var(--s-2); color: var(--muted); }
+.mac pre { margin: var(--s-2) 0 0; }
+.mac pre code { display: block; padding: var(--s-3); white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+.mac-tabs { max-width: 52rem; margin: var(--s-6) auto; }
+.mac-tabs ul { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.mac-tabs a { display: block; padding: var(--s-2) var(--s-4); color: var(--text); text-decoration: none; border: 1px solid var(--line);
+  border-radius: var(--radius-sm); }
+.mac-tabs a:hover { border-color: var(--ember); }
+.mac-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2) var(--s-5); padding-left: 1.2em; line-height: 1.4; }
+.mac-keys { margin: 0 0 var(--s-2); }
+.mac-phone { display: none; }
+@media (hover: none) and (pointer: coarse) {   /* a phone or tablet: WoW isn't there, so there's nothing to copy for */
+  .mac-phone { display: block; color: var(--text); font-size: var(--fs-body); }
+  .mac-steps, .mac-copy { display: none; }
+}
+@media (max-width: 45.99rem) {   /* a phone: what it does gets the whole width, under its name and button */
+  .mac-steps { grid-template-columns: 1fr; }
+  .mac-what { display: contents; }
+  .mac-what p { grid-column: 1 / -1; grid-row: 2; margin-top: var(--s-1); }
+  .mac details, .mac-easy details { grid-column: 1 / -1; }
+}
+@media print { .mac-copy, .mac-tabs { display: none; } }
+.mac-said { position: absolute; left: -999rem; }   /* for a screen reader: site/copy.js says what was copied */
