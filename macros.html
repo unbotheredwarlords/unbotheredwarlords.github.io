@@ -117,13 +117,6 @@
 /cast [nomod] Maul</code></pre><p>Spamming Maul at low rage starves your Bear bar. Without enough rage when the swing lands, it stays a plain hit. Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Druid/Macros">almarsguides.com</a>, <a href="https://us.forums.blizzard.com/en/wow/t/totally-pawesome-druid-macros-tested-in-beta-and-ready-for-classic/255251">Bleu on the Blizzard forums</a>, <a href="https://www.warcrafttavern.com/wow-classic/guides/druid-macros/">warcrafttavern.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Opener <span class="mac-from">level 24</span></h3><p>In Prowl this Pounces, or Ravages with Alt. Out of Prowl it uses Rake, or Shred with Alt, and starts attacking.<span class="mac-fixed">Fixed 28 Dec. Copied it before? Copy it again.</span></p></div>
-        <button class="mac-copy" type="button" aria-label="Copy Opener">Copy</button>
-        <details><summary>See the text</summary><pre><code>#showtooltip
-/startattack [nostealth]
-/cast [mod:alt,stealth,known:6785] Ravage; [mod:alt] Shred; [stealth,known:9005] Pounce; Rake</code></pre><p>Ravage and Shred work only from behind the target; from the front the Alt press fails. Idea from <a href="https://icy-veins.com/wow-classic/classic-guide-to-druids-best-macros">icy-veins.com</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Druid/Macros">almarsguides.com</a>, <a href="https://us.forums.blizzard.com/en/wow/t/totally-pawesome-druid-macros-tested-in-beta-and-ready-for-classic/255251">Bleu on the Blizzard forums</a>.</p></details>
-      </li>
-      <li class="mac">
         <div class="mac-what"><h3>Rejuvenation <span class="mac-from">level 4</span></h3><p>This casts Rejuvenation on the friend under your mouse, your friendly target, or you. It leaves your form first. Hold Alt to heal yourself.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Rejuvenation">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Rejuvenation
@@ -152,7 +145,7 @@
 /cast [swimming] !Aquatic Form; [outdoors,known:783] !Travel Form; !Cat Form</code></pre><p>It doesn't change form by itself when you reach water or go inside; press it again there. Idea from <a href="https://icy-veins.com/wow-classic/classic-guide-to-druids-best-macros">icy-veins.com</a>, <a href="https://www.briankoponen.com/world-warcraft-classic-druid-macros/">briankoponen.com</a>, <a href="https://warcraft.wiki.gg/wiki/Useful_macros_for_druids">warcraft.wiki.gg</a> (CC BY-SA 4.0).</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Attack</h3><p>Starts your auto attack. If you have no target, or yours is dead, it picks the nearest enemy.</p></div>
+        <div class="mac-what"><h3>Attack</h3><p>This starts your auto attack. If you have no target, or yours is dead, it picks the nearest enemy.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Attack">Copy</button>
         <details><summary>See the text</summary><pre><code>/cleartarget [dead][help]
 /targetenemy [noexists]
@@ -176,7 +169,7 @@
 /cast [mod:alt,@player][@mouseover,help,nodead][help,nodead][@player] Innervate</code></pre><p>It raises Spirit-based mana regeneration for 20 seconds, so it does most for a healer with high Spirit. Idea from <a href="https://us.forums.blizzard.com/en/wow/t/totally-pawesome-druid-macros-tested-in-beta-and-ready-for-classic/255251">Bleu on the Blizzard forums</a>, <a href="https://www.warcrafttavern.com/wow-classic/guides/druid-macros/">warcrafttavern.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Trinkets</h3><p>Uses both trinkets on one key. It's handy right before your big cooldown.</p></div>
+        <div class="mac-what"><h3>Trinkets</h3><p>This uses both trinkets on one key. It's handy right before your big cooldown.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Trinkets">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /use 13
@@ -264,14 +257,6 @@
 /petpassive</code></pre><p>It doesn't make the pet faster; it walks back at its own speed. Idea from <a href="https://www.icy-veins.com/wow-classic/classic-guide-to-hunters-best-macros">icy-veins.com</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Hunter/Macros">almarsguides.com</a>, <a href="https://warcrafttavern.com/wow-classic/guides/hunter-macros-tips">warcrafttavern.com</a>, <a href="https://www.zockify.com/classic/hunter/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Arcane Shot <span class="mac-from">level 6</span></h3><p>This fires Arcane Shot and keeps Auto Shot going, on the same press. <span class="muted">Arcane Shot at level 6.</span></p></div>
-        <button class="mac-copy" type="button" aria-label="Copy Arcane Shot">Copy</button>
-        <details><summary>See the text</summary><pre><code>#showtooltip
-/targetenemy [noexists][help]
-/cast Arcane Shot
-/cast !Auto Shot</code></pre><p>With no target it picks the nearest enemy. Out of range both fail: open with the Auto Shot macro. Idea from <a href="https://warcrafttavern.com/wow-classic/guides/hunter-macros-tips">warcrafttavern.com</a>, <a href="https://us.forums.blizzard.com/en/wow/t/hunter-macros-classic/306685">Zizx on the Blizzard forums</a>.</p></details>
-      </li>
-      <li class="mac">
         <div class="mac-what"><h3>Mark and pet <span class="mac-from">level 6</span></h3><p>This puts Hunter's Mark on your target and sends your pet in, on the same press.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Mark and pet">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Hunter's Mark
@@ -279,16 +264,7 @@
 /petattack</code></pre><p>In a group the pet goes in at once: wait for the tank, or use Hunter's Mark alone. Idea from <a href="https://www.icy-veins.com/wow-classic/classic-guide-to-hunters-best-macros">icy-veins.com</a>, <a href="https://warcraft.wiki.gg/wiki/Useful_macros_for_hunters">warcraft.wiki.gg</a> (CC BY-SA 4.0).</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Melee</h3><p>This starts melee and uses Raptor Strike, or Mongoose Bite after you dodge.</p></div>
-        <button class="mac-copy" type="button" aria-label="Copy Melee">Copy</button>
-        <details><summary>See the text</summary><pre><code>#showtooltip
-/stopcasting
-/cast Raptor Strike
-/startattack
-/cast Mongoose Bite</code></pre><p>It can't move you into melee range or out of it; with Auto Attack/Auto Shot on, stepping back switches you to Auto Shot. Idea from <a href="https://www.icy-veins.com/wow-classic/classic-guide-to-hunters-best-macros">icy-veins.com</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Hunter/Macros">almarsguides.com</a>, <a href="https://warcrafttavern.com/wow-classic/guides/hunter-macros-tips">warcrafttavern.com</a>.</p></details>
-      </li>
-      <li class="mac">
-        <div class="mac-what"><h3>Attack</h3><p>Starts your auto attack. If you have no target, or yours is dead, it picks the nearest enemy.</p></div>
+        <div class="mac-what"><h3>Attack</h3><p>This starts your auto attack. If you have no target, or yours is dead, it picks the nearest enemy.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Attack">Copy</button>
         <details><summary>See the text</summary><pre><code>/cleartarget [dead][help]
 /targetenemy [noexists]
@@ -328,7 +304,7 @@
 /cast [@cursor] Flare</code></pre><p>Aim at the ground: with the mouse on the sky or out of range nothing is cast. Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Hunter/Macros">almarsguides.com</a>, <a href="https://warcrafttavern.com/wow-classic/guides/hunter-macros-tips">warcrafttavern.com</a>, <a href="https://www.zockify.com/classic/hunter/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Trinkets</h3><p>Uses both trinkets on one key. It's handy right before your big cooldown.</p></div>
+        <div class="mac-what"><h3>Trinkets</h3><p>This uses both trinkets on one key. It's handy right before your big cooldown.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Trinkets">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /use 13
@@ -348,7 +324,7 @@
     <p class="mac-how mac-keys">The boxes show the key we'd give each one. Any key works.</p>
     <ul class="mac-list">
       <li class="mac mac-easy">
-        <kbd class="mac-key">1</kbd><div class="mac-what"><h3>Easy Bolt <span class="mac-from">level 4</span></h3><p>Frostbolt, or Fireball if you know Pyroblast. Hold Alt for cooldowns, then Pyroblast or Fire Blast. <span class="muted">Frostbolt is learned at level 4; until then, cast Fireball from your spellbook.</span></p></div>
+        <kbd class="mac-key">1</kbd><div class="mac-what"><h3>Easy Bolt <span class="mac-from">level 4</span></h3><p>This casts Frostbolt, or Fireball once you know Pyroblast. Hold Alt for cooldowns, then Pyroblast or Fire Blast. <span class="muted">Frostbolt is learned at level 4; until then, cast Fireball from your spellbook.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Bolt">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [mod:alt,known:12043] Presence of Mind
@@ -357,28 +333,28 @@
 /cast [mod:alt,known:12043,known:11366] Pyroblast; [mod:alt] Fire Blast; [known:11366] Fireball; Frostbolt</code></pre></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">2</kbd><div class="mac-what"><h3>Easy Finish <span class="mac-from">level 8</span></h3><p>Arcane Missiles on an enemy, or Arcane Intellect on a friend or you. Hold Alt for your wand. <span class="muted">Arcane Missiles is learned at level 8.</span></p></div>
+        <kbd class="mac-key">2</kbd><div class="mac-what"><h3>Easy Finish <span class="mac-from">level 8</span></h3><p>This casts Arcane Missiles on an enemy, or Arcane Intellect on a friend or you. Hold Alt for your wand. <span class="muted">Arcane Missiles is learned at level 8.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Finish">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /stopmacro [channeling]
 /cast [mod:alt] !Shoot; [help,nodead] Arcane Intellect; [harm,nodead] Arcane Missiles; [@player] Arcane Intellect</code></pre></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">3</kbd><div class="mac-what"><h3>Easy AoE <span class="mac-from">level 14</span></h3><p>Casts Arcane Explosion, or removes a friend's curse if you target them. Hold Alt for Frost Nova. <span class="muted">Frost Nova is learned at level 10, Arcane Explosion at 14, Remove Lesser Curse at 18.</span></p></div>
+        <kbd class="mac-key">3</kbd><div class="mac-what"><h3>Easy AoE <span class="mac-from">level 14</span></h3><p>This casts Arcane Explosion, or removes a curse from a friend you target. Hold Alt for Frost Nova. <span class="muted">Frost Nova is learned at level 10, Arcane Explosion at 14, Remove Lesser Curse at 18.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy AoE">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /stopcasting [mod:alt]
 /cast [mod:alt] Frost Nova; [help,nodead] Remove Lesser Curse; Arcane Explosion</code></pre></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">Q</kbd><div class="mac-what"><h3>Counterspell <span class="mac-from">level 24</span></h3><p>Stops your own cast to interrupt the enemy under your mouse, or your target. <span class="muted">Counterspell is learned at level 24.</span></p></div>
+        <kbd class="mac-key">Q</kbd><div class="mac-what"><h3>Counterspell <span class="mac-from">level 24</span></h3><p>This stops your cast and Counterspells the enemy under your mouse, or your target. <span class="muted">Counterspell is learned at level 24.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Counterspell">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Counterspell
 /stopcasting
 /cast [@mouseover,harm,nodead][harm,nodead] Counterspell</code></pre><p>It can't wait for the enemy to start casting; press it when their cast bar shows. Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Mage/Macros">almarsguides.com</a>, <a href="https://www.zockify.com/classic/mage/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac mac-easy">
-        <kbd class="mac-key">E</kbd><div class="mac-what"><h3>Easy Escape <span class="mac-from">level 20</span></h3><p>Blinks you away, even mid-cast. Hold Alt for Ice Block, or Mana Shield until you have it. <span class="muted">Blink and Mana Shield are learned at level 20; Ice Block is a talent.</span></p></div>
+        <kbd class="mac-key">E</kbd><div class="mac-what"><h3>Easy Escape <span class="mac-from">level 20</span></h3><p>This stops your cast and Blinks you away. Hold Alt for Ice Block, or Mana Shield until you have it. <span class="muted">Blink and Mana Shield are learned at level 20; Ice Block is a talent.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Easy Escape">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /stopcasting
@@ -388,45 +364,45 @@
     <h3 class="mac-more">Leveling</h3>
     <ul class="mac-list">
       <li class="mac">
-        <div class="mac-what"><h3>Blink <span class="mac-from">level 20</span></h3><p>Blinks right away, even if you're in the middle of a cast.</p></div>
+        <div class="mac-what"><h3>Blink <span class="mac-from">level 20</span></h3><p>This stops your cast and Blinks you forward right away.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Blink">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Blink
 /stopcasting
 /cast Blink</code></pre><p>Blink goes straight ahead 20 yards and stops at a wall or a ledge; it can't pick a direction. Idea from <a href="https://briankoponen.com/world-warcraft-classic-mage-macros/">briankoponen.com</a>, <a href="https://www.zockify.com/classic/mage/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Conjure <span class="mac-from">level 4</span></h3><p>Makes water. Hold Alt to make food.</p></div>
+        <div class="mac-what"><h3>Conjure <span class="mac-from">level 4</span></h3><p>This makes water. Hold Alt to make food.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Conjure">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [mod:alt] Conjure Food; Conjure Water</code></pre><p>Idea from <a href="https://www.icy-veins.com/wow-classic/classic-guide-to-mages-best-macros">icy-veins.com</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Mage/Macros">almarsguides.com</a>, <a href="https://www.zockify.com/classic/mage/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Frost Nova <span class="mac-from">level 10</span></h3><p>Freezes enemies next to you right away, even if you're in the middle of a cast.</p></div>
+        <div class="mac-what"><h3>Frost Nova <span class="mac-from">level 10</span></h3><p>This stops your cast and freezes the enemies next to you right away.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Frost Nova">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Frost Nova
 /stopcasting
 /cast Frost Nova</code></pre><p>Idea from <a href="https://briankoponen.com/world-warcraft-classic-mage-macros/">briankoponen.com</a>, <a href="https://www.zockify.com/classic/mage/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Frostbolt <span class="mac-from">level 4</span></h3><p>Casts your best Frostbolt. Hold Alt for rank 1, a cheap way to slow something down.</p></div>
+        <div class="mac-what"><h3>Frostbolt <span class="mac-from">level 4</span></h3><p>This casts Frostbolt. Hold Alt for rank 1, a cheap way to slow an enemy down.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Frostbolt">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [mod:alt] Frostbolt(Rank 1); Frostbolt</code></pre><p>Rank 1 does little damage and its slow is shorter than higher ranks'. Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Mage/Macros">almarsguides.com</a>, <a href="https://www.icy-veins.com/wow-classic/classic-guide-to-mages-best-macros">icy-veins.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Wand</h3><p>Starts your wand. Pressing it again won't stop it by accident. <span class="muted">Needs a wand.</span></p></div>
+        <div class="mac-what"><h3>Wand</h3><p>This starts your wand. Pressing it again while it shoots won't stop it. <span class="muted">Needs a wand.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Wand">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast !Shoot</code></pre><p>Out of range the press is refused and not kept; press again in range. On Forever it also won't fire while you move. Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Mage/Macros">almarsguides.com</a>, <a href="https://www.zockify.com/classic/mage/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Arcane Missiles <span class="mac-from">level 8</span></h3><p>Casts Arcane Missiles. Pressing it again too early won't cut the cast short.</p></div>
+        <div class="mac-what"><h3>Arcane Missiles <span class="mac-from">level 8</span></h3><p>This casts Arcane Missiles. Pressing it again while it channels won't cut it short.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Arcane Missiles">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /cast [nochanneling:Arcane Missiles] Arcane Missiles</code></pre><p>Idea from <a href="https://www.icy-veins.com/wow-classic/classic-guide-to-mages-best-macros">icy-veins.com</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Mage/Macros">almarsguides.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Attack</h3><p>Starts your auto attack. If you have no target, or yours is dead, it picks the nearest enemy.</p></div>
+        <div class="mac-what"><h3>Attack</h3><p>This starts your auto attack. If you have no target, or yours is dead, it picks the nearest enemy.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Attack">Copy</button>
         <details><summary>See the text</summary><pre><code>/cleartarget [dead][help]
 /targetenemy [noexists]
@@ -436,14 +412,14 @@
     <h3 class="mac-more">Dungeons and raids</h3>
     <ul class="mac-list">
       <li class="mac">
-        <div class="mac-what"><h3>Remove Curse <span class="mac-from">level 18</span></h3><p>Removes a curse from whoever is under your mouse, your friendly target, or you. <span class="muted">Remove Lesser Curse is learned at level 18.</span></p></div>
+        <div class="mac-what"><h3>Remove Curse <span class="mac-from">level 18</span></h3><p>This removes a curse from the friend under your mouse, your friendly target, or you. Hold Alt to cast it on yourself. <span class="muted">Remove Lesser Curse is learned at level 18.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Remove Curse">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /stopcasting
 /cast [mod:alt,@player][@mouseover,help,nodead][help,nodead][@player] Remove Lesser Curse</code></pre><p>Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Mage/Macros">almarsguides.com</a>, <a href="https://www.zockify.com/classic/mage/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Ice Block <span class="mac-from">level 25</span></h3><p>Puts you in Ice Block at once, even mid-cast. Press it again to come out early. <span class="muted">Ice Block is a Frost talent.</span></p></div>
+        <div class="mac-what"><h3>Ice Block <span class="mac-from">level 25</span></h3><p>This stops your cast and puts you in Ice Block. Press it again to come out early. <span class="muted">Ice Block is a Frost talent.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Ice Block">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Ice Block
 /stopcasting
@@ -451,7 +427,7 @@
 /cast Ice Block</code></pre><p>While blocked you can't act at all; this only shortens the block. Idea from <a href="https://www.icy-veins.com/wow-classic/classic-guide-to-mages-best-macros">icy-veins.com</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Mage/Macros">almarsguides.com</a>, <a href="https://www.zockify.com/classic/mage/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Trinkets</h3><p>Uses both trinkets on one key. It's handy right before your big cooldown.</p></div>
+        <div class="mac-what"><h3>Trinkets</h3><p>This uses both trinkets on one key. It's handy right before your big cooldown.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Trinkets">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /use 13
@@ -533,7 +509,7 @@
 /castsequence reset=30 Seal of Righteousness, Judgement, Judgement</code></pre><p>It waits while Judgement cools down. Neither spell starts your swings: use the Attack macro in Every class. Idea from <a href="https://us.forums.blizzard.com/en/wow/t/paladin-here-are-some-nice-macros-to-keep-an-eye-on-in-classic/178643">Conkatonk on the Blizzard forums</a>, <a href="https://briankoponen.com/world-warcraft-classic-paladin-macros">briankoponen.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Attack</h3><p>Starts your auto attack. If you have no target, or yours is dead, it picks the nearest enemy.</p></div>
+        <div class="mac-what"><h3>Attack</h3><p>This starts your auto attack. If you have no target, or yours is dead, it picks the nearest enemy.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Attack">Copy</button>
         <details><summary>See the text</summary><pre><code>/cleartarget [dead][help]
 /targetenemy [noexists]
@@ -550,7 +526,7 @@
 /cancelaura Blessing of Protection</code></pre><p>It can't end Forbearance: you still can't be bubbled again for a minute. Idea from <a href="https://icy-veins.com/wow-classic/classic-guide-to-paladins-best-macros">icy-veins.com</a>, <a href="https://www.method.gg/guides/protection-paladin/interface-and-macros">method.gg</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Trinkets</h3><p>Uses both trinkets on one key. It's handy right before your big cooldown.</p></div>
+        <div class="mac-what"><h3>Trinkets</h3><p>This uses both trinkets on one key. It's handy right before your big cooldown.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Trinkets">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /use 13
@@ -629,7 +605,7 @@
 /cast [nochanneling:Mind Flay] Mind Flay</code></pre><p>Idea from <a href="https://www.zockify.com/classic/priest/macros/">zockify.com</a>, <a href="https://warcraft.wiki.gg/wiki/Useful_macros_for_priests">warcraft.wiki.gg</a> (CC BY-SA 4.0).</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Attack</h3><p>Starts your auto attack. If you have no target, or yours is dead, it picks the nearest enemy.</p></div>
+        <div class="mac-what"><h3>Attack</h3><p>This starts your auto attack. If you have no target, or yours is dead, it picks the nearest enemy.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Attack">Copy</button>
         <details><summary>See the text</summary><pre><code>/cleartarget [dead][help]
 /targetenemy [noexists]
@@ -646,7 +622,7 @@
 /cast [@mouseover,harm,nodead][harm,nodead] Silence</code></pre><p>Idea from <a href="https://www.zockify.com/classic/priest/macros/">zockify.com</a>, <a href="https://icy-veins.com/wow-classic/classic-guide-to-priests-best-addons-and-macros">icy-veins.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Trinkets</h3><p>Uses both trinkets on one key. It's handy right before your big cooldown.</p></div>
+        <div class="mac-what"><h3>Trinkets</h3><p>This uses both trinkets on one key. It's handy right before your big cooldown.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Trinkets">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /use 13
@@ -715,25 +691,11 @@
 /cast [nostealth] Stealth</code></pre><p>It can't move you behind or into range; the opener fails until you're there. Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Rogue/Macros">almarsguides.com</a>, <a href="https://www.briankoponen.com/world-warcraft-classic-rogue-macros/">briankoponen.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Sinister Strike</h3><p>This starts attacking and uses Riposte when it lights up, or Sinister Strike when it doesn't.</p></div>
-        <button class="mac-copy" type="button" aria-label="Copy Sinister Strike">Copy</button>
-        <details><summary>See the text</summary><pre><code>#showtooltip Sinister Strike
-/startattack
-/cast Riposte
-/cast Sinister Strike</code></pre><p>Without the Riposte talent the Riposte line just does nothing. Idea from <a href="https://www.zockify.com/classic/rogue/macros/">zockify.com</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Rogue/Macros">almarsguides.com</a>.</p></details>
-      </li>
-      <li class="mac">
         <div class="mac-what"><h3>Ambush <span class="mac-from">level 18</span></h3><p>In Stealth this opens with Ambush. Out of Stealth it puts you in Stealth first.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Ambush">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Ambush
 /cast [stealth] Ambush
 /cast [nostealth] Stealth</code></pre><p>Ambush needs a dagger and to be behind the target; it fails until both are true. Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Rogue/Macros">almarsguides.com</a>, <a href="https://www.briankoponen.com/world-warcraft-classic-rogue-macros/">briankoponen.com</a>.</p></details>
-      </li>
-      <li class="mac">
-        <div class="mac-what"><h3>Stealth</h3><p>This puts you in Stealth, and pressing it again never takes you out.</p></div>
-        <button class="mac-copy" type="button" aria-label="Copy Stealth">Copy</button>
-        <details><summary>See the text</summary><pre><code>#showtooltip Stealth
-/cast [nostealth] Stealth</code></pre><p>Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Rogue/Macros">almarsguides.com</a>, <a href="https://www.zockify.com/classic/rogue/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac">
         <div class="mac-what"><h3>Pick Pocket <span class="mac-from">level 4</span></h3><p>This picks your target's pocket, then opens with Cheap Shot, on one press.</p></div>
@@ -750,7 +712,7 @@
 /cast [worn:Thrown] Throw; [worn:Bows] Shoot Bow; [worn:Guns] Shoot Gun; [worn:Crossbows] Shoot Crossbow</code></pre><p>It can't tell an empty quiver or ammo pouch; bows and guns need ammo. Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Rogue/Macros">almarsguides.com</a>, <a href="https://www.zockify.com/classic/rogue/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Attack</h3><p>Starts your auto attack. If you have no target, or yours is dead, it picks the nearest enemy.</p></div>
+        <div class="mac-what"><h3>Attack</h3><p>This starts your auto attack. If you have no target, or yours is dead, it picks the nearest enemy.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Attack">Copy</button>
         <details><summary>See the text</summary><pre><code>/cleartarget [dead][help]
 /targetenemy [noexists]
@@ -781,7 +743,7 @@
 /stopattack [@mouseover,noexists][@mouseover,dead][@mouseover,help]</code></pre><p>Bleeds or Deadly Poison ticking on the target will still break Gouge. Idea from <a href="https://www.zockify.com/classic/rogue/macros/">zockify.com</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Rogue/Macros">almarsguides.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Trinkets</h3><p>Uses both trinkets on one key. It's handy right before your big cooldown.</p></div>
+        <div class="mac-what"><h3>Trinkets</h3><p>This uses both trinkets on one key. It's handy right before your big cooldown.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Trinkets">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /use 13
@@ -860,7 +822,7 @@
 /startattack</code></pre><p>Without the talent the press only starts your swings. Idea from <a href="https://icy-veins.com/wow-classic/classic-guide-to-shamans-best-macros">icy-veins.com</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Shaman/Macros">almarsguides.com</a>, <a href="https://warcraft.wiki.gg/wiki/Useful_macros_for_shamans">warcraft.wiki.gg</a> (CC BY-SA 4.0), <a href="https://www.zockify.com/classic/shaman/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Attack</h3><p>Starts your auto attack. If you have no target, or yours is dead, it picks the nearest enemy.</p></div>
+        <div class="mac-what"><h3>Attack</h3><p>This starts your auto attack. If you have no target, or yours is dead, it picks the nearest enemy.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Attack">Copy</button>
         <details><summary>See the text</summary><pre><code>/cleartarget [dead][help]
 /targetenemy [noexists]
@@ -883,7 +845,7 @@
 /castsequence reset=4 Chain Lightning, Earth Shock</code></pre><p>The shock shares your interrupt's cooldown: hold it when a caster needs stopping. Trolls can add /cast Berserking first. Idea from <a href="https://icy-veins.com/wow-classic/classic-guide-to-shamans-best-macros">icy-veins.com</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Shaman/Macros">almarsguides.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Trinkets</h3><p>Uses both trinkets on one key. It's handy right before your big cooldown.</p></div>
+        <div class="mac-what"><h3>Trinkets</h3><p>This uses both trinkets on one key. It's handy right before your big cooldown.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Trinkets">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /use 13
@@ -985,7 +947,7 @@
 /cast [nochanneling:Drain Soul] Drain Soul(Rank 1)</code></pre><p>Let it channel: the longer it runs, the surer the shard. Idea from <a href="https://docs.google.com/document/d/1PmAPvVda-340ryYPuhdQ9rBTlHsh2WkMPm84F7TMEsg">Dive and Anilusion</a>, <a href="https://www.zockify.com/classic/warlock/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Attack</h3><p>Starts your auto attack. If you have no target, or yours is dead, it picks the nearest enemy.</p></div>
+        <div class="mac-what"><h3>Attack</h3><p>This starts your auto attack. If you have no target, or yours is dead, it picks the nearest enemy.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Attack">Copy</button>
         <details><summary>See the text</summary><pre><code>/cleartarget [dead][help]
 /targetenemy [noexists]
@@ -1001,7 +963,7 @@
 /cast [@cursor] Rain of Fire</code></pre><p>Aim at the ground: on the sky nothing is cast. To reveal a stealthed rogue cheaply, write Rain of Fire(Rank 1). Idea from <a href="https://www.zockify.com/classic/warlock/macros/">zockify.com</a>, <a href="https://docs.google.com/document/d/1PmAPvVda-340ryYPuhdQ9rBTlHsh2WkMPm84F7TMEsg">Dive and Anilusion</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Trinkets</h3><p>Uses both trinkets on one key. It's handy right before your big cooldown.</p></div>
+        <div class="mac-what"><h3>Trinkets</h3><p>This uses both trinkets on one key. It's handy right before your big cooldown.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Trinkets">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /use 13
@@ -1081,15 +1043,6 @@
 /cast [nomod] Heroic Strike</code></pre><p>With no target it picks the nearest enemy. At low rage it starves Sunder, Overpower and Mortal Strike. Idea from <a href="https://ioiooi.github.io/notes/gaming/wow-macros-warrior.html">ioiooi.github.io</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Warrior/Macros">almarsguides.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Sunder Armor <span class="mac-from">level 10</span></h3><p>This Sunders your target and starts attacking. With no target, it picks the nearest enemy.</p></div>
-        <button class="mac-copy" type="button" aria-label="Copy Sunder Armor">Copy</button>
-        <details><summary>See the text</summary><pre><code>#showtooltip
-/cleartarget [dead][help]
-/targetenemy [noexists]
-/cast Sunder Armor
-/startattack</code></pre><p>Idea from <a href="https://ioiooi.github.io/notes/gaming/wow-macros-warrior.html">ioiooi.github.io</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Warrior/Macros">almarsguides.com</a>.</p></details>
-      </li>
-      <li class="mac">
         <div class="mac-what"><h3>Overpower <span class="mac-from">level 12</span></h3><p>This takes Battle Stance if needed and uses Overpower after your target dodges.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Overpower">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Overpower
@@ -1119,7 +1072,7 @@
 /startattack</code></pre><p>One shot per press: only a hunter's Auto Shot repeats, and no macro can repeat it. Bows and guns need ammo. Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Rogue/Macros">almarsguides.com</a>, <a href="https://www.zockify.com/classic/rogue/macros/">zockify.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Attack</h3><p>Starts your auto attack. If you have no target, or yours is dead, it picks the nearest enemy.</p></div>
+        <div class="mac-what"><h3>Attack</h3><p>This starts your auto attack. If you have no target, or yours is dead, it picks the nearest enemy.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Attack">Copy</button>
         <details><summary>See the text</summary><pre><code>/cleartarget [dead][help]
 /targetenemy [noexists]
@@ -1136,20 +1089,13 @@
 /cast [@mouseover,harm,nodead][harm,nodead] Taunt</code></pre><p>In the wrong stance the press only swaps; press again to taunt. Idea from <a href="https://ioiooi.github.io/notes/gaming/wow-macros-warrior.html">ioiooi.github.io</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Warrior/Macros">almarsguides.com</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Berserker Rage <span class="mac-from">level 30</span></h3><p>This takes Berserker Stance if needed and uses Berserker Rage.</p></div>
-        <button class="mac-copy" type="button" aria-label="Copy Berserker Rage">Copy</button>
-        <details><summary>See the text</summary><pre><code>#showtooltip Berserker Rage
-/cast [nostance:3] Berserker Stance
-/cast Berserker Rage</code></pre><p>In the wrong stance the press only swaps; press again for the rage. Idea from <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Warrior/Macros">almarsguides.com</a>, <a href="https://ioiooi.github.io/notes/gaming/wow-macros-warrior.html">ioiooi.github.io</a>.</p></details>
-      </li>
-      <li class="mac">
         <div class="mac-what"><h3>Shield Wall <span class="mac-from">level 28</span></h3><p>This casts Shield Wall. From another stance, the first press takes Defensive Stance. <span class="muted">Needs a shield on.</span></p></div>
         <button class="mac-copy" type="button" aria-label="Copy Shield Wall">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip Shield Wall
 /cast [stance:2] Shield Wall; Defensive Stance</code></pre><p>It can't put a shield on for you; equip one first. Idea from <a href="https://icy-veins.com/wow-classic/classic-guide-to-warriors-best-macros">icy-veins.com</a>, <a href="https://almarsguides.com/wow/gettingstarted/Classes/Classic/Warrior/Macros">almarsguides.com</a>, <a href="https://ioiooi.github.io/notes/gaming/wow-macros-warrior.html">ioiooi.github.io</a>.</p></details>
       </li>
       <li class="mac">
-        <div class="mac-what"><h3>Trinkets</h3><p>Uses both trinkets on one key. It's handy right before your big cooldown.</p></div>
+        <div class="mac-what"><h3>Trinkets</h3><p>This uses both trinkets on one key. It's handy right before your big cooldown.</p></div>
         <button class="mac-copy" type="button" aria-label="Copy Trinkets">Copy</button>
         <details><summary>See the text</summary><pre><code>#showtooltip
 /use 13
