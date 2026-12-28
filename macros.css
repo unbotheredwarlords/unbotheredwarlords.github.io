@@ -52,6 +52,7 @@
 .mac-keys { margin: 0 0 var(--s-2); }
 .mac-more + .mac-keys { margin-top: calc(-1 * var(--s-2)); }
 .mac-phone { display: none; }
+@media (pointer: coarse) { .mac summary { min-height: 44px; line-height: 44px; } }
 @media (hover: none) and (pointer: coarse) {   /* a phone or tablet: WoW isn't there, so there's nothing to copy for */
   .mac-phone { display: block; color: var(--text); font-size: var(--fs-body); }
   .mac-steps, .mac-copy { display: none; }
