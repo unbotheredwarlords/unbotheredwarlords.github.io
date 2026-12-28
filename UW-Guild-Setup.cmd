@@ -291,11 +291,25 @@ function SafeRemove([string]$p) {
     return
   }
   if ($item.PSIsContainer) {
+    if ($item.Attributes -band [IO.FileAttributes]::ReadOnly) {           # Windows won't delete a read-only folder
+      $item.Attributes = [IO.FileAttributes]::Normal
+    }
     foreach ($c in [IO.Directory]::GetFileSystemEntries($p)) { SafeRemove $c }
     [IO.Directory]::Delete($p, $false)
   } else {
     $item.Attributes = [IO.FileAttributes]::Normal
     [IO.File]::Delete($p)
+  }
+}
+
+function MoveFolder([string]$from, [string]$to) {
+  # One rename: the whole folder moves or nothing does. Move-Item goes file by file when something in the folder is open,
+  # stops half way and leaves both halves. A virus scanner lets go of new files within a second or two, so it tries again.
+  for ($n = 1; ; $n++) {
+    try { [IO.Directory]::Move($from, $to); return } catch {
+      if ($n -ge 4) { throw $_.Exception.GetBaseException().Message }
+      Start-Sleep -Milliseconds 500
+    }
   }
 }
 
@@ -451,39 +465,62 @@ function DropWholeCopies($known) {
   }
 }
 
+function BesideAddOns([string]$addonsDir) {
+  # Where the new folder waits to go in, and the old one until the new one is in: outside AddOns. An AddOns that is a link
+  # can be on another drive, which a rename can't cross, so there it's inside (the game loads no folder without its own .toc).
+  if (IsLink $addonsDir) { return $addonsDir }
+  return (Split-Path -Parent $addonsDir)
+}
+
+function ClearOld([string]$addonsDir) {
+  # The folder an update replaced goes. One that Windows won't delete gets another name, so it never blocks the next update
+  # and never comes back as the addon.
+  $beside = BesideAddOns $addonsDir
+  $backup = Join-Path $beside "$ADDON.uw-old"
+  foreach ($stuck in @([IO.Directory]::GetDirectories($beside, "$ADDON.uw-old-*"))) { try { SafeRemove $stuck } catch { } }
+  try { SafeRemove $backup } catch { MoveFolder $backup ("$backup-" + [DateTime]::UtcNow.Ticks) }
+}
+
 function SwapIn([string]$addonsDir, [string]$stage) {
   # The staged folder becomes AddOns\UW_Guild; the old one comes back if that fails.
   $here = Join-Path $addonsDir $ADDON
-  $backup = Join-Path (Split-Path -Parent $addonsDir) "$ADDON.uw-old"
+  $backup = Join-Path (BesideAddOns $addonsDir) "$ADDON.uw-old"
   if (-not (Test-Path -LiteralPath $addonsDir)) { New-Item -ItemType Directory -Path $addonsDir -Force | Out-Null }
   $moved = $false
   try {
     if (Test-Path -LiteralPath $here) {
-      SafeRemove $backup
-      Move-Item -LiteralPath $here -Destination $backup
+      ClearOld $addonsDir
+      # Windows can allow taking a folder out of AddOns and refuse putting one in: find out while the old one is still there.
+      $try = Join-Path $addonsDir "$ADDON.uw-try"
+      New-Item -ItemType Directory -Path $try -Force | Out-Null
+      SafeRemove $try
+      MoveFolder $here $backup
       $moved = $true
     }
-    Move-Item -LiteralPath $stage -Destination $here
+    MoveFolder $stage $here
   } catch {
-    if ($moved -and -not (Test-Path -LiteralPath $here)) { Move-Item -LiteralPath $backup -Destination $here }
-    SafeRemove $stage
-    throw "couldn't swap the addon folder (is a file in it open?): $($_.Exception.Message)"
+    $why = $_.Exception.Message.TrimEnd('.')
+    if ($moved) {
+      try { MoveFolder $backup $here } catch { $why += ". Your UW_Guild is safe in $backup. The next update will put it back" }
+    }
+    try { SafeRemove $stage } catch { }
+    throw "couldn't swap the addon folder (is a file in it open?): $why"
   }
-  try { SafeRemove $backup } catch { }
+  try { ClearOld $addonsDir } catch { }
 }
 
 function FinishCutSwap([string]$addonsDir) {
   # The PC went off between the swap's two renames: the only copy is the old one, so it goes back first. One left
   # beside a finished update goes, or a UW_Guild deleted later would come back from it.
   $here = Join-Path $addonsDir $ADDON
-  $backup = Join-Path (Split-Path -Parent $addonsDir) "$ADDON.uw-old"
+  $backup = Join-Path (BesideAddOns $addonsDir) "$ADDON.uw-old"
   if (-not (Test-Path -LiteralPath $backup -PathType Container) -or (IsLink $backup)) { return }
   if ((Test-Path -LiteralPath $here) -or (IsLink $here)) {
-    try { SafeRemove $backup } catch { }
+    try { ClearOld $addonsDir } catch { }
     return
   }
   if (-not (Test-Path -LiteralPath $addonsDir)) { New-Item -ItemType Directory -Path $addonsDir -Force | Out-Null }
-  Move-Item -LiteralPath $backup -Destination $here
+  MoveFolder $backup $here
 }
 
 function PutMineBack([string]$addonsDir) {
@@ -496,7 +533,7 @@ function PutMineBack([string]$addonsDir) {
     if (SameFolder $here $copies[-1]) { return }
     $script:SavedCopy = SaveCopy $here (TocVersion (Join-Path $here "$ADDON.toc")) "-replaced"
   }
-  $stage = Join-Path (Split-Path -Parent $addonsDir) "$ADDON.uw-new"
+  $stage = Join-Path (BesideAddOns $addonsDir) "$ADDON.uw-new"
   SafeRemove $stage
   try { CopyFolder $copies[-1] $stage } catch { SafeRemove $stage; throw }
   SwapIn $addonsDir $stage
@@ -646,7 +683,8 @@ function Update([string]$addonsDir, [string]$own = "") {
     if ($haveKey -gt $wantKey) { return "newer" }
     $before = ReadBefore $addonsDir
     if (-not $before) { $before = StartBefore $addonsDir }
-    if ($have -eq $want -and $own -ne "Guild") { return "current" }
+    # Someone who runs the setup because the addon looks broken gets lost files back, though the version is right.
+    if ($have -eq $want -and $own -ne "Guild" -and ($Quiet -or -not (FilesGone $addonsDir))) { return "current" }
 
     $copyFirst = $false
     $known = $null
@@ -671,10 +709,8 @@ function Update([string]$addonsDir, [string]$own = "") {
     if ($got -ne $sha) { throw "the download's SHA-256 doesn't match version.json" }
 
     Add-Type -AssemblyName System.IO.Compression.FileSystem
-    $interface = Split-Path -Parent $addonsDir
-    $stage = Join-Path $interface "$ADDON.uw-new"     # outside AddOns, same drive: the swap is two renames
-    $backup = Join-Path $interface "$ADDON.uw-old"
-    foreach ($d in @($stage, $backup)) { SafeRemove $d }
+    $stage = Join-Path (BesideAddOns $addonsDir) "$ADDON.uw-new"          # same drive: the swap is two renames
+    SafeRemove $stage
     $zip = [IO.Compression.ZipFile]::OpenRead($zipFile)
     try {
       CheckEntries $zip $want
@@ -780,6 +816,16 @@ function NoteInstalled([string]$addonsDir) {
   WriteState (StateFile "installed" $addonsDir) @{ files = $files }
 }
 
+function FilesGone([string]$addonsDir) {
+  # True when one of the files we installed has gone missing since.
+  $list = ReadState (StateFile "installed" $addonsDir)
+  if (-not $list) { return $false }
+  foreach ($file in $list.files.PSObject.Properties) {
+    if (-not (Test-Path -LiteralPath (Join-Path (Join-Path $addonsDir $ADDON) $file.Name))) { return $true }
+  }
+  return $false
+}
+
 function ChangedSince([string]$addonsDir) {
   # Files changed or added since our last install; $null when that install left no list (an older setup of ours).
   $list = ReadState (StateFile "installed" $addonsDir)
@@ -845,7 +891,7 @@ function Undo-UW([string]$AddOns) {
   }
   FinishCutSwap $AddOns
   if (IsLink $here) { throw "AddOns\$ADDON is a link to another folder; replace it by hand" }
-  $stage = Join-Path (Split-Path -Parent $AddOns) "$ADDON.uw-new"
+  $stage = Join-Path (BesideAddOns $AddOns) "$ADDON.uw-new"
   SafeRemove $stage                                   # what a setup or an undo that stopped halfway left
   $lines = @()
   $copy = ""
@@ -868,7 +914,7 @@ function Undo-UW([string]$AddOns) {
     $lines += "The UW Guild you had before setup is back."
   } elseif ($there) {
     # Out of AddOns in one move, so the game never sees half of it.
-    try { Move-Item -LiteralPath $here -Destination $stage } catch {
+    try { MoveFolder $here $stage } catch {
       throw "Couldn't take UW Guild out (is a file in it open?): $($_.Exception.Message)"
     }
     SafeRemove $stage
@@ -999,7 +1045,7 @@ function Get-UWState([string]$AddOns) {
   $info = ReadSite
   $state.Latest = [string]$info.version
   if (-not $there) {
-    if (Test-Path -LiteralPath (Join-Path (Split-Path -Parent $AddOns) "$ADDON.uw-old")) { $state.Kind = "halfway" }
+    if (Test-Path -LiteralPath (Join-Path (BesideAddOns $AddOns) "$ADDON.uw-old")) { $state.Kind = "halfway" }
     return $state
   }
   if ((VersionKey $have) -gt (VersionKey $state.Latest)) { $state.Kind = "newer"; return $state }
@@ -1127,7 +1173,7 @@ function GetLook {
       }
     } finally { $zip.Dispose() }
     foreach ($old in @([IO.Directory]::GetDirectories($StateDir, "look-*"))) { SafeRemove $old }
-    Move-Item -LiteralPath $new -Destination $look
+    MoveFolder $new $look
     return $look
   } catch {
     Log "no look files: $($_.Exception.Message)"
@@ -2667,7 +2713,7 @@ $fresh = -not (Test-Path -LiteralPath (Join-Path $dir $ADDON))
 # installs it again. A UW_Guild.uw-old folder means our own update stopped half way, so that one is finished.
 $saved = ReadConfig
 if ($Quiet -and $fresh -and $saved -and $saved.auto -and
-    -not (Test-Path -LiteralPath (Join-Path (Split-Path -Parent $dir) "$ADDON.uw-old"))) {
+    -not (Test-Path -LiteralPath (Join-Path (BesideAddOns $dir) "$ADDON.uw-old"))) {
   Log "removed by hand: left alone"
   exit 0
 }
@@ -2687,8 +2733,17 @@ if ($PutBack) {
 
 $own = ""
 if ($UseGuild) { $own = "Guild" }
-try { $result = Update $dir $own } catch { Fail ("Couldn't update UW_Guild: " + $_.Exception.Message + ". Nothing changed; it tries again within the hour.") }
-$now = TocVersion (Join-Path $dir "$ADDON\$ADDON.toc")
+$toc = Join-Path $dir "$ADDON\$ADDON.toc"
+$asked = { try { TocVersion $toc } catch { "in use" } }
+$had = & $asked
+try { $result = Update $dir $own } catch {
+  $why = "Couldn't update UW_Guild: " + $_.Exception.Message.TrimEnd('.') + "."
+  if ((& $asked) -eq $had) { $why += " Nothing changed." }                # said only when it's so
+  $cfg = ReadConfig
+  if ($cfg -and $cfg.auto) { $why += " It will try again within the hour." }
+  Fail $why
+}
+$now = TocVersion $toc
 if ($result -ne "kept") { Log "$result $now ($dir)" }
 switch ($result) {
   "updated" {
