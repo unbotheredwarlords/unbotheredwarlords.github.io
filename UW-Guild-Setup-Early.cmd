@@ -86,6 +86,10 @@ $KIT = [ordered]@{
   "ForeverDungeonJournal" = @("Forever Dungeon Journal", "dungeon and raid journal")
   "DialogueUI"            = @("DialogueUI", "quest text")
 }
+# Another addon that does the same job, by AddOns folder: theirs stays, it's never listed as missing, and ours starts
+# unticked (Core.lua ns.KIT, docs/suite).
+$TWINS = @{ "OpenMap" = @("Leatrix_Maps"); "EllesmereUI" = @("ElvUI"); "Auctionator" = @("Auctioneer", "TradeSkillMaster")
+  "RareScanner" = @("SilverDragon") }
 $VERSION_RX = '^(\d{4})\.(\d{2})\.(\d{2})(?:\.(\d{4}))?-([0-9a-f]{7})$'
 
 if ($TestRun) {
@@ -133,8 +137,8 @@ function MissingKit([string]$addonsDir) {
   $out = @()
   foreach ($name in $KIT.Keys) {
     $has = Test-Path -LiteralPath (Join-Path $addonsDir $name) -PathType Container
-    if (-not $has -and $name -eq "OpenMap") {
-      $has = Test-Path -LiteralPath (Join-Path $addonsDir "Leatrix_Maps") -PathType Container
+    foreach ($twin in @($TWINS[$name])) {              # another addon that does the same job, like ElvUI
+      if ($twin -and (Test-Path -LiteralPath (Join-Path $addonsDir $twin) -PathType Container)) { $has = $true }
     }
     if (-not $has) { $out += $name }
   }
@@ -669,6 +673,7 @@ function Update([string]$addonsDir, [string]$own = "") {
   FinishCutSwap $addonsDir
   $zipFile = Join-Path $StateDir "$ADDON.zip"
   $knownFile = Join-Path $StateDir $KNOWN_FILE
+  $firstTry = $false
   try {
     $info = ReadSite
     $want = [string]$info.version
@@ -683,6 +688,7 @@ function Update([string]$addonsDir, [string]$own = "") {
     if ($haveKey -gt $wantKey) { return "newer" }
     $before = ReadBefore $addonsDir
     if (-not $before) { $before = StartBefore $addonsDir }
+    $firstTry = -not ((Test-Path -LiteralPath $here) -or $before.copy -or (Test-Path -LiteralPath (StateFile "installed" $addonsDir)))
     # Someone who runs the setup because the addon looks broken gets lost files back, though the version is right.
     if ($have -eq $want -and $own -ne "Guild" -and ($Quiet -or -not (FilesGone $addonsDir))) { return "current" }
 
@@ -747,6 +753,16 @@ function Update([string]$addonsDir, [string]$own = "") {
     WritePicks $addonsDir
     if ($known) { DropWholeCopies $known }
     return "updated"
+  } catch {
+    # A first install that put nothing in: what it unpacked goes, and then there's nothing for undo to offer.
+    $why = $_
+    if ($firstTry -and -not (Test-Path -LiteralPath $here)) {
+      try {
+        SafeRemove (Join-Path (BesideAddOns $addonsDir) "$ADDON.uw-new")
+        DropFile (StateFile "before" $addonsDir)
+      } catch { }                                      # still there: undo stays, and clears it
+    }
+    throw $why
   } finally {
     foreach ($tmpFile in @($zipFile, $knownFile)) { DropFile $tmpFile }
   }
@@ -988,10 +1004,6 @@ function Set-UWPicks([string]$AddOns, $Picks) {
 # --- What the window asks ---------------------------------------------------------------------------------------
 # installer/window.ps1 calls only Get-UWFound, Get-UWState, Install-UW, Get-UWUndo, Undo-UW and Set-UWPicks. None of them
 # prints, asks or exits; they throw one plain sentence.
-
-# Another addon that does the same job: theirs stays, and ours starts unticked (Core.lua ns.KIT, docs/suite).
-$TWINS = @{ "OpenMap" = @("Leatrix_Maps"); "EllesmereUI" = @("ElvUI"); "Auctionator" = @("Auctioneer", "TradeSkillMaster")
-  "RareScanner" = @("SilverDragon") }
 
 function Get-UWFound { return @(FindForever | ForEach-Object { $_ }) }
 

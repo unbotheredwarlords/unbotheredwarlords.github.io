@@ -2,7 +2,7 @@
   "version": "2026.12.23.0342-cb26468",
   "released": "2026-12-23T03:42Z",
   "addon_commit": "cb26468",
-  "site_commit": "912ec7b",
+  "site_commit": "f073993",
   "zip": "UW_Guild.zip",
   "zip_bytes": 1111195,
   "zip_sha256": "29a61b084d3407fccd3c052c3c1ddf099212da0e2888c557a811b8b08f8696f6",
@@ -10,7 +10,7 @@
   "interface": [
     16001
   ],
-  "known_sha256": "bc874cffdc55f462d1b6144a29a00b4366b56b98e1d13da96bf8f954208a6610",
+  "known_sha256": "61465b0072b87ddfb33f10b67499f6778fd43f4b503a07c5aeefa0fdb3fdc5a6",
   "look_sha256": "fac41b72cd84b3cad60d55da5622f5af4773fed0e8aa4d1e53abcd516acdedfe",
-  "site": "deb8e6109fffddff"
+  "site": "6d0019af09b897bb"
 }

@@ -130,7 +130,7 @@ def missing_kit(addons: Path) -> list[str]:
     for name in KIT:
         if (addons / name).is_dir():
             continue
-        if name == "OpenMap" and (addons / "Leatrix_Maps").is_dir():
+        if any((addons / twin).is_dir() for twin in TWINS.get(name, ())):     # does the same job, like ElvUI
             continue
         out.append(name)
     return out
@@ -777,6 +777,22 @@ def read_site() -> dict:
 
 
 def update(addons: Path, own: str = "") -> str:
+    """install_files, and when a first install changed nothing, its note for undo goes too: there's nothing to undo."""
+    try:
+        return install_files(addons, own)
+    except BaseException:
+        before = read_before(addons)
+        if before and not before["copy"] and not (addons / ADDON).exists() \
+                and not state_file("installed", addons).exists():
+            try:
+                safe_remove(addons.parent / (ADDON + ".uw-new"))
+                drop_file(state_file("before", addons))
+            except (Problem, OSError):
+                pass                                     # still there: undo stays, and clears it
+        raise
+
+
+def install_files(addons: Path, own: str = "") -> str:
     """'updated', 'current', 'newer' or 'kept' (the member's own changes stay). Raises Problem with a reason when it
     can't. own: "Keep" or "Guild" for a folder the member changed; "" asks them."""
     STATE.mkdir(parents=True, exist_ok=True)
