@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import contextlib
 import datetime
 import hashlib
 import http.client
@@ -72,6 +73,10 @@ PUBKEY = "<RSAKeyValue><Modulus>vKrTz422+MtsdZWaacw7a9rs22gmMvEOKfyaUnFdWLeoJJL2
 VERSION_RX = re.compile(r"^(\d{4})\.(\d{2})\.(\d{2})(?:\.(\d{4}))?-([0-9a-f]{7})$")
 # A Forever client in the process list. Under Wine its command line is the Windows path (C:\...\_forever_\Wow.exe).
 GAME_RX = re.compile(rb"[\\/]_forever_[\\/][^\\/\x00]*\.exe", re.IGNORECASE)
+
+LOCK_FILE = "update.lock"
+BUSY = "UW Guild is being updated right now. Try again in a minute"
+held = None                                                   # the open lock file, while this program works (lock)
 
 args: argparse.Namespace
 STATE: Path
@@ -136,7 +141,74 @@ def missing_kit(addons: Path) -> list[str]:
     return out
 
 
+def lock(wait: float = 60) -> bool:
+    """The hourly check, the setup window and the app menu share one staging folder and one addon folder. Two at once left
+    an addon without four of its files (Windows, 28 Dec 2026), so only the one holding this file may work. The system lets
+    go of it when the program ends, however it ends. True when this call took it: only that one calls let_go."""
+    global held
+    if held:
+        return False
+    STATE.mkdir(parents=True, exist_ok=True)
+    until = time.monotonic() + wait
+    import fcntl                                               # here: build_site.py reads this file on Windows, which has none
+    file = open(STATE / LOCK_FILE, "ab")                       # stays open: that is the lock
+    while True:
+        try:
+            if not old_check_runs():
+                fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                held = file
+                return True
+        except BlockingIOError:
+            pass
+        if time.monotonic() >= until:
+            file.close()
+            raise Problem(BUSY)
+        time.sleep(0.5)
+
+
+def my_turn() -> None:
+    # For someone at the screen: said before the wait, so a minute of nothing doesn't look stuck.
+    try:
+        lock(0)
+    except Problem:
+        say("An update is already running. Waiting for it to finish.")
+        lock()
+
+
+def let_go() -> None:
+    global held
+    if held:
+        held.close()
+    held = None
+
+
+@contextlib.contextmanager
+def one_at_a_time(wait: float = 60):
+    took = lock(wait)
+    try:
+        yield
+    finally:
+        if took:
+            let_go()
+
+
+def old_check_runs() -> bool:
+    # The hourly check runs the copy an earlier setup made. One from before the lock doesn't know it, so ask systemd if it's
+    # running. Installing replaces that copy, and then this costs nothing.
+    if args.test_run or args.no_schedule or (args.quiet and not args.window) or not SCRIPT_COPY.is_file():
+        return False
+    if LOCK_FILE in SCRIPT_COPY.read_text(encoding="utf-8", errors="replace") or not shutil.which("systemctl"):
+        return False
+    try:
+        r = subprocess.run(["systemctl", "--user", "is-active", UNIT + ".service"], capture_output=True, text=True,
+                           timeout=10, check=False)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return r.stdout.strip() in ("active", "activating")
+
+
 def done(code: int) -> None:
+    let_go()                                                   # a terminal left open must not stop the updates
     # From the app menu the terminal closes on exit: give it time to be read. Typed in a terminal, it just ends.
     if args.from_menu and not args.quiet:
         print()
@@ -576,6 +648,7 @@ def swap_in(addons: Path, stage: Path) -> None:
 def finish_cut_swap(addons: Path) -> None:
     # The PC went off between the swap's two renames: the only copy is the old one, so it goes back first. One left
     # beside a finished update goes, or a UW_Guild you delete later would come back from it.
+    clear_stages(addons)
     here, backup = addons / ADDON, addons.parent / (ADDON + ".uw-old")
     if not backup.is_dir() or backup.is_symlink():
         return
@@ -587,6 +660,17 @@ def finish_cut_swap(addons: Path) -> None:
         return
     addons.mkdir(parents=True, exist_ok=True)
     os.rename(backup, here)
+
+
+def clear_stages(addons: Path) -> None:
+    # Whatever a stopped run unpacked. "uw-next" is ours alone while we hold the lock. Setups from before the lock unpack in
+    # "uw-new" and may be busy with it right now, so that one goes only after an hour (28 Dec 2026).
+    older = addons.parent / (ADDON + ".uw-new")
+    with contextlib.suppress(Problem, OSError):
+        safe_remove(addons.parent / (ADDON + ".uw-next"))
+    with contextlib.suppress(Problem, OSError):
+        if older.lstat().st_mtime < time.time() - 3600:
+            safe_remove(older)
 
 
 def put_back(addons: Path) -> str:
@@ -601,7 +685,7 @@ def put_back(addons: Path) -> str:
         if same_folder(here, copies[-1]):
             return toc_version(here / toc)
         args.saved = str(save_copy(here, toc_version(here / toc), "-replaced"))
-    stage = addons.parent / (ADDON + ".uw-new")
+    stage = addons.parent / (ADDON + ".uw-next")
     safe_remove(stage)
     try:
         copy_folder(copies[-1], stage)
@@ -732,6 +816,16 @@ def unpack(z: zipfile.ZipFile, dest: Path) -> None:
     to_disk(dest)
 
 
+def check_stage(z: zipfile.ZipFile, stage: Path) -> None:
+    """Every file of the zip, whole, right before the folder goes in: something else may have taken one meanwhile."""
+    for e in z.infolist():
+        rel = e.filename.replace("\\", "/")[len(ADDON) + 1:]
+        if rel and not rel.endswith("/"):
+            file = stage / rel
+            if not file.is_file() or file.stat().st_size != e.file_size:
+                raise Problem(rel + " went missing while the update was unpacked")
+
+
 def known_files(info: dict) -> dict[str, set[str]]:
     """The list of every file we ever shipped, pinned by the signed version.json; {} when this site has none. One that
     doesn't arrive whole stops the update: without it, a member's edits can't be told from ours."""
@@ -785,7 +879,7 @@ def update(addons: Path, own: str = "") -> str:
         if before and not before["copy"] and not (addons / ADDON).exists() \
                 and not state_file("installed", addons).exists():
             try:
-                safe_remove(addons.parent / (ADDON + ".uw-new"))
+                safe_remove(addons.parent / (ADDON + ".uw-next"))
                 drop_file(state_file("before", addons))
             except (Problem, OSError):
                 pass                                     # still there: undo stays, and clears it
@@ -807,7 +901,11 @@ def install_files(addons: Path, own: str = "") -> str:
     if version_key(have) > version_key(want):
         return "newer"
     before = read_before(addons) or start_before(addons)
-    if have == want and own != "Guild":
+    if before["had"] == "folder" and not before["copy"] and not here.exists():
+        before["had"] = "nothing"                      # they deleted it before we ever changed it: nothing to copy or bring back
+        write_state(state_file("before", addons), before)
+    # Someone who runs the setup because the addon looks broken gets lost files back, though the version is right.
+    if have == want and own != "Guild" and ((args.quiet and not args.window) or not files_gone(addons)):
         return "current"
 
     copy_first, known, there = False, {}, here.exists()
@@ -829,7 +927,7 @@ def install_files(addons: Path, own: str = "") -> str:
         raise Problem("the download's SHA-256 doesn't match version.json")
 
     interface = addons.parent
-    stage = interface / (ADDON + ".uw-new")        # outside AddOns, same disk: the swap is two renames
+    stage = interface / (ADDON + ".uw-next")       # outside AddOns, same disk: the swap is two renames
     backup = interface / (ADDON + ".uw-old")
     for d in (stage, backup):
         safe_remove(d)
@@ -861,6 +959,12 @@ def install_files(addons: Path, own: str = "") -> str:
             before["copy"] = copy
             write_state(state_file("before", addons), before)
         log("copied the folder to " + copy)
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            check_stage(z, stage)
+    except Problem:
+        safe_remove(stage)
+        raise
     swap_in(addons, stage)
     note_installed(addons)
     write_picks(addons)
@@ -936,6 +1040,18 @@ def note_installed(addons: Path) -> None:
                 {"files": {rel: fingerprint(rel, (here / rel).read_bytes()) for rel in files_in(here)}})
 
 
+def files_gone(addons: Path) -> bool:
+    """True when a file its own TOC loads isn't there, or one we installed has gone missing since. The TOC comes first: two
+    updates at once could leave files out of our list too."""
+    here = addons / ADDON
+    toc = here / (ADDON + ".toc")
+    lines = toc.read_text(encoding="utf-8", errors="replace").splitlines() if toc.is_file() else []
+    loads = [x.strip().replace("\\", "/") for x in lines if re.fullmatch(r"\s*[^#\[]+\.(lua|xml)\s*", x, re.IGNORECASE)]
+    listed = (read_state(state_file("installed", addons)) or {}).get("files")
+    return any(ci_path(here, rel) is None for rel in loads) or \
+        any(not (here / rel).exists() for rel in (listed if isinstance(listed, dict) else ()))
+
+
 def changed_since(addons: Path) -> list[str] | None:
     """Files changed or added since our last install; None when that install left no list (an older setup of ours)."""
     listed = read_state(state_file("installed", addons))
@@ -988,6 +1104,11 @@ def undo_plan(addons: Path) -> dict:
 
 
 def undo(addons: Path) -> dict:
+    with one_at_a_time():
+        return undo_now(addons)
+
+
+def undo_now(addons: Path) -> dict:
     """Each step leaves either the old folder or the new one in place, and undo can be run again if it stops halfway."""
     if game_running():
         raise Problem("WoW Forever is open. Close it first, then press Undo UW changes again")
@@ -999,7 +1120,7 @@ def undo(addons: Path) -> dict:
     finish_cut_swap(addons)
     if here.is_symlink():
         raise Problem("AddOns/" + ADDON + " is a link to another folder; replace it by hand")
-    stage = addons.parent / (ADDON + ".uw-new")
+    stage = addons.parent / (ADDON + ".uw-next")
     safe_remove(stage)                                   # what a setup or an undo that stopped halfway left
     lines, copy, there = [], "", here.exists()
     stays = before["had"] == "folder" and not before["copy"]
@@ -1091,6 +1212,11 @@ def start_practice() -> Path:
 
 
 def game_state(addons: Path) -> dict:
+    with one_at_a_time():                                # never while the hourly check is swapping the folder
+        return game_state_now(addons)
+
+
+def game_state_now(addons: Path) -> dict:
     game = addons.parent.parent
     if addons.name.lower() != "addons" or game.name.lower() != "_forever_" or not game.is_dir():
         raise Problem("There's no WoW Forever in that folder")
@@ -1127,6 +1253,11 @@ def game_state(addons: Path) -> dict:
 
 
 def install(addons: Path, own: str = "Keep") -> dict:
+    with one_at_a_time():
+        return install_now(addons, own)
+
+
+def install_now(addons: Path, own: str) -> dict:
     if game_running():
         raise Problem("WoW Forever is open. Close it first, then try again")
     args.saved = ""
@@ -1154,7 +1285,9 @@ def get_look() -> Path | None:
     """The folder with the window's fonts and pictures, fetched once and pinned by the signed version.json; None without
     them, and then the window draws with this PC's own fonts and flat panels."""
     new = STATE / "look.new"
+    took = False
     try:
+        took = lock(10)
         sha = str(read_site().get("look_sha256", "")).lower()
         if not re.fullmatch(r"[0-9a-f]{64}", sha):
             return None
@@ -1178,6 +1311,9 @@ def get_look() -> Path | None:
     except (Problem, OSError, ValueError, zipfile.BadZipFile) as err:
         log("no look files: " + str(err))
         return None
+    finally:
+        if took:
+            let_go()
 
 
 # --- Automatic updates --------------------------------------------------------------------------------------------
@@ -1762,6 +1898,16 @@ def undone_view(m: dict) -> dict:
     return v
 
 
+def what_to_try(why: str) -> str:
+    """What someone can do about it: only a download has to do with the internet."""
+    do = "Press Try again."
+    if re.search(r"\b(site|download)\b", why):
+        do = "Check that your internet works, then press Try again."
+    if "open in another program" in why:
+        do = "Something else has your addon files open. Close WoW, CurseForge and any open AddOns folder window, then press Try again."
+    return do + " Still stuck? Whisper an officer in the game."
+
+
 def stop_view(m: dict) -> dict:
     """The screens where setup can't go on, or has nothing to do."""
     screen, close = m["Screen"], button("Close", "close")
@@ -1798,7 +1944,7 @@ def stop_view(m: dict) -> dict:
                      "It's newer than the one on the guild's site. Setup leaves it alone.", Primary=close)
     else:
         v = new_view("problem", "That didn't work", m["Error"], Primary=button("Try again", "retry"), Quiet=close,
-                     Note="Check that your internet works, then press Try again. Still stuck? Whisper an officer in the game.")
+                     Note=what_to_try(m["Error"]))
     v["Art"] = True
     if screen in ("app", "newer") and m["State"].get("HasUndo"):      # never from a test copy: setup leaves it alone
         v["Second"] = UNDO_BUTTON
@@ -2549,6 +2695,8 @@ def main(argv: list[str] | None = None) -> None:
     say("UW Guild addon setup")
     say()
     if args.remove:
+        with contextlib.suppress(Problem, OSError):      # one that's still busy after a minute doesn't keep them on
+            my_turn()
         cfg = read_config()
         if cfg.get("addons"):
             try:
@@ -2571,6 +2719,17 @@ def main(argv: list[str] | None = None) -> None:
         say("This PC gets UW_Guild from the bot's Update-Bot.cmd. Nothing changed.")
         done(0)
     say("WoW Forever: " + str(addons.parent.parent))
+
+    try:
+        if args.quiet:
+            lock(0)
+        else:
+            my_turn()
+    except (Problem, OSError) as err:
+        if args.quiet and str(err) == BUSY:
+            log("another update is running: checked later")
+            sys.exit(0)
+        fail("Couldn't update UW_Guild: " + str(err) + ". Nothing changed.")
 
     fresh = not (addons / ADDON).exists()
     # Someone who deleted the addon's folder meant it: the hourly check leaves it deleted. Running this setup, or Update

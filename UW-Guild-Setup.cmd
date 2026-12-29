@@ -108,6 +108,9 @@ $SCRIPT_COPY = Join-Path $StateDir "uw-update.ps1"
 $SAVED_DIR = Join-Path $StateDir "saved"
 $MENU = [IO.Path]::Combine([Environment]::GetFolderPath("Programs"), "UW Guild addon")
 $script:SavedCopy = ""
+$LOCK_FILE = "update.lock"
+$BUSY = "UW Guild is being updated right now. Try again in a minute"
+$script:Lock = $null
 $WINDOW_ON = $false                      # as UWWINDOW above: the Start menu runs this file without those lines
 $script:HasWindow = $false
 
@@ -123,7 +126,54 @@ function Log([string]$text) {
   } catch { }
 }
 
+function OneAtATime([int]$wait = 60) {
+  # The hourly check, the setup window and the Start menu share the same download, staging folder and addon folder. Two at
+  # once left an addon without four of its files (28 Dec 2026), so only the one holding this file may work. Windows lets go
+  # of it when the program ends, however it ends. $true when this call took it: only that one calls LetGo.
+  if ($script:Lock) { return $false }
+  if (-not (Test-Path -LiteralPath $StateDir)) { New-Item -ItemType Directory -Path $StateDir -Force | Out-Null }
+  $until = [DateTime]::UtcNow.AddSeconds($wait)
+  while ($true) {
+    if (-not (OldCheckRuns)) {
+      try {
+        $script:Lock = [IO.File]::Open((Join-Path $StateDir $LOCK_FILE), "OpenOrCreate", "ReadWrite", "None")
+        return $true
+      } catch {
+        $why = $_.Exception.GetBaseException()
+        if ($why.GetType() -ne [IO.IOException]) { throw $why.Message }       # not in use: this PC won't let us write there
+      }
+    }
+    if ([DateTime]::UtcNow -ge $until) { throw $BUSY }
+    Start-Sleep -Milliseconds 500
+  }
+}
+
+function MyTurn {
+  # For someone at the screen: said before the wait, so a minute of nothing doesn't look stuck.
+  try { $null = OneAtATime 0 } catch {
+    if ($_.Exception.Message -ne $BUSY) { throw }
+    Say "An update is already running. Waiting for it to finish."
+    $null = OneAtATime
+  }
+}
+
+function LetGo {
+  if ($script:Lock) { $script:Lock.Dispose() }
+  $script:Lock = $null
+}
+
+function OldCheckRuns {
+  # The hourly check runs the copy an earlier setup made. One from before the lock doesn't know it, so ask Windows if it's
+  # running. Installing replaces that copy, and then this costs nothing.
+  if ($TestRun -or $Quiet -or $NoSchedule -or -not (Test-Path -LiteralPath $SCRIPT_COPY)) { return $false }
+  try {
+    if ([IO.File]::ReadAllText($SCRIPT_COPY).Contains($LOCK_FILE)) { return $false }
+    return [string](Get-ScheduledTask -TaskName $TASK -ErrorAction Stop).State -eq "Running"
+  } catch { return $false }
+}
+
 function Done([int]$code) {
+  LetGo                                            # before the wait below: a window left open must not stop the updates
   # Success closes by itself (one click in all: the download); a problem waits, so it can be read.
   if (-not $Quiet -and -not $TestRun) {
     Write-Host ""
@@ -378,6 +428,18 @@ function ReadKnown([string]$text) {
   return $known
 }
 
+function ReadBytes([string]$file) {
+  # A backup or a virus scanner can hold a file for a moment, so it tries again, as MoveFolder does.
+  for ($n = 1; ; $n++) {
+    try { return ,[IO.File]::ReadAllBytes($file) } catch {
+      $why = $_.Exception.GetBaseException()
+      if ($why.GetType() -ne [IO.IOException]) { throw $why.Message }
+      if ($n -ge 4) { throw "$(Split-Path -Leaf $file) is open in another program" }
+      Start-Sleep -Milliseconds 500
+    }
+  }
+}
+
 function NotAnEdit([string]$rel) {
   return ($rel -ieq $PICKS_FILE) -or ($JUNK -contains $rel.Substring($rel.LastIndexOf('/') + 1).ToLowerInvariant())
 }
@@ -390,7 +452,7 @@ function OwnFiles([string]$here, $known) {
     while ($path -like "$ADDON/*") { $path = $path.Substring($ADDON.Length + 1) }     # unzipped one folder too deep
     $full = Join-Path $here $rel
     $prints = $known[$path.ToLowerInvariant()]
-    if ((IsLink $full) -or -not $prints -or -not $prints.ContainsKey((Fingerprint $path ([IO.File]::ReadAllBytes($full))))) { $rel }
+    if ((IsLink $full) -or -not $prints -or -not $prints.ContainsKey((Fingerprint $path (ReadBytes $full)))) { $rel }
   }
 }
 
@@ -516,6 +578,7 @@ function SwapIn([string]$addonsDir, [string]$stage) {
 function FinishCutSwap([string]$addonsDir) {
   # The PC went off between the swap's two renames: the only copy is the old one, so it goes back first. One left
   # beside a finished update goes, or a UW_Guild deleted later would come back from it.
+  ClearStages $addonsDir
   $here = Join-Path $addonsDir $ADDON
   $backup = Join-Path (BesideAddOns $addonsDir) "$ADDON.uw-old"
   if (-not (Test-Path -LiteralPath $backup -PathType Container) -or (IsLink $backup)) { return }
@@ -525,6 +588,17 @@ function FinishCutSwap([string]$addonsDir) {
   }
   if (-not (Test-Path -LiteralPath $addonsDir)) { New-Item -ItemType Directory -Path $addonsDir -Force | Out-Null }
   MoveFolder $backup $here
+}
+
+function ClearStages([string]$addonsDir) {
+  # Whatever a stopped run unpacked. "uw-next" is ours alone while we hold the lock. Setups from before the lock unpack in
+  # "uw-new" and may be busy with it right now, so that one goes only after an hour (28 Dec 2026).
+  $beside = BesideAddOns $addonsDir
+  try { SafeRemove (Join-Path $beside "$ADDON.uw-next") } catch { }
+  try {
+    $older = Get-Item -LiteralPath (Join-Path $beside "$ADDON.uw-new") -Force -ErrorAction Stop
+    if ($older.LastWriteTimeUtc -lt [DateTime]::UtcNow.AddHours(-1)) { SafeRemove $older.FullName }
+  } catch { }
 }
 
 function PutMineBack([string]$addonsDir) {
@@ -537,7 +611,7 @@ function PutMineBack([string]$addonsDir) {
     if (SameFolder $here $copies[-1]) { return }
     $script:SavedCopy = SaveCopy $here (TocVersion (Join-Path $here "$ADDON.toc")) "-replaced"
   }
-  $stage = Join-Path (BesideAddOns $addonsDir) "$ADDON.uw-new"
+  $stage = Join-Path (BesideAddOns $addonsDir) "$ADDON.uw-next"
   SafeRemove $stage
   try { CopyFolder $copies[-1] $stage } catch { SafeRemove $stage; throw }
   SwapIn $addonsDir $stage
@@ -638,6 +712,14 @@ function Unpack($zip, [string]$dest) {
   }
 }
 
+function CheckStage($sizes, [string]$stage) {
+  # Every file of the zip, whole, right before the folder goes in: something else on this PC may have taken one meanwhile.
+  foreach ($rel in $sizes.Keys) {
+    $file = New-Object IO.FileInfo((Join-Path $stage $rel))
+    if (-not $file.Exists -or $file.Length -ne $sizes[$rel]) { throw "$rel went missing while the update was unpacked" }
+  }
+}
+
 function ReadSite {
   # The site's version.json, once its signature and every field we use check out. Throws with a reason when they don't.
   if (-not (Test-Path -LiteralPath $StateDir)) { New-Item -ItemType Directory -Path $StateDir -Force | Out-Null }
@@ -688,6 +770,10 @@ function Update([string]$addonsDir, [string]$own = "") {
     if ($haveKey -gt $wantKey) { return "newer" }
     $before = ReadBefore $addonsDir
     if (-not $before) { $before = StartBefore $addonsDir }
+    if ($before.had -eq "folder" -and -not $before.copy -and -not (Test-Path -LiteralPath $here)) {
+      $before.had = "nothing"                          # they deleted it before we ever changed it: nothing to copy or bring back
+      SaveBefore $before
+    }
     $firstTry = -not ((Test-Path -LiteralPath $here) -or $before.copy -or (Test-Path -LiteralPath (StateFile "installed" $addonsDir)))
     # Someone who runs the setup because the addon looks broken gets lost files back, though the version is right.
     if ($have -eq $want -and $own -ne "Guild" -and ($Quiet -or -not (FilesGone $addonsDir))) { return "current" }
@@ -715,11 +801,15 @@ function Update([string]$addonsDir, [string]$own = "") {
     if ($got -ne $sha) { throw "the download's SHA-256 doesn't match version.json" }
 
     Add-Type -AssemblyName System.IO.Compression.FileSystem
-    $stage = Join-Path (BesideAddOns $addonsDir) "$ADDON.uw-new"          # same drive: the swap is two renames
+    $stage = Join-Path (BesideAddOns $addonsDir) "$ADDON.uw-next"          # same drive: the swap is two renames
     SafeRemove $stage
     $zip = [IO.Compression.ZipFile]::OpenRead($zipFile)
+    $sizes = @{}
     try {
       CheckEntries $zip $want
+      foreach ($e in $zip.Entries) {
+        if (-not ($e.FullName -match '[\\/]$')) { $sizes[($e.FullName -replace '[\\/]', $SEP).Substring($ADDON.Length + 1)] = $e.Length }
+      }
       New-Item -ItemType Directory -Path $stage -Force | Out-Null
       Unpack $zip $stage
     } catch { SafeRemove $stage; throw } finally { $zip.Dispose() }
@@ -739,7 +829,7 @@ function Update([string]$addonsDir, [string]$own = "") {
     }
     # Undo needs the folder from before our first change, so that one is copied even when nobody edited it.
     $forUndo = $before.had -eq "folder" -and -not $before.copy
-    if (($copyFirst -or $forUndo) -and @(FilesIn $here).Count -gt 0) {
+    if (($copyFirst -or $forUndo) -and (Test-Path -LiteralPath $here) -and @(FilesIn $here).Count -gt 0) {
       $copy = ""
       $end = ""
       if (-not $known -and -not $forUndo) { $end = "-whole" }
@@ -748,6 +838,7 @@ function Update([string]$addonsDir, [string]$own = "") {
       if ($forUndo) { $before.copy = $copy; SaveBefore $before }
       Log "copied the folder to $copy"
     }
+    try { CheckStage $sizes $stage } catch { SafeRemove $stage; throw }
     SwapIn $addonsDir $stage
     NoteInstalled $addonsDir
     WritePicks $addonsDir
@@ -758,7 +849,7 @@ function Update([string]$addonsDir, [string]$own = "") {
     $why = $_
     if ($firstTry -and -not (Test-Path -LiteralPath $here)) {
       try {
-        SafeRemove (Join-Path (BesideAddOns $addonsDir) "$ADDON.uw-new")
+        SafeRemove (Join-Path (BesideAddOns $addonsDir) "$ADDON.uw-next")
         DropFile (StateFile "before" $addonsDir)
       } catch { }                                      # still there: undo stays, and clears it
     }
@@ -833,11 +924,20 @@ function NoteInstalled([string]$addonsDir) {
 }
 
 function FilesGone([string]$addonsDir) {
-  # True when one of the files we installed has gone missing since.
+  # True when a file its own TOC loads isn't there, or one we installed has gone missing since. The TOC comes first: two
+  # updates at once could leave files out of our list too.
+  $here = Join-Path $addonsDir $ADDON
+  $toc = Join-Path $here "$ADDON.toc"
+  if (Test-Path -LiteralPath $toc) {
+    foreach ($line in [IO.File]::ReadAllLines($toc)) {
+      $rel = $line.Trim() -replace '[\\/]', $SEP
+      if ($rel -match '^[^#\[]+\.(lua|xml)$' -and -not (Test-Path -LiteralPath (Join-Path $here $rel))) { return $true }
+    }
+  }
   $list = ReadState (StateFile "installed" $addonsDir)
   if (-not $list) { return $false }
   foreach ($file in $list.files.PSObject.Properties) {
-    if (-not (Test-Path -LiteralPath (Join-Path (Join-Path $addonsDir $ADDON) $file.Name))) { return $true }
+    if (-not (Test-Path -LiteralPath (Join-Path $here $file.Name))) { return $true }
   }
   return $false
 }
@@ -897,6 +997,11 @@ function GoesBack($before, [string]$here) {
 }
 
 function Undo-UW([string]$AddOns) {
+  $took = OneAtATime
+  try { return (UndoNow $AddOns) } finally { if ($took) { LetGo } }
+}
+
+function UndoNow([string]$AddOns) {
   # Each step leaves either the old folder or the new one in place, and undo can be pressed again if it stops halfway.
   if (GameRunning $AddOns) { throw "WoW Forever is open. Close it first, then press Undo UW changes again" }
   $here = Join-Path $AddOns $ADDON
@@ -907,7 +1012,7 @@ function Undo-UW([string]$AddOns) {
   }
   FinishCutSwap $AddOns
   if (IsLink $here) { throw "AddOns\$ADDON is a link to another folder; replace it by hand" }
-  $stage = Join-Path (BesideAddOns $AddOns) "$ADDON.uw-new"
+  $stage = Join-Path (BesideAddOns $AddOns) "$ADDON.uw-next"
   SafeRemove $stage                                   # what a setup or an undo that stopped halfway left
   $lines = @()
   $copy = ""
@@ -1054,22 +1159,33 @@ function Get-UWState([string]$AddOns) {
     return $state
   }
   if ((-not $TestRun -and (IsOfficerPc $AddOns)) -or $have -match '^(dev|@)') { $state.Kind = "dev"; return $state }
-  $info = ReadSite
-  $state.Latest = [string]$info.version
-  if (-not $there) {
-    if (Test-Path -LiteralPath (Join-Path (BesideAddOns $AddOns) "$ADDON.uw-old")) { $state.Kind = "halfway" }
+  $took = OneAtATime                             # what it fetches goes in the files the hourly check uses
+  try {
+    $info = ReadSite
+    $have = TocVersion (Join-Path $here "$ADDON.toc")                       # an update may have just finished
+    $there = Test-Path -LiteralPath $here
+    $state.Version = $have
+    $state.Latest = [string]$info.version
+    if (-not $there) {
+      if (Test-Path -LiteralPath (Join-Path (BesideAddOns $AddOns) "$ADDON.uw-old")) { $state.Kind = "halfway" }
+      return $state
+    }
+    if ((VersionKey $have) -gt (VersionKey $state.Latest)) { $state.Kind = "newer"; return $state }
+    $file = Join-Path $StateDir $KNOWN_FILE
+    try { $known = KnownFiles $info $file } finally { DropFile $file }
+    $state.Kind = "ours"
+    if ($known) { $state.Mine = @(OwnFiles $here $known) }
+    if ($state.Mine.Count -gt 0) { $state.Kind = "changed" }
     return $state
-  }
-  if ((VersionKey $have) -gt (VersionKey $state.Latest)) { $state.Kind = "newer"; return $state }
-  $file = Join-Path $StateDir $KNOWN_FILE
-  try { $known = KnownFiles $info $file } finally { DropFile $file }
-  $state.Kind = "ours"
-  if ($known) { $state.Mine = @(OwnFiles $here $known) }
-  if ($state.Mine.Count -gt 0) { $state.Kind = "changed" }
-  return $state
+  } finally { if ($took) { LetGo } }
 }
 
 function Install-UW([string]$AddOns, [string]$Mine = "Keep") {
+  $took = OneAtATime
+  try { return (InstallNow $AddOns $Mine) } finally { if ($took) { LetGo } }
+}
+
+function InstallNow([string]$AddOns, [string]$Mine) {
   if (GameRunning $AddOns) { throw "WoW Forever is open. Close it first, then try again" }
   $script:SavedCopy = ""
   $result = Update $AddOns $Mine
@@ -1165,7 +1281,11 @@ function GetLook {
   # and then the window draws with Windows' own fonts and flat panels.
   $zipFile = Join-Path $StateDir $LOOK_FILE
   $new = Join-Path $StateDir "look.new"
+  $took = $false
+  $turn = $false
   try {
+    $took = OneAtATime 10
+    $turn = $true
     $info = ReadSite
     $sha = ([string]$info.look_sha256).ToLowerInvariant()
     if ($sha -notmatch '^[0-9a-f]{64}$') { return "" }
@@ -1190,7 +1310,7 @@ function GetLook {
   } catch {
     Log "no look files: $($_.Exception.Message)"
     return ""
-  } finally { DropFile $zipFile }
+  } finally { if ($turn) { DropFile $zipFile }; if ($took) { LetGo } }
 }
 
 # --- The window (installer/window.ps1, put here by scripts/join_setup.py) ----------------------------------------
@@ -1711,6 +1831,14 @@ function Get-UWUndoneView($m) {
   return $v
 }
 
+function Get-UWWhatToTry([string]$why) {
+  # What someone can do about it: only a download has to do with the internet.
+  $try = 'Press Try again.'
+  if ($why -cmatch '\b(site|download)\b') { $try = 'Check that your internet works, then press Try again.' }
+  if ($why -match 'file in it open|open in another program') { $try = 'Something else has your addon files open. Close WoW, CurseForge and any open AddOns folder window, then press Try again.' }
+  return "$try Still stuck? Whisper an officer in the game."
+}
+
 function Get-UWStopView($m) {
   # The screens where setup can't go on, or has nothing to do.
   $v = $null
@@ -1762,7 +1890,7 @@ function Get-UWStopView($m) {
     }
     default {
       $v = New-UWView 'problem' "That didn't work" $m.Error
-      $v.Note = 'Check that your internet works, then press Try again. Still stuck? Whisper an officer in the game.'
+      $v.Note = Get-UWWhatToTry $m.Error
       $v.Primary = New-UWButton 'Try again' 'retry'
       $v.Quiet = New-UWButton 'Close' 'close'
     }
@@ -2110,12 +2238,12 @@ function Get-UWXaml {
       </StackPanel>
     </ScrollViewer>
 
-    <Grid Grid.Row="2" MinHeight="84">
+    <Grid x:Name="FootRow" Grid.Row="2" MinHeight="84">
       <ProgressBar x:Name="Progress" Height="2" VerticalAlignment="Top" IsIndeterminate="True" Visibility="Hidden"
                    Foreground="{StaticResource Ember}" Background="Transparent" BorderThickness="0"
                    AutomationProperties.Name="Setup is working"/>
       <DockPanel x:Name="Foot" Margin="40,20,40,20">
-        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
           <Button x:Name="Second" Style="{StaticResource Second}" Margin="12,0,0,0" AutomationProperties.Name="Undo UW changes"/>
           <Button x:Name="Quiet" Style="{StaticResource Quiet}" Margin="12,0,0,0" AutomationProperties.Name="Back"/>
           <Button x:Name="Primary" Style="{StaticResource Go}" Margin="12,0,0,0" IsDefault="True" AutomationProperties.Name="Next"/>
@@ -2263,9 +2391,11 @@ function Get-UWTextScale {
   } catch { return 1.0 }
 }
 
+function Get-UWWorkArea { return [Windows.SystemParameters]::WorkArea }
+
 function Set-UWFit($ui) {
   # Size, scale and the custom title bar.
-  $work = [Windows.SystemParameters]::WorkArea
+  $work = Get-UWWorkArea
   $fit = Get-UWFit $work.Width $work.Height (Get-UWTextScale)
   $ui.Narrow = $fit.Narrow
   $ui.Window.Width = $fit.Width
@@ -2286,7 +2416,11 @@ function Set-UWFit($ui) {
     [Windows.Controls.Grid]::SetColumn($p.Side, 0)
     [Windows.Controls.Grid]::SetRow($p.Side, 1)
     $p.Side.Margin = New-Object Windows.Thickness(0, 20, 0, 0)
+    # Closer together, so that a small laptop with large text shows the game folder without scrolling (28 Dec 2026).
     $p.Foot.Margin = New-Object Windows.Thickness(20, 12, 20, 12)
+    $p.FootRow.MinHeight = 68
+    $p.Cards.Margin = New-Object Windows.Thickness(0, 12, 0, 0)
+    $p.Found.Margin = New-Object Windows.Thickness(0, 10, 0, 0)
   }
 }
 
@@ -2391,6 +2525,11 @@ function New-UWCard($ui, $child, [double]$height, [double]$gap) {
   $c = New-Object Windows.Controls.Border
   $c.CornerRadius = New-Object Windows.CornerRadius(8)
   $c.Padding = New-Object Windows.Thickness(18, 10, 18, 10)
+  if ($ui.Narrow) {
+    $c.Padding = New-Object Windows.Thickness(18, 5, 18, 5)
+    $height = [Math]::Min($height, 54)
+    $gap = [Math]::Min($gap, 6)
+  }
   $c.Margin = New-Object Windows.Thickness(0, 0, 0, $gap)
   $c.MinHeight = $height
   $c.Background = $ui.Window.FindResource('Card')
@@ -2479,7 +2618,9 @@ function Show-UWView($ui, $view) {
   if ($art) { $side = 32; $top = 36 }
   $left = 40
   if ($ui.Narrow) { $left = 20 }
-  $p.Page.Margin = New-Object Windows.Thickness($left, $top, $side, 16)
+  $bottom = 16
+  if ($ui.Narrow) { $top = 12; $bottom = 8 }
+  $p.Page.Margin = New-Object Windows.Thickness($left, $top, $side, $bottom)
   if (-not $ui.Narrow) { $p.Foot.Margin = New-Object Windows.Thickness($left, 20, $side, 20) }   # the buttons end where the cards do
 
   $ui.Window.Title = "$($view.Title) - Unbothered Warlords setup"
@@ -2699,6 +2840,7 @@ if ($WINDOW_ON -and -not ($Text -or $Quiet -or $Remove -or $UseGuild -or $PutBac
 if (-not $Quiet) { Write-Host "UW Guild addon setup" -ForegroundColor Cyan; Write-Host "" }
 
 if ($Remove) {
+  try { MyTurn } catch { }                       # an update that's still busy after a minute doesn't keep them on
   $cfg = ReadConfig
   if ($cfg -and $cfg.addons) { try { MarkToc ([string]$cfg.addons) $false } catch { } }
   TurnOffUpdates
@@ -2719,6 +2861,12 @@ if (-not $TestRun -and (IsOfficerPc $dir)) {
   Done 0
 }
 Say "WoW Forever: $(Split-Path -Parent (Split-Path -Parent $dir))"
+
+try { if ($Quiet) { $null = OneAtATime 0 } else { MyTurn } } catch {
+  $why = $_.Exception.Message
+  if ($Quiet -and $why -eq $BUSY) { Log "another update is running: checked later"; exit 0 }
+  Fail ("Couldn't update UW_Guild: " + $why.TrimEnd('.') + ". Nothing changed.")
+}
 
 $fresh = -not (Test-Path -LiteralPath (Join-Path $dir $ADDON))
 # Someone who deleted the addon's folder meant it: the hourly check leaves it deleted. Running this setup, or Update now,

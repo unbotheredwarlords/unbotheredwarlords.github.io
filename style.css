@@ -40,7 +40,7 @@
   --fs-h3: 1.3rem;
   --fs-h2: clamp(1.75rem, 4vw, 2.6rem);
   --fs-h2-sm: clamp(1.5rem, 3.2vw, 2rem);   /* a section of a reference page, such as the guide */
-  --fs-title: clamp(2.2rem, 6vw, 3.6rem);
+  --fs-title: clamp(min(2.2rem, (100vw - 2.5rem) * .2), 6vw, 3.6rem);
   --fs-h1: clamp(min(2.6rem, (100vw - 2.5rem) * .135), 9vw, 5.2rem);   /* "UNBOTHERED" is 7.3 em wide: it fits its
      column on any phone, at any text size (the min() term only bites with large text) */
   --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4.5rem;
@@ -223,7 +223,7 @@ h1 span { display: block; color: var(--gold); }
     .path, .way, .steps li, .rank, .note, .final-inner, .sim {
       animation: uw-reveal linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 20%;
+      animation-range: entry 0% entry 200px;   /* a length: a share of a card taller than the screen left it dim while read */
     }
     @keyframes uw-reveal {
       from { opacity: .01; transform: translateY(14px); }
@@ -250,7 +250,7 @@ main { max-width: 74rem; margin: 0 auto; padding: 0 var(--edge); --edge: min(1.2
 .section > h2, .kicker { text-align: center; }
 .kicker { font: 700 var(--fs-label)/1.2 var(--display); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: .7rem; }
 .kicker::before, .kicker::after { content: "—"; margin: 0 .6em; color: var(--line-hi); }
-@media (max-width: 22rem) { .kicker::before, .kicker::after { content: none; } }   /* text at 200% on a phone: it wraps */
+@media (max-width: 30rem) { .kicker::before, .kicker::after { content: none; } }   /* on a phone the line wraps */
 
 /* Paths */
 .paths { list-style: none; padding: 0; margin: var(--s-6) 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(15.5rem, 100%), 1fr)); }
@@ -375,12 +375,12 @@ footer p + p { margin-top: .4rem; }
 .promise li { display: flex; gap: .8rem; align-items: flex-start; color: var(--muted); }
 .promise svg { flex: none; width: 1.3rem; height: 1.3rem; color: var(--ember); margin-top: .15rem; }
 .promise strong { color: var(--text); }
-@media (max-width: 45.99rem) { .flow li + li::before { display: none; } }
+@media (max-width: 55.99rem) { .flow li + li::before { display: none; } }   /* joins three cards in one row, never two and one */
 .kit-where { margin: var(--s-4) auto 0; text-align: center; font-size: var(--fs-small); color: var(--muted); }
 .page-addon .section > p, .page-addon .os-panel > p, .faq { max-width: var(--measure); margin-left: auto; margin-right: auto; }
 .page-addon .section > p + p, .page-addon .os-panel > p + p { margin-top: .75rem; }   /* paragraphs read as separate thoughts */
 .page-addon .paths + p { margin-top: var(--s-5); }   /* ranks.html: the line under a row of cards */
-.ver { font-size: var(--fs-small); color: var(--text); }
+.ver { display: inline-block; max-width: 100%; overflow-wrap: anywhere; font-size: var(--fs-small); color: var(--text); }
 .hash { overflow-wrap: anywhere; font-size: .82em; }
 .faq { display: grid; gap: .65rem; }
 .faq details { background: linear-gradient(180deg, var(--card-2), var(--card)); border: 1px solid var(--line); border-left: 3px solid var(--line);
@@ -420,6 +420,7 @@ footer p + p { margin-top: .4rem; }
 .way-go { margin: var(--s-4) 0 0; }
 .join-after { margin-top: var(--s-6); }
 .join-after h2 { font-size: var(--fs-h3); text-align: left; margin-bottom: var(--s-2); }
+.join-after :is(ul, p) + h2 { margin-top: var(--s-6); }
 .join-after ul { margin: 0; padding-left: 1.2rem; display: grid; gap: var(--s-2); }
 .way ol { list-style: none; padding: 0; margin: 0; counter-reset: step; display: grid; gap: var(--s-4);
   grid-template-columns: minmax(0, 1fr); }
@@ -455,8 +456,12 @@ footer p + p { margin-top: .4rem; }
 footer { line-height: 1.9; }
 footer a { padding-block: .35rem; }
 /* A link that is a route (another section or install path) gets a 44 px target (WCAG 2.5.5). */
-.other-os a { display: inline-block; padding-block: .6rem; margin-block: -.6rem; }   /* the margin gives the
-   padding back, so a wrapped line keeps plain-text spacing (render pass 4, 14 Nov) */
+.other-os a { padding-block: .2rem; }
+@media (pointer: coarse) {   /* a thumb's 44px, each with its own room: on a phone, half of "Mac" opened the link on the next line */
+  .other-os { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 1rem; }
+  .other-os a { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; padding: 0; }
+  .other-os span { display: none; }   /* no dot left alone at a line's end */
+}
 
 /* Banner: the page's two buttons, one a way in (Louis, 8 Nov: no duplicates). They sit under the
    hero, then stick to the top as a slim bar while you scroll. No script: position: sticky does the work.
@@ -622,6 +627,8 @@ footer a { padding-block: .35rem; }
     scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
   .guide-rail ul::-webkit-scrollbar { display: none; }
   .guide-rail li { flex: none; scroll-snap-align: start; }
+  .guide-rail ul { padding-inline-end: 2rem; -webkit-mask-image: linear-gradient(to left, transparent, var(--black) 2rem);
+    mask-image: linear-gradient(to left, transparent, var(--black) 2rem); }   /* fades out where there's more to slide to */
   .guide-page, .feature { scroll-margin-top: 4.5rem; }
 }
 @media (min-width: 64rem) {
@@ -698,6 +705,7 @@ footer a { padding-block: .35rem; }
 .how q { color: var(--gold); quotes: "\201C" "\201D"; }
 @media (max-width: 30rem) { .how > div { grid-template-columns: 1fr; gap: .1rem; } }
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: var(--s-2); }
+@media (pointer: coarse) { .tags:has(a) { margin-bottom: .6rem; } }   /* the room a.tag::after takes, so it isn't over How to use it */
 .tag { display: inline-block; padding: .1rem .65rem; border: 1px solid var(--glow-3); border-radius: 999px; background: var(--glow-1);
   color: var(--ember-100); font-size: var(--fs-label); font-weight: 700; }
 a.tag { text-decoration: underline; text-underline-offset: .2em; }
@@ -758,7 +766,7 @@ a.tag:hover { border-color: var(--ember); }
 /* fixed, so pressing a picture's button never scrolls the page to the hidden radio */
 .sim-radio { position: fixed; top: 50%; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.sim-view { position: relative; aspect-ratio: 984 / 861; background: var(--bg-deep) url(img/sim/ground.webp) center / cover; }
+.sim-view { position: relative; aspect-ratio: 984 / 920; background: var(--bg-deep) url(img/sim/ground.webp) center / cover; }
 .sim-st { visibility: hidden; position: absolute; inset: 0; background: 0 0 / 100% 100% no-repeat; }
 .sim-st img { display: block; width: 100%; height: 100%; }
 .sim-hot { position: absolute; cursor: pointer; transition: background-color .15s ease; }
@@ -779,7 +787,7 @@ a.tag:hover { border-color: var(--ember); }
   .sim-tabs, .sim-acts { display: flex; }
 }
 /* On an upright phone the picture stays on screen while its buttons, listed under it, are pressed. */
-@media (max-width: 45.99rem) and (orientation: portrait) {
+@media (max-width: 45.99rem) and (min-height: 34em) and (orientation: portrait) {   /* em: not at 200% text, where it takes a third */
   .sim { overflow: clip; }
   .sim-view { position: sticky; top: 0; z-index: 1; }
 }

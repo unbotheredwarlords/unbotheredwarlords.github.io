@@ -44,6 +44,7 @@
 .mac pre { margin: var(--s-2) 0 0; }
 .mac pre code { display: block; padding: var(--s-3); white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
 .mac-tabs { max-width: 52rem; margin: var(--s-6) auto; }
+.section:has(.mac-class:target) > .mac-tabs { margin-block: 0 var(--s-5); }
 .mac-tabs ul { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
 .mac-tabs a { display: flex; align-items: center; gap: var(--s-2); padding: var(--s-2) var(--s-4); color: var(--text); text-decoration: none; border: 1px solid var(--line);
   border-radius: var(--radius-sm); }
@@ -54,11 +55,16 @@
 .mac-phone { display: none; }
 @media (pointer: coarse) { .mac summary { min-height: 44px; line-height: 44px; } }
 @media (hover: none) and (pointer: coarse) {   /* a phone or tablet: WoW isn't there, so there's nothing to copy for */
-  .mac-phone { display: block; color: var(--text); font-size: var(--fs-body); }
+  .mac-phone { display: block; color: var(--text); font-size: var(--fs-body); overflow-wrap: anywhere; }   /* the address, at 200% text */
   .mac-steps, .mac-copy { display: none; }
 }
 @media (max-width: 45.99rem) {   /* a phone: what it does gets the whole width, under its name and button */
   .mac-steps { grid-template-columns: 1fr; }
+  /* a class is open: the others are one row to slide, so its macros start on the first screen */
+  .section:has(.mac-class:target) > .mac-tabs ul { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none;
+    padding-inline-end: 2rem; -webkit-mask-image: linear-gradient(to left, transparent, var(--black) 2rem);
+    mask-image: linear-gradient(to left, transparent, var(--black) 2rem); }
+  .section:has(.mac-class:target) > .mac-tabs li { flex: none; }
   .mac-what { display: contents; }
   .mac-what p { grid-column: 1 / -1; grid-row: 2; margin-top: var(--s-1); }
   .mac details, .mac-easy details { grid-column: 1 / -1; }
