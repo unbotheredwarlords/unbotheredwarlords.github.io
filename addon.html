@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://unbotheredwarlords.github.io/addon">
 <meta property="og:site_name" content="Unbothered Warlords">
 <meta property="og:title" content="UW Guild addon · free, no Discord needed">
-<meta property="og:description" content="The Unbothered Warlords guild addon for WoW Forever. See which guildmates are online near your level, and call a group in one click once you're a Member.">
+<meta property="og:description" content="The Unbothered Warlords guild addon for WoW Forever. See which guildmates are online near your level. When a dungeon fits you and them, it tells you.">
 <meta property="og:image" content="https://unbotheredwarlords.github.io/img/og-addon-1200x630.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -43,12 +43,13 @@
 </nav>
 <main id="main">
   <section class="section" aria-labelledby="addon-h">
-    <p class="kicker">Free, no Discord needed</p>
-    <h1 id="addon-h" class="center">The guild's addon kit</h1>
-    <p class="center">UW Guild and the free addons we play with. Install UW Guild, add the addons you want, then press <strong>Guild setup</strong> in game: it sets up the ones marked below, the guild's way.</p>
+    <p class="kicker">UW Guild, our free addon</p>
+    <h1 id="addon-h" class="center">Find guildmates to play with</h1>
+    <p class="center"><!-- pitch -->See which guildmates are online near your level. When a dungeon fits you and them, it tells you.<!-- /pitch --> Click a name to whisper them or invite them to your group. It also has macros for your class, and <strong>Guild setup</strong>: one button for your camera, keys and the addons marked below, the guild's way.</p>
     <p class="center get"><a class="btn btn-primary btn-lg" href="UW-Guild-Setup.cmd" download>Install for Windows</a></p>
-    <p class="center small other-os">Another computer? <a href="#mac">Mac</a> <span aria-hidden="true">·</span> <a href="#linux">Linux or Steam Deck</a> <span aria-hidden="true">·</span> <a href="#manual">Windows, by hand</a></p>
-    <p class="center release">Latest version <code class="ver">2026.12.28.2210-9e62612</code><br><span class="muted small">Released 28 Dec 2026 <span aria-hidden="true">·</span> free <span aria-hidden="true">·</span> updates itself <span aria-hidden="true">·</span> <a class="nowrap" href="#undo">easy to undo</a></span></p>
+    <p class="center small other-os">Another computer? <a href="#mac">Mac</a> <span aria-hidden="true">·</span> <a href="#linux">Linux or Steam Deck</a></p>
+    <p class="center small">Your browser or Windows may warn about this file, because it isn't signed. If one does, stop there and follow <a href="#manual"><strong>Windows, by hand</strong></a> instead: it's the same addon in a zip, with nothing to run.</p>
+    <p class="center release">Latest version <code class="ver">2026.12.28.2210-9e62612</code><br><span class="muted small">Released 28 Dec 2026 <span aria-hidden="true">·</span> no Discord needed <span aria-hidden="true">·</span> updates itself <span aria-hidden="true">·</span> <a class="nowrap" href="#undo">easy to undo</a></span></p>
 
 
     <ol class="flow" aria-label="How the kit fits together">
@@ -59,10 +60,10 @@
     <h2 id="install-h">Install it in one minute</h2>
     <ol class="steps" aria-labelledby="install-h">
       <li><h3>Download</h3><p>Click <strong>Install for Windows</strong>.</p></li>
-      <li><h3>Run it</h3><p>Open <strong class="nowrap">UW-Guild-Setup.cmd</strong>. If your browser or Windows warns you or blocks it, stop there and use <a href="#manual">Windows, by hand</a>: the same addon in a zip, with nothing to run.</p></li>
+      <li><h3>Run it</h3><p>Open <strong class="nowrap">UW-Guild-Setup.cmd</strong>. Blocked? <a href="#manual">Install by hand</a>.</p></li>
       <li><h3>That's it</h3><p>It finds WoW Forever, installs the addon, turns on updates and closes itself. Start (or restart) WoW: a welcome window opens.</p></li>
     </ol>
-    <p class="muted small">Why a warning? The setup isn't signed, so Windows can't tell who made it. It's a plain text file: open it in Notepad to read every line. It adds the UW_Guild folder to your AddOns and an hourly update check, which you can <a href="#remove">stop any time</a>.</p>
+    <p class="muted small">Want to check it first? The setup is a plain text file: open it in Notepad to read every line. It adds the UW_Guild folder to your AddOns and an hourly update check, which you can <a href="#remove">stop any time</a>.</p>
 
     <!-- kit:start -->
 <h2 id="kit-h">What's in the kit</h2>
@@ -116,7 +117,7 @@
 <!-- kit:end -->
 
     <h2 id="window-h">Inside UW Guild</h2>
-    <p class="center"><!-- pitch -->See which guildmates are online near your level, and call a group in one click once you're a Member.<!-- /pitch --> Everything works in game. <a href="guide.html">See everything it does</a></p>
+    <p class="center">Everything works in game. <a href="guide.html">See everything it does</a></p>
     <p class="center small muted sim-lead">Click a page, then any button, to see what it does.</p>
 <!-- window:start -->
 <div class="sim">
@@ -4722,7 +4723,7 @@
       <details id="errors"><summary>Red error text, or something looks wrong</summary><p>In game, open Set up my game &gt; <a href="guide.html#report">Something broken?</a> and click <strong>Self-test</strong>. It checks the addon and tells you what's off. Still stuck? Whisper any officer in game.</p></details>
       <details id="remove"><summary>Stop automatic updates, but keep the addon</summary><p>Start menu, <strong>UW Guild addon</strong>, <strong>Stop automatic updates</strong>. Or in a command prompt: <code>schtasks /Delete /TN "UW_Guild updater" /F</code>. On Linux: app menu, <strong>Stop UW Guild addon automatic updates</strong>.</p></details>
       <details id="start-fresh"><summary>Start fresh</summary><p>Close WoW, open the <span class="nowrap">_forever_ › WTF</span> folder and search it for <strong>UW_Guild.lua</strong>. Delete every one it finds. UW Guild then starts like a first install on this PC. Your guild rank and Discord link aren't in that file, so they stay. Officers: your copy may hold guild records, so ask in #officer-chat first.</p></details>
-      <details id="verify"><summary>Check the download is ours (optional)</summary><p>The zip's SHA-256 is <code class="hash">eaddc037ef93eaa1c9e9c2ddd0f43a2ae345f92dcc082592880f9228d87fa2ef</code>. On Windows, in PowerShell: <code>Get-FileHash ~\Downloads\UW_Guild.zip</code>. On a Mac, in Terminal: <code>shasum -a 256 ~/Downloads/UW_Guild.zip</code>. Used Safari? The zip may be in the Trash: drag it back to Downloads first. On Linux: <code>sha256sum ~/Downloads/UW_Guild.zip</code>. The two should match. This page's build is 6105908 (<a href="version.json">version.json</a>).</p></details>
+      <details id="verify"><summary>Check the download is ours (optional)</summary><p>The zip's SHA-256 is <code class="hash">eaddc037ef93eaa1c9e9c2ddd0f43a2ae345f92dcc082592880f9228d87fa2ef</code>. On Windows, in PowerShell: <code>Get-FileHash ~\Downloads\UW_Guild.zip</code>. On a Mac, in Terminal: <code>shasum -a 256 ~/Downloads/UW_Guild.zip</code>. Used Safari? The zip may be in the Trash: drag it back to Downloads first. On Linux: <code>sha256sum ~/Downloads/UW_Guild.zip</code>. The two should match. This page's build is 4bf20a4 (<a href="version.json">version.json</a>).</p></details>
     </div>
   </section>
 </main>
